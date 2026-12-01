@@ -1,0 +1,46 @@
+.. _latest_upgrade_guide:
+
+Upgrade from 2.16.2 to 2.17.0
+=============================
+
+Update Workstations to SecureDrop 2.17.0
+----------------------------------------
+
+.. important:: We recommend backing up your workstations prior to
+  any upgrades. See our :ref:`backup instructions <backup_workstations>`
+  for more information.
+
+Update Automatically
+~~~~~~~~~~~~~~~~~~~~
+
+On the next boot of your SecureDrop *Journalist* and *Admin Workstations*,
+``securedrop-admin`` will be automatically updated once
+your Persistent Storage volume is unlocked and a Tor connection is
+established.
+
+Manual Update
+^^^^^^^^^^^^^
+You can manually update by running: ::
+
+  sudo apt update
+  sudo apt upgrade
+
+This will check for updates to your installed packages,
+including ``securedrop-admin``, and install any that
+are available.
+
+You can verify the installed version number by running: ::
+
+    sudo apt policy securedrop-admin
+
+and confirming that you see version '2.17.0' is installed.
+
+Getting Support
+---------------
+
+Should you require further support with your SecureDrop installation, we are
+happy to help!
+
+.. include:: ../includes/getting-support.txt
+
+.. |Tails Apt Persistence| image:: ../images/tails-install-once-or-every-time.png
