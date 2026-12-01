@@ -152,6 +152,7 @@ Get Started
    :maxdepth: 2
    :hidden:
 
+   upgrade/2.16.2_to_2.17.0.rst
    upgrade/2.16.1_to_2.16.2.rst
    upgrade/2.16.0_to_2.16.1.rst
    upgrade/2.15.1_to_2.16.0.rst
