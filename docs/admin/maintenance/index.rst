@@ -2,14 +2,16 @@
 Maintenance
 **************
 
-All the components of SecureDrop are designed to run with as little need for maintenance as possible. Nevertheless, there are times when manual intervention is necessary.
+All the components of SecureDrop are designed to run with as little need for maintenance as possible. Nevertheless, there are times when manual intervention is necessary. 
+
+When in doubt how to resolve an issue, please avoid following technical instructions that have not been vetted by the SecureDrop team. If you encounter bugs, please `report them <https://github.com/freedomofpress/securedrop/issues/new/choose>`__. For sensitive matters, you can contact us via :ref:`Signal<support_via_signal>`.
 
 .. _manage_updates:
 
 SecureDrop updates
 -------------------
 
-The Administrator should be aware of all SecureDrop updates and take any required manual action if requested in the `SecureDrop Release Blog`_ (`RSS feed`_). We also recommend making contact with SecureDrop support :ref:`via Signal<support_via_signal>`, so that we may let you know in advance of major releases if manual intervention will be required. Administrators should verify that the Servers and Workstations stay up-to-date and troubleshoot any issues with updates by following the instructions on the following pages.
+The Administrator should be aware of all SecureDrop updates and take any required manual action if requested in the `SecureDrop Release Blog`_ (`RSS feed`_). We also recommend making contact with :doc:`SecureDrop support</introduction/getting_support>`, so that we may let you know in advance of major releases if manual intervention will be required. Administrators should verify that the Servers and Workstations stay up-to-date and troubleshoot any issues with updates by following the instructions on the following pages.
 
 - :doc:`server/server_updates`
 - :doc:`workstation/workstation_updates`

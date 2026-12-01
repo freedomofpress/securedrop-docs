@@ -22,15 +22,13 @@ On the :ref:`Admin Workstation<glossary_admin_workstation>`, open a Terminal and
 
 Compare the output of this command (which approximates the size of a backup archive) to the amount of free space on your Tails persistent volume via Tails' **Disks** utility to ensure you have sufficient space to perform a backup.
 
-If you find you cannot perform a backup or restore due to this constraint, and have already deleted older data, contact us through the `SecureDrop Support Portal`_.
+If you find you cannot perform a backup or restore due to this constraint, and have already deleted older data, :doc:`contact us for support </introduction/getting_support>`.
 
 .. note:: Messages and files are deleted asynchronously and one at a time, so if you delete a lot at once, it may take a while for all of the deletions to complete. SecureDrop uses ``shred`` to securely erase files, which takes significantly more time than normal file deletion. You can monitor the progress of queued deletion jobs by logging in to the Application Server over SSH and running
 
     .. code:: sh
     
         sudo journalctl -u securedrop_rqworker
-
-.. _SecureDrop Support Portal: https://support-docs.securedrop.org/
 
 .. _backing_up:
 
@@ -77,9 +75,7 @@ If you are restoring data onto an existing instance (for example, for data recov
 
 If you are reinstalling SecureDrop and then restoring from a backup (for example, for hardware migration, operating system upgrade, or disaster recovery purposes), see :ref:`Migrating Using a Backup <migrating>`.
 
-For other data recovery scenarios, see :ref:`Additional Information <additional_restore_info>` or `contact Support`_.
-
-.. _contact Support: https://support-docs.securedrop.org/
+For other data recovery scenarios, see :ref:`Additional Information <additional_restore_info>` or :doc:`contact Support </introduction/getting_support>`.
 
 .. _restore_data:
 
@@ -177,7 +173,7 @@ If you have additional Admin Workstation USB flash drives, they will no longer h
    .. note::
       Alternatively, if you wish to use different SSH credentials for each Admin Workstation, you may do so. In this case, copy only the first two files above to your additional Admin Workstations.
 
-      Generate per-machine SSH keys and use a clean LUKS-encrypted USB flash drive to transfer the public portions of those keys to your primary Admin Workstation, where you will then add them to the servers' ``authorized_keys`` files, as described :ref:`here <ssh_add_pubkey>`. You may also `contact Support`_ for assistance.
+      Generate per-machine SSH keys and use a clean LUKS-encrypted USB flash drive to transfer the public portions of those keys to your primary Admin Workstation, where you will then add them to the servers' ``authorized_keys`` files, as described :ref:`here <ssh_add_pubkey>`. You may also :doc:`contact Support</introduction/getting_support>` for assistance.
 
 #. Boot into each additional Admin Workstation. Set `an administration password`_ and unlock the persistent volume on the Tails welcome screen. Once logged in, attach the LUKS-encrypted USB flash drive and unlock it.
 
@@ -204,7 +200,6 @@ If you have additional Admin Workstation USB flash drives, they will no longer h
 
 #. Once all Admin Workstations have been updated, securely wipe the files on the LUKS-encrypted USB flash drive, by right-clicking them in the file manager and selecting **Wipe**. Then, reformat the device using the **Disks** utility.
 
-.. _contact Support: https://support-docs.securedrop.org/
 .. _an administration password: https://tails.net/doc/first_steps/welcome_screen/administration_password
 
 .. _additional_restore_info:
@@ -225,9 +220,8 @@ You may, however, restore data, such as submitted files, message history, and jo
 
    securedrop-admin restore --preserve-tor-config sd-backup-2020-07-22--01-06-25.tar.gz
 
-If you require any assistance with migration or data recovery, please `contact Support`_.
+If you require any assistance with migration or data recovery, please :doc:`contact Support</introduction/getting_support>`.
 
-.. _contact Support: https://support-docs.securedrop.org/
 .. |br| raw:: html
 
     <br>

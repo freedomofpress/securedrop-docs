@@ -57,7 +57,7 @@ Like all networked qubes, ``sd-proxy`` uses the ``sys-firewall`` service to conn
 Installing additional software on the SecureDrop Workstation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-While we hope to add advanced tooling and processing options for submitted files down the line, at this time we request that you do not change the configuration of the workstation or install additional software on it. If you have specific needs that you would like to discuss with us, please contact us via Signal, or send us a `PGP-encrypted email`_ at support@freedom.press.
+While we hope to add advanced tooling and processing options for submitted files down the line, at this time we request that you do not change the configuration of the workstation or install additional software on it. If you have specific needs that you would like to discuss with us, please contact us :ref:`via Signal<support_via_signal>`, or send us a `PGP-encrypted email`_ at support@freedom.press.
 
 .. _`PGP-encrypted email`: https://securedrop.org/sites/default/files/fpf-email.asc
 
