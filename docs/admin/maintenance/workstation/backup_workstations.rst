@@ -187,7 +187,7 @@ We suggest restoring only those qubes, install the appropriate Workstation packa
 
      sudo qubes-dom0-update -y qubes-dist-upgrade qubes-dist-upgrade --template-standalone --upgrade
 
-  More information can be found in the `upstream documentation <https://www.qubes-os.org/doc/upgrade/4.2/#clean-installation>`_. Contact Support with any questions.
+  More information can be found in the `upstream documentation <https://www.qubes-os.org/doc/upgrade/4.2/#clean-installation>`_. :doc:`Contact SecureDrop support team</introduction/getting_support>` with any questions.
 
 .. _reapply_journalist_workstation:
 

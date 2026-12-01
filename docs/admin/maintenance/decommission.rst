@@ -83,6 +83,6 @@ The following steps will guide you through the decommissioning of your SecureDro
 #. Destroy Export media, if applicable.
 #. Optional: Factory-reset the firewall.
 #. Update your Landing Page (tips page) to reflect the fact that your organization no longer has SecureDrop.
-#. Notify the SecureDrop Support team that your instance is no longer active.
+#. `Notify the SecureDrop team <https://securedrop.org/help/>`__ that your instance is no longer active.
 
-   If you have any questions about the decommissioning process, or about other secure communications options, please feel free to contact us at securedrop@freedom.press (`GPG encrypted <https://securedrop.org/sites/default/files/fpf-email.asc>`__) or via the `support portal <https://support.freedom.press/>`__.
+If you have any questions about the decommissioning process, please feel free to `contact us <https://securedrop.org/help/>`__.

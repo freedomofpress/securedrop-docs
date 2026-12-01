@@ -260,7 +260,7 @@ your system is trying to use an old copy of the SecureDrop Release Signing Key. 
 
 1. Launch the Qubes GUI Updater from the top righthand tray icon. Ensure the ``fedora-42-xfce`` template is selected.
 2. Run the updater, observing the output in the updater dialog.
-3. If the update is not successful, contact Support and provide the output you see in the dialog.
+3. If the update is not successful, :doc:`contact the SecureDrop support team</introduction/getting_support>` and provide the output you see in the dialog.
 
 ``apply_dom0`` update failures
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -279,7 +279,7 @@ If this does not resolve the issue:
    ``qvm-copy-to-vm work ~/.securedrop_updater/logs/updater-detail.log``
 3. The file can now be found in ``~/QubesIncoming/dom0/`` in the ``work`` qube.
 
-   Send us the file through a secure channel, such as via Signal. We will provide further instructions.
+   Send us the file through a secure channel, such as via :ref:`Signal<support_via_signal>`. We will provide further instructions.
 
 Step 4: Restart the updater
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~

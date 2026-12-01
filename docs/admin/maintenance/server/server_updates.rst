@@ -170,7 +170,7 @@ Report compatibility issues
 
 If you have encountered issues with a kernel update, it is important that you report them to us so that we may incorporate any necessary changes to our updated kernel, and so that we can work with you to switch back to the new kernel as soon as possible.
 
-Run the following commands via SSH from the Admin Workstation:
+Run the following commands via SSH from an ``sd-admin`` Terminal on an Admin Workstation to collect details about your servers:
 
 .. code:: sh
 
@@ -178,12 +178,12 @@ Run the following commands via SSH from the Admin Workstation:
   cd /usr/share/securedrop-admin/ansible-base
   ansible all -b -m setup > ~/server-facts.log
 
-Please also send us a copy of ``/var/log/syslog`` and ``/var/log/dmesg`` for analysis.
+Please also collect ``/var/log/syslog`` and ``/var/log/dmesg``.
 
 You can share ``server-facts.log``, ``syslog`` and ``dmesg`` with us as follows:
 
--  If you are a member of our Support Portal, please create a new issue and attach the files to it.
--  Alternatively, email us at securedrop@freedom.press (`GPG encrypted <https://securedrop.org/sites/default/files/fpf-email.asc>`__) with the subject "SecureDrop kernel facts" and the files attached.
+- Using :ref:`Signal<support_via_signal>`.
+- Alternatively, email us at securedrop@freedom.press (`GPG encrypted <https://securedrop.org/sites/default/files/fpf-email.asc>`__) with the subject "SecureDrop kernel facts" and the files attached.
 
 Once we get your information, we can try to provide assistance to resolve compatibility issues.
 

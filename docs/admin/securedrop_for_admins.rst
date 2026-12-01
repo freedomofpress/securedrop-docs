@@ -45,6 +45,15 @@ As a SecureDrop Administrator, it is your responsibility to:
 * Avoid the installation of unsupported code or patches.
 * :doc:`Decommission SecureDrop after it is no longer in use </admin//maintenance/decommission>`.
 
+.. _monitoring_comms:
+
+Monitoring SecureDrop-related communications
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Release announcements and security advisories are posted to the `SecureDrop blog <https://securedrop.org/news>`__, which is also available as an `RSS feed <https://securedrop.org/news/feed/>`__. You can also follow us on our social media accounts (`Mastodon <https://social.freedom.press/@securedrop>`__, `Bluesky <https://bsky.app/profile/securedrop.org>`__, and `X (formerly Twitter) <https://twitter.com/securedrop>`__).
+
+If you host a SecureDrop, we recommend establishing contact with us via :ref:`Signal<support_via_signal>`, so that we are able to message you there directly in case of urgent and/or sensitive announcements.
+
 Responsibilities of the SecureDrop team
 ---------------------------------------
 
@@ -58,17 +67,6 @@ FPF offers :doc:`paid priority support services </introduction/getting_support>`
 
 When the SecureDrop team becomes aware of a security vulnerability in SecureDrop or its software dependencies, we assess the impact of the vulnerability in the context of existing security mitigations and :doc:`our threat model </appendices/threat_model/threat_model>`. Based on this assessment, we prioritize technical work and external communications.
 
-For high severity issues that require technical changes to SecureDrop, we will issue a point release as soon as possible. As part of issuing a release or advisory, we will post further details on the SecureDrop website and to the support portal.
+For high severity issues that require technical changes to SecureDrop, we will issue a point release as soon as possible. As part of issuing a release or advisory, we will post further details on the `SecureDrop website <https://securedrop.org/news/>`__ and reach out directly to organizations already in touch with us for support via :ref:`Signal<support_via_signal>`.
 
 In rare circumstances when a technical fix is extremely time sensitive, we may provide signed patches to impacted SecureDrop instances. Even in these cases, we ask that you never install code provided to you that is not signed using the current `SecureDrop release key <https://securedrop.org/securedrop-release-key.asc>`__.
-
-When in doubt how to resolve an issue, please avoid following technical instructions that have not been vetted by the SecureDrop team. If you encounter bugs, please `report them <https://github.com/freedomofpress/securedrop/issues/new/choose>`__. For sensitive matters, you can contact us via :ref:`Signal<support_via_Signal>` or via our `contact form <https://securedrop.org/help/>`__.
-
-.. _monitoring_comms:
-
-Monitoring SecureDrop-related communications
---------------------------------------------
-
-Release announcements and security advisories are posted to the `SecureDrop blog <https://securedrop.org/news>`__, which is also available as an `RSS feed <https://securedrop.org/news/feed/>`__. You can also follow us on our social media accounts (`Mastodon <https://social.freedom.press/@securedrop>`__, `Bluesky <https://bsky.app/profile/securedrop.org>`__, and `X (formerly Twitter) <https://twitter.com/securedrop>`__).
-
-We strongly recommend :doc:`joining the SecureDrop support portal </introduction/getting_support>`. As a member of the support portal, you will receive email notifications related to all major announcements, and you can open tickets in case of technical issues. Membership is free of charge.
