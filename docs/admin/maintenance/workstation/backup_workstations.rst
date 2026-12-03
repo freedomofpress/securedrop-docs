@@ -138,7 +138,7 @@ Restore
 Reinstall Qubes OS
 ~~~~~~~~~~~~~~~~~~
 
-To restore a SecureDrop Admin, Journalist or Combined Workstation, follow our :doc:`pre-install tasks </admin/installation/install_qubes>` to provision a Qubes OS system complete with updated base templates, and download the SecureDrop Workstation packages.
+To restore a SecureDrop Admin, Journalist or Combined Workstation, first follow :doc:`all the steps on this page</admin/installation/install_qubes>` to provision a Qubes OS system complete with updated base templates, and install the SecureDrop Workstation packages.
 
 .. _rename_delete_redundant_qubes:
 
@@ -172,7 +172,7 @@ If you are restoring an Admin Workstation, you should ensure you restore:
 - ``sd-admin``
 - ``sd-admin-vault``
 
-If you are restoring a combination Journalist and Admin Workstation, restore all items listed above.
+If you are restoring a Combined Workstation, restore all items listed above.
 
 .. _restore_backup_qubes_note:
 
@@ -212,7 +212,7 @@ If the backup was created from a Workstation before SecureDrop Workstation versi
 
 .. code-block:: sh
 
-   cp ~/$RESTORE_DIR/securedrop-workstation-dom0-config/{sd-journalist.sec,config.json,sd-keys.asc} ~/.config/securedrop-manage/
+      cp ~/$RESTORE_DIR/securedrop-workstation-dom0-config/{sd-journalist.sec,config.json,sd-keys.asc} ~/.config/securedrop-manage/
 
 Optionally, inspect each file before proceeding. The first file should be an ASCII-armored GPG secret key file. The second file should follow the format of the `example configuration file <https://raw.githubusercontent.com/freedomofpress/securedrop-workstation/main/files/config.json.example>`_, with values for its fields (e.g., ``hostname``, ``submission_key_fpr``) specific to your configuration. The file may be formatted in a single line without whitespace. The third file is a backup of key material from ``sd-gpg`` and will be moved into that qube when you have reprovisioned the system.
 
@@ -233,7 +233,7 @@ Reinstall SecureDrop:
 Restore additional keys to ``sd-gpg``
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-If you are restoring a Journalist Workstation, or a Combined Workstation, and have multiple Submission Keys, perform the following commands from a ``dom0`` terminal:
+If you are restoring a Journalist or Combined Workstation and have multiple Submission Keys, perform the following commands from a ``dom0`` terminal:
 
 .. code-block:: sh
 
@@ -245,7 +245,7 @@ If you are restoring a Journalist Workstation, or a Combined Workstation, and ha
 Install Admin Workstation
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
-If you are restoring an Admin Workstation, or a Combined Workstation, you need to reinstall the additional Admin Workstation components.
+If you are restoring an Admin or Combined Workstation, you need to reinstall the additional Admin Workstation components.
 
 .. code-block:: sh
 
