@@ -63,7 +63,7 @@ author = u"SecureDrop Team and Contributors"
 # built documents.
 #
 # The short X.Y version.
-version = "2.14.0"
+version = "2.0.0"
 # The full version, including alpha/beta/rc tags.
 # On the live site, this will be overridden to "stable" or "latest".
 release = os.environ.get("SECUREDROP_DOCS_RELEASE", version)
@@ -147,6 +147,7 @@ html_theme_options = {
     "path_to_docs": "docs/",
     "use_fullscreen_button": False,
     "show_navbar_depth": 1,
+    "announcement":"This documentation is for latest version of SecureDrop. For earlier Tails-based versions, please consult the <a class='announcement' href='https://tails-legacy.securedrop.org'>legacy documentation</a>."
 }
 
 html_sidebars = {
@@ -178,7 +179,6 @@ html_logo = "../static/i/logo.png"
 # so a file named "default.css" will overwrite the builtin "default.css".
 html_static_path = ['_static']
 html_css_files = [
-    'rtd_dark.css',
     'custom.css'
 ]
 

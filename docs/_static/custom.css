@@ -7,3 +7,13 @@ html[data-theme=dark] {
 dt {
     font-weight: normal;
 }
+
+.bd-header-announcement{
+    color: var(--pst-color-text-base);
+    background-color: var(--pst-color-info-bg) !important;
+}
+
+a.announcement {
+    color: var(--pst-color-text-base) !important;
+}
+
