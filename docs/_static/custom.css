@@ -1,0 +1,14 @@
+.announcement-banner {
+    background-color: #313131;
+    color: #ffffff;
+    padding: 12px 20px;
+    font-size: 14px;
+    text-align: center;
+    position: sticky; top: 0; z-index: 999;
+}
+
+.announcement-banner a {
+    color: #ffffff;
+    text-decoration: underline;
+    font-weight: bold;
+}
