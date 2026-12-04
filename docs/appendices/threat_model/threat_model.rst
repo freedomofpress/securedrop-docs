@@ -269,7 +269,7 @@ What a physical seizure of the Source's property can surrender
 -  A physical seizure of, and access to, the Administrator's Tails persistent volume, password database, and two-factor authentication device will allow the attacker to access both servers and the Journalist Interface.
 
 What compromise of the Administrator's property can surrender
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 -  To access the Journalist Interface, the Application Server, or the Monitor Server, the attacker needs to obtain the Administrator's login credentials and the Administrator's two-factor authentication device. Unless the attacker has physical access to the servers, the attacker will also need to obtain the onion service values for the Interface and the servers. This information is stored in a password-protected database in a persistent volume on the Administrator's Tails device. The volume is protected by a passphrase. If the Administrator's two-factor authentication device is a mobile phone, this will also be protected by a passphrase.
 -  An attacker with access to the **Administrator's computer** can:
@@ -317,7 +317,7 @@ What compromise of the Administrator's property can surrender
    -  Trigger arbitrary commands to be executed by the OSSEC agent user, which, assuming the attacker is able to escalate privileges, may affect the Application Server.
 
 What a physical seizure of the Administrator's property can achieve
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 -  Tamper with the hardware.
 -  Prevent the Administrator from working on SecureDrop for some period of time.
@@ -435,14 +435,14 @@ What a physical seizure of the Secure Viewing Station can achieve
    -  View, modify, and delete decrypted submissions, if they are stored in decrypted form on the Secure Viewing Station, or if the Export Device is in use.
 
 What a local network attacker can achieve against the Source, Administrator, or Journalist
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 -  A local network can observe when they are using Tor.
 -  A local network can block Tor and prevent them from accessing SecureDrop.
 -  A local network may be able to deduce use of SecureDrop by looking at request sizes, plaintext uploads and encrypted downloads, although `research suggests this is very difficult <https://blog.torproject.org/critique-website-traffic-fingerprinting-attacks>`__.
 
 What a global adversary can achieve against the Source, Administrator, or Journalist
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 -  A global adversary capable of observing all Internet traffic may have more luck than the local network attacker in deducing use of SecureDrop by looking at request sizes, plaintext uploads and encrypted downloads.
 -  A global adversary may be able to link a Source to a specific SecureDrop server.
