@@ -191,12 +191,21 @@ We suggest restoring only those qubes, install the appropriate Workstation packa
 
 .. _reapply_journalist_workstation:
 
-Install Journalist Workstation
+Restore Journalist Workstation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Restore Journalist Workstation components
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 If you are restoring a Journalist Workstation, or a Combined Workstation, you need to reinstall the additional Journalist Workstation components.
 
-Retrieve the previous SecureDrop Workstation configuration from the backup folder on ``dom0``. From the ``dom0`` home directory:
+First, create the ``securedrop-manage`` config directory:
+
+.. code-block:: sh
+
+   mkdir -p  ~/.config/securedrop-manage/   
+
+Next, retrieve the previous SecureDrop Workstation configuration from the backup folder on ``dom0``. From the ``dom0`` home directory:
 
 .. code-block:: sh
 
@@ -208,7 +217,7 @@ You should see a directory called ``home-restore-$YYYY-MM-DD-HHMMSS/dom0-home/$U
 
    cp ~/$RESTORE_DIR/.config/securedrop-manage/{sd-journalist.sec,config.json,sd-keys.asc} ~/.config/securedrop-manage/
 
-If the backup was created from a Workstation before SecureDrop Workstation version 2.0.0, the path will be different:
+If the backup was created from a Workstation before SecureDrop Workstation version 2.0.0, the source path will be different:
 
 .. code-block:: sh
 
@@ -224,16 +233,19 @@ Verify that the configuration is valid:
 
 If the above command prints ``OK``, the configuration is valid.
 
-Reinstall SecureDrop:
+Apply Journalist Workstation configuration
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Apply the SecureDrop installation with the restored configuration for either a Journalist or Combined Workstation:
 
 .. code-block:: sh
 
    securedrop-manage apply --target journalist
 
 Restore additional keys to ``sd-gpg``
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-If you are restoring a Journalist or Combined Workstation and have multiple Submission Keys, perform the following commands from a ``dom0`` terminal:
+If you are restoring a Journalist or Combined Workstation and have multiple Submission Keys, perform the following commands from a ``dom0`` terminal to restore the keys to ``sd-gpg``:
 
 .. code-block:: sh
 
@@ -242,7 +254,7 @@ If you are restoring a Journalist or Combined Workstation and have multiple Subm
 
 .. _reapply_admin_workstation:
 
-Install Admin Workstation
+Restore Admin Workstation
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
 If you are restoring an Admin or Combined Workstation, you need to reinstall the additional Admin Workstation components.
