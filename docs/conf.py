@@ -15,6 +15,8 @@ from datetime import date
 rst_prolog = """
 .. |qubes_menu| image:: /images/qubes_menu.png
   :alt: Qubes Application menu
+.. |faves_menu| image:: /images/faves.png
+  :alt: Qubes Application Favorites menu
 .. |qubes_menu_gear| image:: /images/qubes_menu_gear.png
   :alt: System Tools 
 .. |SecureDrop admin home| image:: /images/manual/screenshots/journalist-admin_interface_index.png
