@@ -185,7 +185,7 @@ Attacks on network infrastructure
 - OSSEC and/or Daily Journalist Alert SMTP account credentials compromised
 - OSSEC and/or Daily Journalist Alert Secret Key compromised
 - SMTP relay compromised
-- Admin's network is monitored
+- Administrator's network is monitored
 
 Countermeasures in FPF infrastructure
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -215,7 +215,7 @@ Attacks on user behavior or hardware
 - SecureDrop installer misconfigures server/firewall hardware
 - Source uses tor2web or employer/corporate device
 - Source shares that they are using SecureDrop/leaking documents
-- Journalist/Administrator gets phished from a submission or otherwise breaks the Secure Viewing Station airgap with malware
+- Journalist/Administrator gets phished from a submission or otherwise breaks virtual airgap with malware
 
 Countermeasures in user behavior recommendations
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
