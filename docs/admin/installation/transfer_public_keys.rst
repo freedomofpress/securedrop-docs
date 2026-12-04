@@ -15,7 +15,7 @@ Moving the Submission Public Key to ``sd-admin`` for a Combined Workstation (one
 
 If you have opted to create a Combined Workstation, then you should have generated the Submission Key on the same laptop. The Submission Public Key simply needs to be copied from ``dom0`` to the ``sd-admin`` qube.
 
-In the ``dom0`` terminal, run the command:
+In a ``dom0`` terminal (|qubes_menu| **▸** |faves_menu| **▸ dom0 Terminal**), run the command:
 
 .. code-block:: sh
 
@@ -60,25 +60,19 @@ Import Submission Public Key onto the Admin Workstation
 
 2. Open the Qubes Devices menu and find your newly inserted USB flash drive under **USB Storage** at the bottom of the list (indicated by the word **new** in blue).
 
-3. Attach your USB flash drive to **sd-admin**.
+3. Attach your USB flash drive to **sd-admin-usb**.
 
 .. TODO Screenshot
 
-4. Open the file manager in ``sd-admin`` (|qubes_menu| **▸** ``sd-admin`` **▸ Thunar File Manager**).
+4. Open the file manager in ``sd-admin-usb`` (|qubes_menu| **▸** ``sd-admin-usb`` **▸ File Manager**).
 
 5. Select your USB flash drive in the file manager to mount it (and unlock it if it is an encrypted Export Device).
 
 .. TODO Screenshot
 
-6. Right click on the ``sd-public.sec`` file and drag and drop to copy to the **Home** directory.
+6. In a ``dom0`` terminal (|qubes_menu| **▸** |faves_menu| **▸ dom0 Terminal**), run the following command to import the Public Key:
 
-.. TODO Screenshot
-
-7. Open a terminal in ``sd-admin`` (|qubes_menu| **▸** ``sd-admin`` **▸ Xfce Terminal**) and run the following command to move the Submission Public Key:
-
-.. code-block:: sh
-
-    mv ~/sd-public.sec ~/.config/securedrop-admin/.
+.. TODO 
 
 Copy email alert public keys
 ----------------------------
@@ -98,16 +92,17 @@ If you have your public keys available on another computer, you can follow the t
 
 #. Copy each public key onto the USB drive from your source computer.
 #. Insert the USB drive into your Admin Workstation. 
-#. Open the Qubes Devices Widget and find your newly inserted USB flash drive under **USB Storage** at the bottom of the list (indicated by the word **new** in blue). Attach your USB flash drive to the ``sd-admin`` qube.
-#. Open the File Manager in ``sd-admin``: (|qubes_menu| **▸ sd-admin ▸ File Manager**), and mount the drive.
-#. Copy everything to the ``~/.config/securedrop-manage/`` directory. You can use the copy and paste functionality of the file manager. Use the location bar to easily get to the destination directory.
+#. Open the Qubes Devices Widget and find your newly inserted USB flash drive under **USB Storage** at the bottom of the list (indicated by the word **new** in blue). Attach your USB flash drive to the ``sd-admin-usb`` qube.
+#. Open the File Manager in ``sd-admin-usb`` (|qubes_menu| **▸** ``sd-admin-usb`` **▸ File Manager**), and mount the drive.
+
+.. TODO qvm-copy to sd-admin, place in correct location.
 
 Import public keys from a keyserver
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Instead of manually transferring your email public keys, you can request them from keyservers using the known fingerprint. Looking a key up by email address or a shorter key ID format could cause you to obtain a wrong, malicious, or expired key. Instead, we recommend you type out your fingerprint in groups of four (just like GPG prints it) enclosed by double quotes. The reason we suggest this formatting for the fingerprint is simply because it's easiest to type and verify correctly. In the code below simply replace ``<fingerprint>`` with your full, space-separated fingerprint:
 
-Using an ``sd-admin`` terminal (|qubes_menu| **▸** ``sd-admin`` **▸ Xfce Terminal**), download your key and import it into the local keyring: ::
+Using an ``sd-admin`` terminal (|qubes_menu| **▸** |faves_menu| **▸ sd-admin Terminal**), download your key and import it into the local keyring: ::
 
     gpg --recv-key "<fingerprint>"
 
