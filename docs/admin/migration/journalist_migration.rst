@@ -3,9 +3,16 @@ Migrate Journalist Workstation from Tails
 
 These steps will create a new :ref:`Journalist Workstation<glossary_journalist_workstation>` from your existing Tails Journalist Workstation USB flash drive. 
 
-- Typically you will perform these steps on a laptop where you have freshly :doc:`installed Qubes OS and the SecureDrop packages</admin/migration/migrate_install_qubes>` to create a new standalone Journalist Workstation.
+- Typically you will perform these steps on a laptop where you have freshly :doc:`installed Qubes OS</admin/migration/migrate_install_qubes>`.
 
 - Alternatively, you may perform these steps on an :doc:`existing Admin Workstation</admin/migration/admin_migration>` laptop to turn it into a :ref:`Combined Workstation<glossary_combined_workstation>`.
+
+Install SecureDrop Workstation package for Journalist Workstation
+-----------------------------------------------------------------
+
+.. include:: /admin/installation/install_securedrop_packages.rst
+    :start-after: .. _install_securedrop_package_journalist:
+    :end-before: .. _install_securedrop_package_journalist_end:
 
 Import Submission Secret Key
 -----------------------------

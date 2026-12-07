@@ -87,6 +87,7 @@ Summary of installation tasks
    prepare_installation_media
    email_alerts
    install_qubes
+   install_securedrop_packages
    generate_submission_key
    install_admin_workstation
    keepassxc_for_admins
