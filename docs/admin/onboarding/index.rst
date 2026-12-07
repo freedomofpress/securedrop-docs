@@ -49,7 +49,7 @@ Export Devices
 
 In small organizations, a team of Journalists may want to share a single Export Device. In larger organizations, you may want to provision a personal Export Device for each Journalist who may need to :ref:`Export files and transcripts<exporting_export_device>` off their Journalist Workstation. 
 
-:doc:`provisioning_usb`
+:doc:`provision_export_devices`
 
 Offboarding
 -----------
@@ -62,7 +62,7 @@ Equally important to onboarding new users are the steps and procedures to follow
    :maxdepth: 1
    :hidden:
 
-   provisioning_usb
+   provision_export_devices
    add_user
    add_journalist_workstation
    add_admin_workstation
