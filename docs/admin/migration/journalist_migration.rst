@@ -17,7 +17,7 @@ Install SecureDrop Workstation package for Journalist Workstation
 Import from Tails Workstations
 ------------------------------
 
-To create a Journalist Workstation you'll need to import files from both the Secure Viewing Station (SVS) USB drive and either a Tails Admin or Journalist Workstation USB drive:
+To create a Journalist Workstation that can communicate with your existing SecureDrop Servers, you'll need to import files from both the Secure Viewing Station (SVS) USB drive and either a Tails Admin or Journalist Workstation USB drive:
 
 - From a Tails Admin or Journalist Workstation, you details needed for SecureDrop Inbox to connect to the authenticated :ref:`Onion Service<glossary_onion_service>` running on your :ref:`Application Server<glossary_application_server>`.
 
@@ -56,7 +56,7 @@ These steps will guide you through the automated process to import all these fil
 
 7. Once the submission key import is complete, in the ``vault`` file manager, right-click on the **TailsData** sidebar entry, then select **Unmount** and disconnect the SVS USB drive.
 
-8. Next you will be attached to attach a Tails Journalist or Admin Workstation from which to import the Onion Service details; if you also want to copy a Journalist KeePassXC database, use the Tails Journalist Workstation USB drive.
+8. Next you will attach a Tails Journalist or Admin Workstation USB drive from which to import the Onion Service details; if you also want to copy a Journalist KeePassXC database, use the Tails Journalist Workstation USB drive.
 
 9. Connect the Workstation USB to a USB port, then use the Devices Widget in the upper right panel to attach it to the ``vault`` qube. There will be three entries for the USB in the section titled **Data (Block) Devices**. Choose the *unlabeled* entry (*not* the one labeled "TAILS") annotated with a ``sys-usb`` text that ends with a number, like ``sys-usb:sdb2``. That is the persistent volume.
 
