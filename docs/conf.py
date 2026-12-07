@@ -23,7 +23,7 @@ rst_prolog = """
    :alt: The Admin Interface displays an 'Add User' button.
 .. |Add a new user| image:: /images/manual/screenshots/journalist-admin_add_user_totp.png
    :alt: The form used to create new users displays a pre-generated Diceware passphrase.
-
+.. |blue_qube| image:: /images/blue_qube.png
 
 """
 
