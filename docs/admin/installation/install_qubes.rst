@@ -52,7 +52,7 @@ Likewise, SecureBoot is not fully supported by Qubes OS, and cannot be used with
 For instructions on how to enable or disable the SecureBoot feature for your device, please consult the manufacturer's manual for BIOS settings, as they differ for each make and model.
 
 Install Qubes OS (estimated wait time: 30-45 minutes)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+-----------------------------------------------------
 
 Before starting the installation, please ensure that:
 
