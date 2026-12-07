@@ -29,23 +29,27 @@ If you have opted to create distinct Admin and Journalist Workstations, then you
 Export Submission Public Key from a Journalist Workstation
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-1. Insert a USB flash drive into your Journalist Workstation. You may use an encrypted drive such as an :ref:`Export Device<glossary_export_device>`, but it is not necessary for transferring public keys.
+1. Start the ``vault`` qube using the Qubes Domains menu |blue_qube|.
 
-2. Open the Qubes Devices Widget and find your newly inserted USB flash drive under **USB Storage** at the bottom of the list (indicated by the word **new** in blue). Attach your USB flash drive to a the **vault** qube.
+.. TODO Screenshot, starting ``vault``
+
+2. Insert a USB flash drive into your Journalist Workstation. You may use an encrypted drive such as an :ref:`Export Device<glossary_export_device>`, but it is not necessary for transferring public keys.
+
+3. Open the Qubes Devices Widget and find your newly inserted USB flash drive under **USB Storage** at the bottom of the list (indicated by the word **new** in blue). Attach it to the **vault** qube.
 
 .. TODO Screenshot
 
-3. From a ``dom0`` terminal (|qubes_menu| **▸** |qubes_menu_gear| **▸ Other ▸ Xfce Terminal**) run the following command to export your Submission Public Key to the USB drive:
+4. From a ``dom0`` terminal (|qubes_menu| **▸** |qubes_menu_gear| **▸ Other ▸ Xfce Terminal**) run the following command to export your Submission Public Key to the USB drive:
 
 .. code-block:: sh
 
     securedrop-generate-submission-key export --target usb
 
-4. You will be prompted to select a location to export the key in the ``vault`` qube. Select your USB drive on the left and choose the location on the drive to save the key.
+5. You will be prompted to select a location to export the key in the ``vault`` qube. Select your USB drive on the left and choose the location on the drive to save the key.
 
 .. TODO Screenshot
 
-5. Use the Qubes Devices menu to detach the USB flash drive. Then shut down the ``vault`` qube.
+6. Use the Qubes Devices menu to detach the USB flash drive. Then shut down the ``vault`` qube.
 
 .. TODO Screenshot
 
@@ -54,11 +58,13 @@ Export Submission Public Key from a Journalist Workstation
 Import Submission Public Key onto the Admin Workstation
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-1. Insert the USB flash drive containing the exported Submission Public Key into the Admin Workstation.
+1. Start the ``sd-admin-usb`` qube using the Qubes Domains menu |blue_qube|.
 
-2. Open the Qubes Devices menu and find your newly inserted USB flash drive under **USB Storage** at the bottom of the list (indicated by the word **new** in blue).
+.. TODO Screenshot
 
-3. Attach your USB flash drive to **sd-admin-usb**.
+2. Insert the USB flash drive containing the exported Submission Public Key into the Admin Workstation.
+
+3. Open the Qubes Devices menu and find your newly inserted USB flash drive under **USB Storage** at the bottom of the list (indicated by the word **new** in blue). Attach it to **sd-admin-usb**.
 
 .. TODO Screenshot qubes devices menu attaching to sd-admin-usb
 
@@ -73,13 +79,13 @@ Import Submission Public Key onto the Admin Workstation
 .. TODO Screenshot right click on file in sd-admin-usb, copy to another qube. 
 .. TODO Screenshot dom0 confirmation qvm-copy dialog
 
-5. Your Submission Public Key has now been copied to ``sd-admin``. Open the file manager in ``sd-admin`` (|qubes_menu| **▸** |faves_menu| **▸ sd-admin Files**) and navigate to the ``~/QubesIncoming/sd-admin-usb`` directory where you should see your key file, ``SecureDrop.asc``. 
+7. Your Submission Public Key has now been copied to ``sd-admin``. Open the file manager in ``sd-admin`` (|qubes_menu| **▸** |faves_menu| **▸ sd-admin Files**) and navigate to the ``~/QubesIncoming/sd-admin-usb`` directory where you should see your key file, ``SecureDrop.asc``. 
 
 .. TODO Screenshot file in directory
 
-6. Move your Submission Public key to ``~/.config/securedrop-admin`` in ``sd-admin``. This is inside a hidden directory (``.config``), so it is not visible in the file manager. Right click on your key and **Cut** the file.
+8. Move your Submission Public key to ``~/.config/securedrop-admin`` in ``sd-admin``. This is inside a hidden directory (``.config``), so it is not visible in the file manager. Right click on your key and **Cut** the file.
 
-7. Enter ``~/.config/securedrop-admin/`` into the location bar of the file manager to take you to the destination directory. Paste the key file here. 
+9. Enter ``~/.config/securedrop-admin/`` into the location bar of the file manager to take you to the destination directory. Paste the key file here. 
 
 .. TODO Screenshot desired final state, key file in ~/.config/securedrop-admin in ``sd-admin``
 
