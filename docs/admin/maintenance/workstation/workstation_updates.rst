@@ -19,7 +19,7 @@ You can find the version number of the SecureDrop Inbox running on your workstat
 
 The version number for the SecureDrop Workstation itself can be found by running the following command in a ``dom0`` Terminal: ::
 
-  sudo dnf list securedrop-workstation-dom0-config
+  sudo dnf list securedrop-*-dom0-config
 
 Troubleshooting updates
 -----------------------
