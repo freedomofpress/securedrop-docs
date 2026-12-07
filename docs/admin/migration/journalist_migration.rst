@@ -14,12 +14,18 @@ Install SecureDrop Workstation package for Journalist Workstation
     :start-after: .. _install_securedrop_package_journalist:
     :end-before: .. _install_securedrop_package_journalist_end:
 
-Import Submission Secret Key
------------------------------
+Import from Tails Workstations
+------------------------------
 
-In order to decrypt submissions, you will need a copy of the `Submission Secret Key <https://docs.securedrop.org/en/stable/glossary.html#submission-key>`_ from your SecureDrop instance's Secure Viewing Station (SVS).
+To create a Journalist Workstation you'll need to import files from both the Secure Viewing Station (SVS) USB drive and either a Tails Admin or Journalist Workstation USB drive:
 
-To protect this key and preserve the air gap, you will need to connect the SVS USB to a qube with no network access, and copy it from there to ``dom0``. You cannot directly copy and paste to ``dom0`` - instead, follow the steps below:
+- From a Tails Admin or Journalist Workstation, you details needed for SecureDrop Inbox to connect to the authenticated :ref:`Onion Service<glossary_onion_service>` running on your :ref:`Application Server<glossary_application_server>`.
+
+- An existing Journalist KeePassXC database can also be imported from a Tails Journalist Workstation so the Journalist can continue using the saved credentials to log in to SecureDrop Inbox and unlock :ref:`Export Devices<glossary_export_device>`. If you also want to copy a Journalist KeePassXC database, use a Tails Journalist Workstation USB drive.
+
+- From the Secure Viewing Station, you'll import your SecureDrop instance's :ref:`Submission Secret Key<glossary_submission_key>` used by SecureDrop Inbox to decrypt incoming messages and files. To protect this key, you will disable network access during the import process.
+
+These steps will guide you through the automated process to import all these files to the needed locations on your new Journalist Workstation:
 
 1. Use the Network Manager widget in the upper right panel to disable your network connection. These instructions refer to the ``vault`` qube, which has no network access by default, but if the SVS USB is attached to another qube by mistake, this will offer some protection against exfiltration.
 
@@ -37,45 +43,44 @@ To protect this key and preserve the air gap, you will need to connect the SVS U
 
 |Unlock TailsData|
 
-5. Open a ``dom0`` terminal via |qubes_menu| **▸** |qubes_menu_gear| **▸ Other ▸ Xfce Terminal**. Once the terminal window opens, run the following command to import the submission key:
+5. Open a ``dom0`` terminal (|qubes_menu| **▸** |qubes_menu_gear| **▸ Other ▸ Xfce Terminal**). Once the terminal window opens, run the following command to import the submission key:
 
 .. code-block:: sh 
 
     securedrop-manage import --from=tails --target journalist
 
-Follow the command prompts to complete submission key import. 
+6. Follow the command prompts to import the Submission Secret key. 
 
 .. note::
   If there are multiple keys present on the device, ``securedrop-manage import --from=tails --target journalist`` will print the fingerprints of those keys for you to select which to use as the Submission Secret Key. You can open ``<source interface address>.onion/metadata`` in Tor Browser on another network-connected computer to check the correct key fingerprint used by your SecureDrop instance.
 
-6. Once the submission key import is complete, in the ``vault`` file manager, right-click on the **TailsData** sidebar entry, then select **Unmount** and disconnect the SVS USB.
+7. Once the submission key import is complete, in the ``vault`` file manager, right-click on the **TailsData** sidebar entry, then select **Unmount** and disconnect the SVS USB drive.
 
-7. If you were prompted for a passphrase during import, you will now need to remove the passphrase on ``sd-journalist.sec``. See :doc:`/admin/migration/removing_gpg_passphrase`.
+8. Next you will be attached to attach a Tails Journalist or Admin Workstation from which to import the Onion Service details; if you also want to copy a Journalist KeePassXC database, use the Tails Journalist Workstation USB drive.
 
-.. _copy_journalist:
+9. Connect the Workstation USB to a USB port, then use the Devices Widget in the upper right panel to attach it to the ``vault`` qube. There will be three entries for the USB in the section titled **Data (Block) Devices**. Choose the *unlabeled* entry (*not* the one labeled "TAILS") annotated with a ``sys-usb`` text that ends with a number, like ``sys-usb:sdb2``. That is the persistent volume.
 
-Import Onion Service details (and Journalist KeePassXC database)
-----------------------------------------------------------------
+10. In the the ``vault`` file manager, select the persistent volume's listing in the lower left sidebar. It will be named ``N GB encrypted``, where N is the size of the persistent volume. Enter the SVS persistent volume passphrase to unlock and mount it. When asked if you would like to forget the password immediately or remember it until you logout, choose the option to **Forget password immediately**.
 
-SecureDrop Inbox connects to your SecureDrop's authenticated :ref:`Onion Service<glossary_onion_service>` to sync messages and files from Sources and Journalist replies. In order to do so, it will need the Onion Service address and authentication details found on a Tails Admin or Journalist Workstation USB drive.
+.. note::
 
-An existing Journalist KeePassXC database can also be imported from a Tails Journalist Workstation so the Journalist can continue using the saved credentials to log in to SecureDrop Inbox and unlock :ref:`Export Devices<glossary_export_device>`. 
+  You will receive a message that says **Failed to open directory "TailsData"**. This is normal behavior and will not cause any issues with the subsequent steps.
 
-1. Locate an Tails Admin Workstation or Tails Journalist Workstation USB drive. Both hold the Onion Service address and authentication token; if you also want to copy a Journalist KeePassXC database, use the Tails Journalist Workstation USB drive.
+11. Follow the command prompts to import the Onion Service details and Journalist KeePassX database. 
 
-2. Connect the USB drive to a USB port on the Qubes computer, then use the Devices Widget in the upper right panel to attach it to the ``vault`` qube. There will be 3 listings for the USB in the widget: one for the base USB, one for the Tails partition on the USB, labeled **Tails**, and a 3rd unlabeled listing, for the persistent volume. Choose the third listing.
+12. Once the import is complete, in the ``vault`` file manager, right-click on the **TailsData** sidebar entry, then select **Unmount** and disconnect the Workstation USB drive.
 
-3. In the the ``vault`` file manager, select the persistent volume's listing in the lower left sidebar. It will be named ``N GB encrypted``, where N is the size of the persistent volume. Enter the persistent volume passphrase to unlock and mount it. When prompted, select the option to **Forget password immediately**.
-
-4. In a ``dom0`` terminal (|qubes_menu| **▸** |qubes_menu_gear| **▸ Other ▸ Xfce Terminal**), run the ``securedrop-manage`` command to import the Onion Service address and authentication token:
+13. Verify that the import was successful by running the following command in a dom0 terminal (|qubes_menu| **▸** |qubes_menu_gear| **▸ Other ▸ Xfce Terminal**):
 
 .. code-block:: sh 
 
-    securedrop-manage import --from=tails --target journalist
+   securedrop-manage validate --target journalist
 
-The command will print out the imported details to confirm before proceeding.
+13. If both imports were successful, re-enable the network connection using the Network Manager widget in the upper right panel.
 
-5. If you used an Tails Admin Workstation USB drive, or you don't intend to copy a password database to this workstation (below), safely disconnect the USB drive now. In the ``vault`` file manager, right-click on the **TailsData** sidebar entry, then select **Unmount** and disconnect the USB drive.
+.. note:: If you were prompted for a passphrase during import of the Submission Secret key, you will now need to remove the passphrase on ``sd-journalist.sec``. See :doc:`/admin/migration/removing_gpg_passphrase`.
+
+.. note:: If you imported a Journalist KeePassXC database, it will be available in the ``sd-journalist-vault`` qube. 
 
 .. include:: /admin/installation/install_journalist.rst
   :start-after: .. _install_securedrop_workstation:
