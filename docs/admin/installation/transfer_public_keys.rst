@@ -26,28 +26,26 @@ Importing the Submission Public Key to ``sd-admin`` from separate Journalist Wor
 
 If you have opted to create distinct Admin and Journalist Workstations, then your Submission Key needs to be copied from the Journalist Workstation onto the Admin Workstation and placed in the ``sd-admin`` qube using a USB flash drive.
 
-.. TODO waiting for commands
-
 Export Submission Public Key from a Journalist Workstation
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-1. Insert a USB flash drive into your Journalist Workstation. You may use an encrypted drive such as an :ref:`Export Device<glossary_export_device>`, but it is not necessary for transferring the public key.
+1. Insert a USB flash drive into your Journalist Workstation. You may use an encrypted drive such as an :ref:`Export Device<glossary_export_device>`, but it is not necessary for transferring public keys.
 
-2. Open the Qubes Devices Widget and find your newly inserted USB flash drive under **USB Storage** at the bottom of the list (indicated by the word **new** in blue).
-
-3. Attach your USB flash drive to a the **vault** qube.
+2. Open the Qubes Devices Widget and find your newly inserted USB flash drive under **USB Storage** at the bottom of the list (indicated by the word **new** in blue). Attach your USB flash drive to a the **vault** qube.
 
 .. TODO Screenshot
 
-4. Open the file manager in the ``vault`` (|qubes_menu| **▸** **vault** **▸ Thunar File Manager**).
+3. From a ``dom0`` terminal (|qubes_menu| **▸** |qubes_menu_gear| **▸ Other ▸ Xfce Terminal**) run the following command to export your Submission Public Key to the USB drive:
+
+.. code-block:: sh
+
+    securedrop-generate-submission-key export --target usb
+
+4. You will be prompted to select a location to export the key in the ``vault`` qube. Select your USB drive on the left and choose the location on the drive to save the key.
 
 .. TODO Screenshot
 
-5. Select your USB flash drive in the file manager to mount it (and unlock it if it is an encrypted Export Device).
-
-.. TODO import key to sd-admin
-
-6. Use the Qubes Devices menu to detach the USB flash drive. Then shut down the ``vault`` qube.
+5. Use the Qubes Devices menu to detach the USB flash drive. Then shut down the ``vault`` qube.
 
 .. TODO Screenshot
 
@@ -56,23 +54,34 @@ Export Submission Public Key from a Journalist Workstation
 Import Submission Public Key onto the Admin Workstation
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-1. Insert the USB flash drive into the Admin Workstation.
+1. Insert the USB flash drive containing the exported Submission Public Key into the Admin Workstation.
 
 2. Open the Qubes Devices menu and find your newly inserted USB flash drive under **USB Storage** at the bottom of the list (indicated by the word **new** in blue).
 
 3. Attach your USB flash drive to **sd-admin-usb**.
 
-.. TODO Screenshot
+.. TODO Screenshot qubes devices menu attaching to sd-admin-usb
 
 4. Open the file manager in ``sd-admin-usb`` (|qubes_menu| **▸** ``sd-admin-usb`` **▸ File Manager**).
 
-5. Select your USB flash drive in the file manager to mount it (and unlock it if it is an encrypted Export Device).
+5. Select your USB flash drive in the file manager to mount it.
 
-.. TODO Screenshot
+.. TODO Screenshot sd-admin-usb file manager, opening usb drive
 
-6. In a ``dom0`` terminal (|qubes_menu| **▸** |faves_menu| **▸ dom0 Terminal**), run the following command to import the Public Key:
+6. Find your Submission Public Key (called ``SecureDrop.asc``) and right-click on it. Select **Copy to another qube**. The destination qube should be ``sd-admin``.
 
-.. TODO 
+.. TODO Screenshot right click on file in sd-admin-usb, copy to another qube. 
+.. TODO Screenshot dom0 confirmation qvm-copy dialog
+
+5. Your Submission Public Key has now been copied to ``sd-admin``. Open the file manager in ``sd-admin`` (|qubes_menu| **▸** |faves_menu| **▸ sd-admin Files**) and navigate to the ``~/QubesIncoming/sd-admin-usb`` directory where you should see your key file, ``SecureDrop.asc``. 
+
+.. TODO Screenshot file in directory
+
+6. Move your Submission Public key to ``~/.config/securedrop-admin`` in ``sd-admin``. This is inside a hidden directory (``.config``), so it is not visible in the file manager. Right click on your key and **Cut** the file.
+
+7. Enter ``~/.config/securedrop-admin/`` into the location bar of the file manager to take you to the destination directory. Paste the key file here. 
+
+.. TODO Screenshot desired final state, key file in ~/.config/securedrop-admin in ``sd-admin``
 
 Copy email alert public keys
 ----------------------------
@@ -88,14 +97,8 @@ Copy public keys using a USB flash drive
 
 You can request the public keys from keyservers using the known fingerprint or email address, but it's best to copy the key from a trusted and verified source.
 
-If you have your public keys available on another computer, you can follow the these steps to transfer your them to the Admin Workstation. The public keys are not sensitive, so you can use any standard FAT32 formatted USB flash drive that is readable by any operating system.
+If you have your public keys available on another computer, copy them onto a FAT32 formatted USB drive that is readable by any operating system and follow the :ref:`same steps for importing the Submission Public Key<import_to_admin_workstation>` to place the public keys in the ``~/.config/securedrop-admin`` direction on ``sd-admin``. 
 
-#. Copy each public key onto the USB drive from your source computer.
-#. Insert the USB drive into your Admin Workstation. 
-#. Open the Qubes Devices Widget and find your newly inserted USB flash drive under **USB Storage** at the bottom of the list (indicated by the word **new** in blue). Attach your USB flash drive to the ``sd-admin-usb`` qube.
-#. Open the File Manager in ``sd-admin-usb`` (|qubes_menu| **▸** ``sd-admin-usb`` **▸ File Manager**), and mount the drive.
-
-.. TODO qvm-copy to sd-admin, place in correct location.
 
 Import public keys from a keyserver
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -129,7 +132,7 @@ Custom CA certificate
 
 The Postfix configuration enforces certificate verification, and requires both a valid certificate and STARTTLS support on the SMTP relay. By default the system CAs will be used for validating the relay certificate.
 
-If you need to provide a custom CA to perform the validation, copy the cert file to ``~/.config/securedrop-admin`` using the same procedure :ref:`described above<copy_email_public_keys_usb>`, and add a new variable to ``~/.config/securedrop-admin/site-specific``: ::
+If you need to provide a custom CA to perform the validation, copy the cert file to the ``~/.config/securedrop-admin`` directory on ``sd-admin`` using the same procedure :ref:`described above<import_to_admin_workstation>`, and add a new variable to ``~/.config/securedrop-admin/site-specific``: ::
 
     smtp_relay_cert_override_file: MyOrg.crt
 
