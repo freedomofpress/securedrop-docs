@@ -182,6 +182,3 @@ At any point after the successful installation of SecureDrop, if you cannot SSH 
 
 .. |screenshot_start_resume_qube| image:: /images/screenshot_start_resume_qube.png
 
-.. |blue_qube| image:: /images/blue_qube.png
-  :alt: Qubes Domains menu
-
