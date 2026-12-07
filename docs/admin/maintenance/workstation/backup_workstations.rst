@@ -172,7 +172,7 @@ If you are restoring an Admin Workstation, you should ensure you restore:
 - ``sd-admin``
 - ``sd-admin-vault``
 
-If you are restoring a combination Journalist and Admin Workstation, restore all items listed above.
+If you are restoring a Combined Workstation, restore all items listed above.
 
 .. _restore_backup_qubes_note:
 
@@ -191,12 +191,21 @@ We suggest restoring only those qubes, install the appropriate Workstation packa
 
 .. _reapply_journalist_workstation:
 
-Install Journalist Workstation
+Restore Journalist Workstation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Restore Journalist Workstation components
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 If you are restoring a Journalist Workstation, or a Combined Workstation, you need to reinstall the additional Journalist Workstation components.
 
-Retrieve the previous SecureDrop Workstation configuration from the backup folder on ``dom0``. From the ``dom0`` home directory:
+First, create the ``securedrop-manage`` config directory:
+
+.. code-block:: sh
+
+   mkdir -p  ~/.config/securedrop-manage/   
+
+Next, retrieve the previous SecureDrop Workstation configuration from the backup folder on ``dom0``. From the ``dom0`` home directory:
 
 .. code-block:: sh
 
@@ -206,7 +215,13 @@ You should see a directory called ``home-restore-$YYYY-MM-DD-HHMMSS/dom0-home/$U
 
 .. code-block:: sh
 
-   cp ~/$RESTORE_DIR/securedrop-workstation-dom0-config/{sd-journalist.sec,config.json,sd-keys.asc} ~/.config/securedrop-manage/
+   cp ~/$RESTORE_DIR/.config/securedrop-manage/{sd-journalist.sec,config.json,sd-keys.asc} ~/.config/securedrop-manage/
+
+If the backup was created from a Workstation before SecureDrop Workstation version 2.0.0, the source path will be different:
+
+.. code-block:: sh
+
+      cp ~/$RESTORE_DIR/securedrop-workstation-dom0-config/{sd-journalist.sec,config.json,sd-keys.asc} ~/.config/securedrop-manage/
 
 Optionally, inspect each file before proceeding. The first file should be an ASCII-armored GPG secret key file. The second file should follow the format of the `example configuration file <https://raw.githubusercontent.com/freedomofpress/securedrop-workstation/main/files/config.json.example>`_, with values for its fields (e.g., ``hostname``, ``submission_key_fpr``) specific to your configuration. The file may be formatted in a single line without whitespace. The third file is a backup of key material from ``sd-gpg`` and will be moved into that qube when you have reprovisioned the system.
 
@@ -218,28 +233,31 @@ Verify that the configuration is valid:
 
 If the above command prints ``OK``, the configuration is valid.
 
-Reinstall SecureDrop:
+Apply Journalist Workstation configuration
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Apply the SecureDrop installation with the restored configuration for either a Journalist or Combined Workstation:
 
 .. code-block:: sh
 
    securedrop-manage apply --target journalist
 
 Restore additional keys to ``sd-gpg``
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-If you are restoring a Journalist Workstation, or a Combined Workstation, and have multiple Submission Keys, perform the following commands from a ``dom0`` terminal:
+If you are restoring a Journalist or Combined Workstation and have multiple Submission Keys, perform the following commands from a ``dom0`` terminal to restore the keys to ``sd-gpg``:
 
 .. code-block:: sh
 
-   qvm-copy-to-vm sd-gpg $RESTORE_DIR/securedrop-workstation-dom0-config/sd-keys.asc
+   qvm-copy-to-vm sd-gpg $RESTORE_DIR/.config/securedrop-manage/sd-keys.asc
    qvm-run sd-gpg 'gpg --import /home/user/QubesIncoming/dom0/sd-keys.asc'
 
 .. _reapply_admin_workstation:
 
-Install Admin Workstation
+Restore Admin Workstation
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
-If you are restoring an Admin Workstation, or a Combined Workstation, you need to reinstall the additional Admin Workstation components.
+If you are restoring an Admin or Combined Workstation, you need to reinstall the additional Admin Workstation components.
 
 .. code-block:: sh
 
