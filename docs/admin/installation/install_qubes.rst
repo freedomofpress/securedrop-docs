@@ -163,11 +163,36 @@ First, you must configure the Qubes-Contrib repo:
   sudo qubes-dom0-update -y qubes-repo-contrib
   sudo qubes-dom0-update --clean -y securedrop-workstation-keyring
 
-3. The SecureDrop Release keyring will be installed on your machine. Wait 15 seconds for the key to be imported into the ``rpm`` database. Then then install the necessary SecureDrop packages and remove the Qubes-Contrib repo:
+3. The SecureDrop Release keyring will be installed on your machine. Wait 15 seconds for the key to be imported into the ``rpm`` database. Then install the necessary SecureDrop packages depending on the product you want to install and remove the Qubes-Contrib repo:
+
+
+Admin Workstation
+~~~~~~~~~~~~~~~~~
+
+.. code-block:: sh
+
+  sudo qubes-dom0-update --clean -y securedrop-admin-dom0-config
+  sudo dnf -y remove qubes-repo-contrib
+
+
+
+Journalist Workstation
+~~~~~~~~~~~~~~~~~~~~~~
 
 .. code-block:: sh
 
   sudo qubes-dom0-update --clean -y securedrop-workstation-dom0-config
   sudo dnf -y remove qubes-repo-contrib
+
+
+
+Combined (Journalist & Admin) Workstation
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: sh
+
+  sudo qubes-dom0-update --clean -y securedrop-workstation-dom0-config securedrop-admin-dom0-config
+  sudo dnf -y remove qubes-repo-contrib
+
 
 
