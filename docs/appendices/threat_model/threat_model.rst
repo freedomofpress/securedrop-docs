@@ -1,9 +1,11 @@
 Threat model
 ============
 
-This document outlines the threat model for SecureDrop 0.3 and is inspired by a `document Adam Langley wrote for Pond <https://web.archive.org/web/20150326154506/https://pond.imperialviolet.org/threat.html>`__. The threat model is defined in terms of what each possible adversary can achieve. This document is always a work in progress. If you have questions or comments, please open an issue on GitHub or send an email to securedrop@freedom.press.
+This document outlines the threat model developed for the original Tails-based SecureDrop. It is presented here because the content is still broadly relevant to the current SecureDrop implementation. 
 
-The threat model for the `SecureDrop Workstation based on Qubes OS <https://workstation.securedrop.org/>`__ is summarized in a `separate document <https://github.com/freedomofpress/securedrop-workstation/#user-content-threat-model>`__.
+This threat model is defined in terms of what each possible adversary can achieve, inspired by a `document Adam Langley wrote for Pond <https://web.archive.org/web/20150326154506/https://pond.imperialviolet.org/threat.html>`__.
+
+A briefer, but more up-to-date threat model addressing the Qubes-based Workstation can be found `here <https://github.com/freedomofpress/securedrop-workstation/#user-content-threat-model>`__.
 
 Actors
 ------
@@ -29,7 +31,7 @@ The following table of the users who interact with the SecureDrop web applicatio
 |                  | * Download *all* GPG-encrypted messages from *all* sources |
 |                  | * Reply to *all* sources                                   |
 +------------------+------------------------------------------------------------+
-| Admin            | * Download *all* GPG-encrypted documents from *all* sources|
+| Administrator    | * Download *all* GPG-encrypted documents from *all* sources|
 |                  | * Download *all* GPG-encrypted messages from *all* sources |
 |                  | * Reply to *all* sources                                   |
 |                  | * Change the SecureDrop instance logo                      |
@@ -110,17 +112,17 @@ Assumptions about the Source
 -  The Source follows our :doc:`guidelines </source/source>` for using SecureDrop.
 -  The Source is accessing an authentic SecureDrop site.
 
-Assumptions about the admin and the Journalist
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Assumptions about the Administrator and the Journalist
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
--  The admin and the Journalist act reasonably and in good faith, e.g. if either of them were to give their credentials or private key material to the attacker that would be unreasonable.
--  The admin and the Journalist obtain authentic copies of Tails.
+-  The Administrator and the Journalist act reasonably and in good faith, e.g. if either of them were to give their credentials or private key material to the attacker that would be unreasonable.
+-  The Administrator and the Journalist obtain authentic copies of Tails.
 -  The Journalist follows our :doc:`guidelines </journalist/journalist>` for using SecureDrop and working with submitted documents.
 
 Assumptions about the person installing SecureDrop
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
--  This person (usually the admin) acts reasonably and in good faith, e.g. if they were to give the attacker system-level access that would be unreasonable.
+-  This person (usually the Administrator) acts reasonably and in good faith, e.g. if they were to give the attacker system-level access that would be unreasonable.
 -  The person obtains an authentic copy of SecureDrop and its dependencies.
 -  The person follows our guidelines for :doc:`installing SecureDrop </admin/installation/index>`, :doc:`maintaining the system </admin/maintenance/index>`, setting up the :ref:`landing page <Landing Page>` for the organization, and :doc:`managing users</admin/onboarding/index>`.
 
@@ -130,7 +132,7 @@ Assumptions about the Source's computer
 -  The computer correctly executes Tails or Tor Browser.
 -  The computer is not compromised by malware.
 
-Assumptions about the Admin Workstation and the *Journalist Workstation*
+Assumptions about the Admin Workstation and the Journalist Workstation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 -  The computer correctly executes Tails.
@@ -201,20 +203,20 @@ What a compromise of the Application Server can surrender
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 -  The server sees the plaintext codename, used as the login identifier, of every Source.
--  The server sees all HTTP requests made by theSource, the admin, and the Journalist.
+-  The server sees all HTTP requests made by theSource, the Administrator, and the Journalist.
 -  The server sees the plaintext submissions of every Source.
 -  The server sees the plaintext communication between Journalists and their Sources.
 -  The server stores the onion service private key for the Source interface.
--  The server stores the onion service private key and authentication token for the *Journalist Interface*.
+-  The server stores the onion service private key and authentication token for the Journalist Interface.
 -  The server stores and (optional) TLS private key and certificate (if HTTPS is enabled on the Source interface)
 -  The server stores hashes of codenames, created with scrypt and randomly-generated salts.
 -  The server stores journalist password hashes, created with script and randomly-generated salts, as well as TOTP seeds.
 -  The server stores only encrypted submissions and communication on disk.
 -  The server stores a GPG key for each Source, with the Source's codename as the passphrase.
 -  The server may `store plaintext submissions in memory for at most 24 hours <https://github.com/freedomofpress/securedrop/pull/805>`__.
--  The server stores sanitized Tor logs, created using the `SafeLogging option <https://www.torproject.org/docs/tor-manual.html.en>`__, for the Source Interface, the *Journalist Interface*, and SSH.
--  The server stores both access and error logs for the *Journalist Interface*.
--  The server stores connection history and audit logs for the admin.
+-  The server stores sanitized Tor logs, created using the `SafeLogging option <https://www.torproject.org/docs/tor-manual.html.en>`__, for the Source Interface, the Journalist Interface, and SSH.
+-  The server stores both access and error logs for the Journalist Interface.
+-  The server stores connection history and audit logs for the Administrator.
 -  The server can connect to the Monitor Server using an SSH key and a passphrase.
 
 What a compromise of the Monitor Server can surrender
@@ -225,7 +227,7 @@ What a compromise of the Monitor Server can surrender
 -  The server stores plaintext credentials for the SMTP relay used to send OSSEC alerts.
 -  The server stores the email address the encrypted OSSEC alerts are sent to.
 -  The server stores sanitized Tor logs, created using the `SafeLogging option <https://www.torproject.org/docs/tor-manual.html.en>`__, for SSH.
--  The server stores connection history and audit logs for the admin.
+-  The server stores connection history and audit logs for the Administrator.
 -  The server stores OSSEC and Procmail logs on disk.
 -  The server can connect to the Application Server using an SSH key and a passphrase.
 
@@ -233,7 +235,7 @@ What a compromise of the workstations can surrender
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 -  The Admin Workstation requires Tails with a persistent volume, which stores information such as GPG and SSH keys, as well as a :doc:`database with passphrases </appendices/passphrases>` for the Application Server, the Monitor Server, and the GPG key the Monitor Server will encrypt OSSEC alerts to.
--  The *Journalist Workstation* requires Tails with a persistent volume, which stores information such as the onion service value required to connect to the *Journalist Interface*, as well as a :doc:`database with passphrases </appendices/passphrases>` for the *Journalist Interface*.
+-  The Journalist Workstation requires Tails with a persistent volume, which stores information such as the onion service value required to connect to the Journalist Interface, as well as a :doc:`database with passphrases </appendices/passphrases>` for the Journalist Interface.
 -  The Secure Viewing Station requires Tails with a persistent volume, which stores information such as the SecureDrop application's GPG key, as well as a :doc:`database with the passphrase </appendices/passphrases>` for that key.
 
 What a compromise of the Source's property can surrender
@@ -258,32 +260,32 @@ What a physical seizure of the Source's property can surrender
 -  Tamper with the hardware.
 -  A physical seizure of, and access to, the Source's codename will allow the attacker to access the Source Interface as that Source.
 
--  A physical seizure of the admin's property will allow the attacker to:
+-  A physical seizure of the Administrator's property will allow the attacker to:
 
-   -  Prevent the admin from working on SecureDrop for some period of time.
+   -  Prevent the Administrator from working on SecureDrop for some period of time.
    -  Access any stored, decrypted documents taken off the Secure Viewing Station.
    -  If the property is seized while powered on, the attacker can also analyze any plaintext information that resides in RAM.
 
--  A physical seizure of, and access to, the admin's Tails persistent volume, password database, and two-factor authentication device will allow the attacker to access both servers and the *Journalist Interface*.
+-  A physical seizure of, and access to, the Administrator's Tails persistent volume, password database, and two-factor authentication device will allow the attacker to access both servers and the Journalist Interface.
 
-What compromise of the admin's property can surrender
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+What compromise of the Administrator's property can surrender
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
--  To access the *Journalist Interface*, the Application Server, or the Monitor Server, the attacker needs to obtain the admin's login credentials and the admin's two-factor authentication device. Unless the attacker has physical access to the servers, the attacker will also need to obtain the onion service values for the Interface and the servers. This information is stored in a password-protected database in a persistent volume on the admin's Tails device. The volume is protected by a passphrase. If the admin's two-factor authentication device is a mobile phone, this will also be protected by a passphrase.
--  An attacker with access to the **admin's computer** can:
+-  To access the Journalist Interface, the Application Server, or the Monitor Server, the attacker needs to obtain the Administrator's login credentials and the Administrator's two-factor authentication device. Unless the attacker has physical access to the servers, the attacker will also need to obtain the onion service values for the Interface and the servers. This information is stored in a password-protected database in a persistent volume on the Administrator's Tails device. The volume is protected by a passphrase. If the Administrator's two-factor authentication device is a mobile phone, this will also be protected by a passphrase.
+-  An attacker with access to the **Administrator's computer** can:
 
    -  Access any stored, decrypted documents taken off the Secure Viewing Station.
 
--  An attacker with access to the **persistent volume** on the admin's Tails device can:
+-  An attacker with access to the **persistent volume** on the Administrator's Tails device can:
 
    -  Add, modify, and delete files on the volume.
    -  Access the onion service values used by the Interfaces and the servers.
    -  Access SSH keys and passphrases for the Application Server and the Monitor Server.
    -  Access the GPG key and passphrase for the encrypted OSSEC email alerts.
    -  Access the credentials for the account the encrypt alerts are sent to.
-   -  Access the admin's personal GPG public key, if stored there.
+   -  Access the Administrator's personal GPG public key, if stored there.
 
--  An attacker with admin access to the *Journalist Interface* can:
+-  An attacker with Administrator access to the Journalist Interface can:
 
    -  Add, modify, and delete journalist users.
    -  Change the codenames associated with Sources within the Interface.
@@ -292,10 +294,10 @@ What compromise of the admin's property can surrender
    -  Delete one or more submissions.
    -  Delete one or more Sources, which destroys all communication with that Source and prevents the Source from ever logging back in with that codename.
 
--  An attacker with admin access to the Application Server can:
+-  An attacker with Administrator access to the Application Server can:
 
    -  Add, modify, and delete software, configurations, and other files.
-   -  See all HTTP requests made by the Source, the admin, and the Journalist.
+   -  See all HTTP requests made by the Source, the Administrator, and the Journalist.
    -  See the plaintext codename of a Source as they are logging in.
    -  See the plaintext communication between a Source and a Journalist as it happens.
    -  See the stored list of hashed codenames.
@@ -306,7 +308,7 @@ What compromise of the admin's property can surrender
    -  Review logs stored on the system.
    -  Access the Monitor Server.
 
--  An attacker with admin access to the Monitor Server can:
+-  An attacker with Administrator access to the Monitor Server can:
 
    -  Add, modify, and delete software, configurations, and other files.
    -  Change the SMTP relay, email address, and GPG key used for OSSEC alerts.
@@ -314,14 +316,14 @@ What compromise of the admin's property can surrender
    -  Review logs stored on the system.
    -  Trigger arbitrary commands to be executed by the OSSEC agent user, which, assuming the attacker is able to escalate privileges, may affect the Application Server.
 
-What a physical seizure of the admin's property can achieve
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+What a physical seizure of the Administrator's property can achieve
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 -  Tamper with the hardware.
--  Prevent the admin from working on SecureDrop for some period of time.
+-  Prevent the Administrator from working on SecureDrop for some period of time.
 -  Access any stored, decrypted documents taken off the Secure Viewing Station.
 -  If the property is seized while powered on, the attacker can also analyze any plaintext information that resides in RAM.
--  A physical seizure of, and access to, the admin's Tails persistent volume, password database, and two-factor authentication device will allow the attacker to access both servers and the *Journalist Interface*.
+-  A physical seizure of, and access to, the Administrator's Tails persistent volume, password database, and two-factor authentication device will allow the attacker to access both servers and the *Journalist Interface*.
 
 What a compromise of the Journalist's property can achieve
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -334,16 +336,16 @@ What a compromise of the Journalist's property can achieve
 -  An attacker with access to the **persistent volume** on the Journalist's Tails device can:
 
    -  Add, modify, and delete files on the volume.
-   -  Access the onion service values used by the *Journalist Interface*.
+   -  Access the onion service values used by the Journalist Interface.
    -  Access SSH keys and passphrases for the Application Server and the Monitor Server.
 
--  An attacker with Journalist access to the *Journalist Interface* can:
+-  An attacker with Journalist access to the Journalist Interface can:
 
    -  Change the codenames associated with Sources within the interface.
    -  Download, but not decrypt, submissions.
    -  Delete one or more submissions.
    -  Communicate with Sources.
-   -  If the Journalist has admin privileges on SecureDrop, they can create new Journalist accounts.
+   -  If the Journalist has Administrator privileges on SecureDrop, they can create new Journalist accounts.
 
 What a physical seizure of the Journalist's property can achieve
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -365,13 +367,13 @@ What a compromise of the Application Server can achieve
 
 -  An attacker with access to the **ossec** user can:
 
-   -  Add, view, modify, and delete the log files, and in doing so send inaccurate information to the Monitor Server and the admin.
+   -  Add, view, modify, and delete the log files, and in doing so send inaccurate information to the Monitor Server and the Administrator.
 
 -  An attacker with access to the **www-data** user can:
 
    -  View, modify, and delete all files owned by this user. This includes all files in use by the SecureDrop application, such as text, code, the database containing encrypted submissions and communications. The attacker needs root access to reload configuration files.
-   -  View, modify, and delete both access and error logs for the *Journalist Interface*.
-   -  View any HTTP requests made by the Source, the admin, and the Journalist in that moment. This includes seeing plaintext codenames, submissions, and communications.
+   -  View, modify, and delete both access and error logs for the Journalist Interface.
+   -  View any HTTP requests made by the Source, the Administrator, and the Journalist in that moment. This includes seeing plaintext codenames, submissions, and communications.
    -  Add and delete communications between a Journalist and a Source by writing to the database.
 
 -  An attacker with access to the **root** user can:
@@ -396,7 +398,7 @@ What a compromise of the Monitor Server can achieve
 
    -  View all ossec logs and alerts on disk.
    -  Modify the ossec configuration.
-   -  Send (or suppress) emails to administrators and Journalists.
+   -  Send (or suppress) emails to Administrators and Journalists.
 
 -  An attacker with access to the **root** user can:
 
@@ -406,12 +408,12 @@ What a physical seizure of the Monitor Server can achieve
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 -  If the Monitor Server is seized, the attacker will be able to view any and all unencrypted files on the server. This includes all files in use by OSSEC. If the server is seized while it is powered on, the attacker can also analyze any plaintext information that resides in RAM. The attacker can also tamper with the hardware.
--  If the Monitor Server is no longer online or tampered with, this will have an effect on the quantity and accuracy of notifications sent to admins or Journalists.
+-  If the Monitor Server is no longer online or tampered with, this will have an effect on the quantity and accuracy of notifications sent to Administrators or Journalists.
 
 What a compromise of the Secure Viewing Station can achieve
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
--  The Secure Viewing Station is only useful to an attacker while powered on and with the Tails persistent volume mounted. The attacker may learn more if the *Transfer Device* or the Export Device are in use at the time of compromise or seizure. A physical seizure of this machine, its Tails device, the *Transfer Device* or the Export Device will also achieve nothing, assuming that the Tails and VeraCrypt implementations of full disk encryption work as expected.
+-  The Secure Viewing Station is only useful to an attacker while powered on and with the Tails persistent volume mounted. The attacker may learn more if the Transfer Device or the Export Device are in use at the time of compromise or seizure. A physical seizure of this machine, its Tails device, the Transfer Device or the Export Device will also achieve nothing, assuming that the Tails and VeraCrypt implementations of full disk encryption work as expected.
 
 -  A compromise of the Secure Viewing Station allows the attacker to:
 
@@ -424,7 +426,7 @@ What a compromise of the Secure Viewing Station can achieve
 What a physical seizure of the Secure Viewing Station can achieve
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
--  The Secure Viewing Station is only useful to an attacker while powered on and with the Tails persistent volume mounted. The attacker may learn more if the *Transfer Device* or the Export Device are in use at the time of compromise or seizure. A physical seizure of this machine, its Tails device, the *Transfer Device* or the Export Device will also achieve nothing, assuming that the Tails and VeraCrypt implementations of full disk encryption work as expected.
+-  The Secure Viewing Station is only useful to an attacker while powered on and with the Tails persistent volume mounted. The attacker may learn more if the Transfer Device or the Export Device are in use at the time of compromise or seizure. A physical seizure of this machine, its Tails device, the Transfer Device or the Export Device will also achieve nothing, assuming that the Tails and VeraCrypt implementations of full disk encryption work as expected.
 -  A physical seizure of the Secure Viewing Station, while on and with the persistent volume decrypted and mounted, allows the attacker to:
 
    -  Tamper with the hardware.
@@ -432,15 +434,15 @@ What a physical seizure of the Secure Viewing Station can achieve
    -  View, modify, and delete the Submission Private Key used to encrypt and decrypt submitted documents.
    -  View, modify, and delete decrypted submissions, if they are stored in decrypted form on the Secure Viewing Station, or if the Export Device is in use.
 
-What a local network attacker can achieve against the Source, admin, or Journalist
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+What a local network attacker can achieve against the Source, Administrator, or Journalist
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 -  A local network can observe when they are using Tor.
 -  A local network can block Tor and prevent them from accessing SecureDrop.
 -  A local network may be able to deduce use of SecureDrop by looking at request sizes, plaintext uploads and encrypted downloads, although `research suggests this is very difficult <https://blog.torproject.org/critique-website-traffic-fingerprinting-attacks>`__.
 
-What a global adversary can achieve against the Source, admin, or Journalist
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+What a global adversary can achieve against the Source, Administrator, or Journalist
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 -  A global adversary capable of observing all Internet traffic may have more luck than the local network attacker in deducing use of SecureDrop by looking at request sizes, plaintext uploads and encrypted downloads.
 -  A global adversary may be able to link a Source to a specific SecureDrop server.
