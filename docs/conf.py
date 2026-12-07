@@ -15,13 +15,15 @@ from datetime import date
 rst_prolog = """
 .. |qubes_menu| image:: /images/qubes_menu.png
   :alt: Qubes Application menu
+.. |faves_menu| image:: /images/faves.png
+  :alt: Qubes Application Favorites menu
 .. |qubes_menu_gear| image:: /images/qubes_menu_gear.png
   :alt: System Tools 
 .. |SecureDrop admin home| image:: /images/manual/screenshots/journalist-admin_interface_index.png
    :alt: The Admin Interface displays an 'Add User' button.
 .. |Add a new user| image:: /images/manual/screenshots/journalist-admin_add_user_totp.png
    :alt: The form used to create new users displays a pre-generated Diceware passphrase.
-
+.. |blue_qube| image:: /images/blue_qube.png
 
 """
 
