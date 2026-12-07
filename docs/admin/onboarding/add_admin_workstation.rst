@@ -24,7 +24,7 @@ Configuration information is stored on the Admin Workstation in ``sd-admin`` und
     ~/.config/securedrop-admin/app-sourcev3-ths
     ~/.config/securedrop-admin/tor_v3_keys.json
 
-- If Onion Service addresses are changed, the files listed above should be shared securely with other Administrators - preferably in person using an :doc:`encrypted USB flash drive</admin/onboarding/provisioning_usb>`, as they can be used to access the servers directly via SSH over Tor.
+- If Onion Service addresses are changed, the files listed above should be shared securely with other Administrators - preferably in person using an :doc:`encrypted USB flash drive</admin/onboarding/provision_export_devices>`, as they can be used to access the servers directly via SSH over Tor.
 
 Overview
 --------
