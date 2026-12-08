@@ -23,7 +23,7 @@ Install Admin Workstation
 Import from Tails Admin Workstation
 -----------------------------------
 
-These steps will import the all the configuration options, SSH keys, Onion service details, public keys for your SecureDrop from a Tails Admin Workstation USB flash drive to the ``~/.config/securedrop-admin`` direction on the ``sd-admin`` qube. In addition, the previous KeePassXC vault will be imported to the ``sd-admin-vault`` qube. 
+These steps will import the all the configuration options, SSH keys, Onion service details, and public keys for your SecureDrop from a Tails Admin Workstation USB flash drive to the ``~/.config/securedrop-admin`` direction on the ``sd-admin`` qube. In addition, the previous KeePassXC vault will be imported to the ``sd-admin-vault`` qube. 
 
 1. Open the file manage in the ``vault`` qube (|qubes_menu| **▸ Apps ▸ vault ▸ Thunar File Manager**).
 
