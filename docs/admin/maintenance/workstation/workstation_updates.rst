@@ -19,7 +19,7 @@ You can find the version number of the SecureDrop Inbox running on your workstat
 
 The version number for the SecureDrop Workstation itself can be found by running the following command in a ``dom0`` Terminal: ::
 
-  sudo dnf list securedrop-workstation-dom0-config
+  sudo dnf list securedrop-*-dom0-config
 
 Troubleshooting updates
 -----------------------
@@ -286,5 +286,3 @@ Step 4: Restart the updater
 
 Click the SecureDrop Inbox desktop icon to restart the updater. If all issues have been resolved, the updater should run to completion and display a success message. If the issue persists, please contact us for assistance.
 
-.. |blue_qube| image:: /images/blue_qube.png
-   :alt: Qubes Domains menu

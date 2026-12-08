@@ -13,5 +13,5 @@ Generate the Submission Key by running the following command in a ``dom0`` termi
 
 .. code-block:: sh
 
-    securedrop-generate-submission-key "<Org Name>"
+    securedrop-submission-key generate "<Org Name>"
 

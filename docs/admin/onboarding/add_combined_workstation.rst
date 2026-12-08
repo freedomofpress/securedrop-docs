@@ -135,11 +135,12 @@ Install Qubes OS and the SecureDrop packages on your new Combined Workstation.
     :start-after: .. _apply_bios_updates_settings:
     :end-before: .. _install_qubes_end:
 
-Install SecureDrop Workstation packages
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Install SecureDrop Workstation packages for Combined Workstation
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. include:: /admin/installation/install_qubes.rst
-    :start-after: .. _install_securedrop_packages:
+.. include:: /admin/installation/install_securedrop_packages.rst
+    :start-after: .. _install_securedrop_package_combined:
+    :end-before: .. _install_securedrop_package_two_laptop:
 
 
 4. Restore backup to new Combined Workstation
