@@ -31,9 +31,9 @@ The :ref:`Journalist Workstation<glossary_journalist_workstation>` is used by Jo
 
 Typically, the Admin Workstation and Journalist Workstation will be different laptops used by different people (Administrations and Journalists, respectively). However, the software and configurations for each type of Workstation *can* be installed on a single laptop, which becomes a :ref:`Combined Workstation<glossary_combined_workstation>`. This configuration accommodates small or cash-strapped newsrooms, where only a single laptop is shared between Administrators and Journalists, or where a single individual fills both roles. 
 
-For the initial installation of SecureDrop, you will set up either one Admin Workstation and one Journalist Workstation, or a single Combined Workstation.
+For the initial installation of SecureDrop, you will set up either one Admin Workstation and one Journalist Workstation, or a single Combined Workstation. Whether you opt to install your SecureDrop with **one laptop** or **two laptops** will inform your hardware procurement, and how you proceed through some of the steps of the installation. Note that some steps will differ depending on whether you are installing on **two laptops** or **one laptop**. 
 
-After the initial installation is complete, you may add additional Workstations of any type as needed for your organization as documented in the :doc:`Onboarding section</admin/onboarding/index>`.
+.. note:: After the initial installation is complete, you may add additional Workstations of any type as needed for your organization as documented in the :doc:`Onboarding section</admin/onboarding/index>`.
 
 .. _install_overview_servers:
 
