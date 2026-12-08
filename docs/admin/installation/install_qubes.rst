@@ -66,7 +66,7 @@ Follow the `installation documentation <https://www.qubes-os.org/doc/installatio
 - Use English - United States as the setup language. (This requirement will be dropped in a future version).
 - Use all available storage space for the installation (as the laptop should be dedicated to SecureDrop).
 - Set a strong full disk encryption (FDE) passphrase - a 6-word Diceware passphrase is recommended.
-- Create an administrative account named ``user`` with a strong password.
+- Create a user account named ``user`` with a strong password.
 
 .. note:: Qubes is not intended to have multiple user accounts, so your account name and password will be shared by all users of the laptop. The password will be required to log in and unlock the screen during sessions - choosing something strong but memorable and easily typed is recommended! We recommend setting the account name to ``user``, which matches the examples used throughout this documentation.
 
@@ -76,9 +76,10 @@ You will be prompted to enter the FDE passphrase set during installation.
 
 After the disk is unlocked and Qubes starts, you will be prompted to complete the initial setup. Click the Qubes OS icon.
 
-On the configuration screen, ensure that the following options are checked:
+On the configuration screen, ensure that the following options are set:
 
-- Default Template should be set to **Fedora 43 Xfce**
+- Uncheck **Whonix 18**
+- Default Template should be set to **Fedora 44 Xfce**
 - **Create default system qubes (sys-net, sys-firewall, default DispVM)**
 - **Make sys-firewall and sys-usb disposable**
 
