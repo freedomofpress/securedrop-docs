@@ -17,13 +17,13 @@ Install SecureDrop Workstation package for Journalist Workstation
 Import from Tails Workstations
 ------------------------------
 
-To create a Journalist Workstation that can communicate with your existing SecureDrop Servers, you'll need to import files from both the Secure Viewing Station (SVS) USB drive and either a Tails Admin or Journalist Workstation USB drive:
+To create a Journalist Workstation that can communicate with your existing SecureDrop Servers, you'll need to import files from both the Secure Viewing Station (SVS) USB drive and either a Tails Admin or Journalist Workstation USB drive.
 
-- From a Tails Admin or Journalist Workstation, you details needed for SecureDrop Inbox to connect to the authenticated :ref:`Onion Service<glossary_onion_service>` running on your :ref:`Application Server<glossary_application_server>`.
+- From the Secure Viewing Station: the SecureDrop instance's :ref:`Submission Secret Key<glossary_submission_key>` used by SecureDrop Inbox to decrypt incoming messages and files. To protect this key, you will disable network access during the import process.
 
-- An existing Journalist KeePassXC database can also be imported from a Tails Journalist Workstation so the Journalist can continue using the saved credentials to log in to SecureDrop Inbox and unlock :ref:`Export Devices<glossary_export_device>`. If you also want to copy a Journalist KeePassXC database, use a Tails Journalist Workstation USB drive.
+- From a Tails Admin or Journalist Workstation: the details needed for SecureDrop Inbox to connect to the authenticated :ref:`Onion Service<glossary_onion_service>` running on your :ref:`Application Server<glossary_application_server>`.
 
-- From the Secure Viewing Station, you'll import your SecureDrop instance's :ref:`Submission Secret Key<glossary_submission_key>` used by SecureDrop Inbox to decrypt incoming messages and files. To protect this key, you will disable network access during the import process.
+- Optionally, from a Tails Journalist Workstation: an existing Journalist KeePassXC database to allow the Journalist can continue using the saved credentials to log in to SecureDrop Inbox and unlock :ref:`Export Devices<glossary_export_device>`. If you also want to copy a Journalist KeePassXC database, use a Tails Journalist Workstation USB drive.
 
 These steps will guide you through the automated process to import all these files to the needed locations on your new Journalist Workstation:
 
