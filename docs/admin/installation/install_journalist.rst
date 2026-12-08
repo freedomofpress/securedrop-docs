@@ -73,7 +73,7 @@ Export from the Admin Workstation to encrypted USB drive
 
 .. TODO Screenshot
 
-6. Eject the encrypted transfer and shut down the Admin Workstation.
+6. Eject the encrypted transfer device and shut down the Admin Workstation.
 
 Import onto the new Journalist Workstation from encrypted USB transfer drive
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
