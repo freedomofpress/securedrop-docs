@@ -1,16 +1,20 @@
 Install Journalist Workstation
 ==============================
 
-You have created your first :ref:`Admin Workstation<glossary_admin_workstation>` and used it to install and configure your SecureDrop Servers. Now, it is time to create the first :ref:`Journalist Workstation<glossary_journalist_workstation>`. It is important that this first Journalist Workstation is same the laptop where your :ref:`Submission Key<glossary_submission_key>` was :doc:`generated</admin/installation/generate_submission_key>`. Some of the following steps will vary depending on your situation:
+You have created your first :ref:`Admin Workstation<glossary_admin_workstation>`, or the ("Admin half" of a Combined Workstation) and used it to install and configure your SecureDrop Servers. 
 
-- If you :doc:`installed Qubes OS</admin/installation/install_qubes>` on only one laptop, intending to create a :ref:`Combined Workstation<glossary_combined_workstation>`, then you will perform the indicated steps (one laptop install) on that single laptop. 
+Now, it is time to finish creating the first :ref:`Journalist Workstation<glossary_journalist_workstation>` (or the "Journalist half" of a Combined Workstation). 
 
-- If instead you installed Qubes OS on two laptops, intending to create separate Admin and Journalist Workstations, then you should perform the indicated steps (two laptops install) on the new Journalist Workstation, *not* your first Admin Workstation. 
+It is important that this first Journalist Workstation is same the laptop where your :ref:`Submission Key<glossary_submission_key>` was :doc:`generated</admin/installation/generate_submission_key>`. Some of the following steps will vary depending on your situation:
+
+- If you :doc:`installed Qubes OS</admin/installation/install_qubes>` on only **one laptop**, intending to create a :ref:`Combined Workstation<glossary_combined_workstation>`, then you will perform the indicated steps on that single laptop. 
+
+- If instead you installed Qubes OS on **two laptops**, intending to create separate Admin and Journalist Workstations, then you should perform the indicated steps on the **Journalist Workstation**, *not* your first Admin Workstation. 
 
 When you installed the SecureDrop Servers from your Admin Workstation, the onion addresses of your SecureDrop Source Interface and Admin Interface and the associated :ref:`Onion Service<glossary_onion_service>` private key were created. You need to import the ``config.json`` file containing these addresses and key onto the Journalist Workstation.
 
-Importing to ``dom0`` on a Combined Workstation (one laptop install)
---------------------------------------------------------------------
+Importing to ``dom0`` on a Combined Workstation (**one laptop** install)
+------------------------------------------------------------------------
 
 If you have a Combined Workstation, you simply need to copy the ``config.json`` file from ``sd-admin`` to the correct location in ``dom0``.
 
@@ -21,8 +25,8 @@ In a ``dom0`` terminal (|qubes_menu| **▸** |faves_menu| **▸ dom0 Terminal**)
   qvm-run --pass-io sd-admin 'cat /home/user/.config/securedrop-admin/config.json' > ~/.config/securedrop-manage/config.json
 
 
-Importing from the Admin Workstation (two laptops install)
-----------------------------------------------------------
+Importing from the Admin Workstation (**two laptops** install)
+---------------------------------------------------------------
 
 If your Admin Workstation is a separate laptop, then you will need to transfer the ``config.json`` file using a LUKS-encrypted USB flash drive.
 

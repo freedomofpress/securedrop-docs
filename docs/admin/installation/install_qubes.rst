@@ -4,11 +4,13 @@ Install Qubes OS
 Overview
 --------
 
-During installation of SecureDrop, you will be performing the following steps on either one laptop (to become a :ref:`Combined Workstation<glossary_combined_workstation>`), or two laptops (to become distinct :ref:`Admin<glossary_admin_workstation>` and :ref:`Journalist Workstations<glossary_journalist_workstation>`).
+Before installing SecureDrop, you must perform pre-install tasks and install Qubes OS on either **one laptop** (to become a :ref:`Combined Workstation<glossary_combined_workstation>`), or **two laptops** (to become your first  :ref:`Admin Workstation<glossary_admin_workstation>` and :ref:`Journalist Workstation<glossary_journalist_workstation>`, respectively), depending on which installation scenario you are pursuing.
 
-If you plan to create additional Admin, Journalist, or Combined Workstations, you will do so using a :doc:`different method at a later time</admin/onboarding/index>`. 
+If your target is **two laptops**, one Admin and one Journalist Workstation, you will perform the steps on this page on both laptops. You may reuse the same Qubes OS installation USB Flash Drive created earlier for installing on each laptop in series, or (provided you have enough desk space and USB flash drives) you may follow these steps in parallel on both laptops at the same time. 
 
-If your target is two laptops, you may reuse the same Qubes OS installation USB Flash Drive created earlier for installing on each laptop, or (provided you have enough desk space and USB flash drives) you may follow these steps in parallel on both laptops. Before beginning, you should label each laptop with its desired end state (either Admin Workstation or Journalist Workstation) to eliminate the likelihood of a mix-up.
+.. note:: Before beginning, you should label each laptop with its desired end state (either Admin Workstation or Journalist Workstation) to eliminate the likelihood of a mix-up.
+
+If you plan to create any additional Admin, Journalist, or Combined Workstations, you will do so using a :doc:`different method at a later time</admin/onboarding/index>`. 
 
 The installation and configuration process for each laptop should take between 4 and 6 hours, including time spent waiting for downloads and updates.
 
