@@ -1,5 +1,5 @@
-Install Qubes OS and SecureDrop Workstation packages
-====================================================
+Install Qubes OS
+================
 
 Overview
 --------
@@ -52,7 +52,7 @@ Likewise, SecureBoot is not fully supported by Qubes OS, and cannot be used with
 For instructions on how to enable or disable the SecureBoot feature for your device, please consult the manufacturer's manual for BIOS settings, as they differ for each make and model.
 
 Install Qubes OS (estimated wait time: 30-45 minutes)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+-----------------------------------------------------
 
 Before starting the installation, please ensure that:
 
@@ -145,29 +145,6 @@ Congratulations! You have installed Qubes OS.
 
 .. _install_qubes_end:
 
-Install SecureDrop Workstation packages
----------------------------------------
 
-.. _install_securedrop_packages:
-
-Next, you will install the SecureDrop packages necessary to configure the laptop into a Journalist and/or Admin Workstation.
-
-First, you must configure the Qubes-Contrib repo:
-
-1. Make sure that network connection is enabled using the network manager widget in the upper right panel.
-
-2. Next, in a ``dom0`` terminal (|qubes_menu| **▸** |qubes_menu_gear| **▸ Other ▸ Xfce Terminal**): 
-
-.. code-block:: sh
-
-  sudo qubes-dom0-update -y qubes-repo-contrib
-  sudo qubes-dom0-update --clean -y securedrop-workstation-keyring
-
-3. The SecureDrop Release keyring will be installed on your machine. Wait 15 seconds for the key to be imported into the ``rpm`` database. Then then install the necessary SecureDrop packages and remove the Qubes-Contrib repo:
-
-.. code-block:: sh
-
-  sudo qubes-dom0-update --clean -y securedrop-workstation-dom0-config
-  sudo dnf -y remove qubes-repo-contrib
 
 

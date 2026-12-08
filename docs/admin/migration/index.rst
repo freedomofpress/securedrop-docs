@@ -80,11 +80,14 @@ Migration scenarios
 
 - If you are starting with only the Tail-based workstations:
     1. :doc:`Install Qubes OS and SecureDrop Workstation packages</admin/migration/migrate_install_qubes>` on the desired number of laptops:
-        - One laptop to create a :ref:`Combined Workstation<glossary_combined_workstation>`.
-        - Two laptops to create separate :ref:`Admin<glossary_admin_workstation>` and :ref:`Journalist Workstations<glossary_journalist_workstation>`.
+        - One laptop with the goal of creating a :ref:`Combined Workstation<glossary_combined_workstation>`.
+        - Two laptops with the goal of creating separate :ref:`Admin<glossary_admin_workstation>` and :ref:`Journalist Workstations<glossary_journalist_workstation>`.
 
     2. Perform :doc:`Admin migration</admin/migration/admin_migration>` to create new Admin Workstation.
     3. Perform :doc:`Journalist migration</admin/migration/journalist_migration>` to create new Journalist Workstation.
+
+    .. note:: Perform the above steps 2 and 3 on the same laptop to create a Combined Workstation.
+
 
 - If you already have a Qubes Journalist Workstation (previously called a "SecureDrop Workstation") and simply want to install the administrative tools on it, turning it into a Combined Workstation:
     #. Perform the :doc:`Journalist migration</admin/migration/journalist_migration>` steps on the Qubes current Journalist Workstation .
@@ -99,9 +102,3 @@ Decommissioning Tails Workstations
 After completing your migration and testing your new Qubes-based Admin and/or Journalist Workstations, securely decommission your Tails USB Workstations.
 
 .. include:: /includes/destroy_usb.txt
-
-.. TODO To create additional SecureDrop or Admin Workstations, follow the standard instructions in /deployment (need to be written!)
-
-.. TODO destroy Tails USB keys
-
-.. TODO test migration

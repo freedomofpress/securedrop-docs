@@ -135,10 +135,10 @@ Qubes OS recommends verifying the integrity of the backup once the backup comple
 Restore
 -------
 
-Reinstall Qubes OS
-~~~~~~~~~~~~~~~~~~
+Reinstall Qubes OS and SecureDrop Workstation packages
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-To restore a SecureDrop Admin, Journalist or Combined Workstation, first follow :doc:`all the steps on this page</admin/installation/install_qubes>` to provision a Qubes OS system complete with updated base templates, and install the SecureDrop Workstation packages.
+To restore a SecureDrop Admin, Journalist or Combined Workstation, follow our steps to :doc:`install Qubes OS </admin/installation/install_qubes>` and the :doc:`SecureDrop Workstation packages </admin/installation/install_securedrop_packages>` for the type of Workstation you are restoring (Admin, Journalist or Combined).
 
 .. _rename_delete_redundant_qubes:
 

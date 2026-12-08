@@ -14,7 +14,7 @@ Importing to ``dom0`` on a Combined Workstation (one laptop install)
 
 If you have a Combined Workstation, you simply need to copy the ``config.json`` file from ``sd-admin`` to the correct location in ``dom0``.
 
-In a ``dom0`` terminal (|qubes_menu| **▸** |qubes_menu_gear| **▸ Other ▸ Xfce Terminal**), run the following command:
+In a ``dom0`` terminal (|qubes_menu| **▸** |faves_menu| **▸ dom0 Terminal**), run the following command:
 
 .. code-block:: sh
 
@@ -31,12 +31,12 @@ Create LUKS-encrypted transfer drive
 
 1. Boot the Admin Workstation and log in to Qubes.
 2. Insert the USB flash drive into the Admin Workstation.
-3. Open the Disks utility in ``sd-admin``: (|qubes_menu| **▸ sd-admin ▸ Disks**).
-4. Open the Qubes Devices Widget and find your newly inserted USB flash drive under **USB Storage** at the bottom of the list (indicated by the word **new** in blue). Attach your USB flash drive to the ``sd-admin`` qube:
+3. Open the Disks utility in ``sd-admin-usb``: (|qubes_menu| **▸** |faves_menu| **▸ sd-admin-usb Disks** ).
+4. Open the Qubes Devices widget and find your newly inserted USB flash drive under **USB Storage** at the bottom of the list (indicated by the word **new** in blue). Attach it to the **sd-admin-usb** qube:
 
 .. TODO screenshot
 
-5. The USB drive should appear in the list of devices in Disks, likely identified as a **Generic Flash Disk**. Select inter-qube.
+5. The USB drive should appear in the list of devices in Disks, likely identified as a **Generic Flash Disk**. Select it.
 
 .. TODO screenshot
 
@@ -46,28 +46,42 @@ Create LUKS-encrypted transfer drive
 
 .. TODO screenshot
 
-8. Then, click **Next**. You will be prompted to set a password. This password should be strong - a 6-word passphrase is highly recommended. You can use use KeePassXC in the ``sd-admin-vault`` qube to generate one. You will need this password to unlock the USB flash drive in later steps.
+8. Then, click **Next**. You will be prompted to set a password. This password should be strong - a 6-word passphrase is highly recommended. You can use use KeePassXC in ``sd-admin-vault`` (|qubes_menu| **▸** |faves_menu| **▸ sd-admin-vault KeePassXC**) to generate one. You will need this password to unlock the transfer drive in later steps.
 9. Once the password is set, click **Format**, then when prompted, click **Format** again. The formatting process should take only a few seconds.
 
 Export from the Admin Workstation to encrypted USB drive
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-1. Attach your newly created encrypted transfer drive to ``sd-admin-vault`` using the Devices Widget.
-2. Open the File Manager in ``sd-admin``: (|qubes_menu| **▸ sd-admin ▸ File Manager**), and mount and unlock the drive.
-3. Enter the path ``~/.config/securedrop-admin/`` into the location bar of the file manager to open the ``securdrop-admin`` config directory.
+1. The transfer drive should still be attached to ``sd-admin-usb``. If not, use the Qubes Devices widget to attach it. 
+
+.. TODO Screenshot
+
+2. Open the File Manager in ``sd-admin-usb``: (|qubes_menu| **▸** |blue_qube| **▸ sd-admin-usb ▸ Files**), and mount and unlock the transfer drive.
+
+.. TODO Screenshot
+
+3. Open the File Manager in ``sd-admin``: (|qubes_menu| **▸** |qubes_menu_gear| **▸ sd-admin ▸ File Manager**) and navigate to the ``~/.config/securedrop-admin/`` directory by pasting the path into the location bar of the file manager.
+
+.. TODO Screenshot
+
+
+4. Right-click on the ``config.json`` file in the ``~/.config/securedrop-admin`` directory and select **Copy to other qube**. When prompted, select ``sd-admin-usb`` as the destination qube.
 
 .. TODO screenshot
 
-4. Drag the ``config.json`` file to the transfer drive to copy it.
-5. Eject the USB flash drive and shut down the Admin Workstation.
+5. Switch back to the file manager in ``sd-admin-usb`` and navigate to the ``~/QubesIncoming/sd-admin`` directory, where you should find the ``config.json`` file you just copied. Drag and drop to copy it to the attached transfer drive.
 
-Import onto the new Journalist Workstation from encrypted USB drive
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. TODO Screenshot
+
+6. Eject the encrypted transfer drive and shut down the Admin Workstation.
+
+Import onto the new Journalist Workstation from encrypted USB transfer drive
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 1. Switch to the Journalist Workstation, boot it, and log in to Qubes.
 2. Open the File Manager in ``vault``: (|qubes_menu| **▸ vault ▸ Thunar File Manager**)
 3. Insert the transfer drive into the Journalist Workstation.
-4. Open the Qubes Devices Widget and attach your transfer drive to the ``vault`` qube.
+4. Open the Qubes Devices widget and find your newly inserted transfer drive under **USB Storage** at the bottom of the list (indicated by the word **new** in blue). Attach it to the **vault** qube.
 5. In the ``vault`` File Manager, mount and unlock the drive using the password you set earlier:
 
 .. TODO screenshot
@@ -83,6 +97,8 @@ Import onto the new Journalist Workstation from encrypted USB drive
 .. code-block:: sh
   
   securedrop-manage validate --target journalist
+
+8. Shutdown the ``vault`` qube and remove the transfer drive.
 
 Securely erase transfer drive
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

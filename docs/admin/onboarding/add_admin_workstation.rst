@@ -87,17 +87,18 @@ Preparing the installation media
 3. Install Qubes OS and SecureDrop packages
 -------------------------------------------
 
-Install Qubes OS and the SecureDrop packages on your new Journalist Workstation.
+Install Qubes OS on your new Admin Workstation.
 
 .. include:: /admin/installation/install_qubes.rst
     :start-after: .. _apply_bios_updates_settings:
     :end-before: .. _install_qubes_end:
 
-Install SecureDrop Workstation packages
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Install SecureDrop Workstation packages for Journalist Workstation
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. include:: /admin/installation/install_qubes.rst
-    :start-after: .. _install_securedrop_packages:
+.. include:: /admin/installation/install_securedrop_packages.rst
+    :start-after: .. _install_securedrop_package_admin:
+    :end-before: .. _install_securedrop_package_admin_end:
 
 4. Restore to new Admin Workstation
 ----------------------------------------
