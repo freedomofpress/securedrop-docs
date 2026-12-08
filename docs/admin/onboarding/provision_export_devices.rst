@@ -14,7 +14,7 @@ In order to provision a LUKS-encrypted Export Device, you will need a fresh USB 
 
 1. First, boot the Workstation and log in to Qubes. 
 2. Next, open the Disks utility in the respective qube:
-    - On an Admin Workstation: |qubes_menu| **▸** |faves_menu| **▸ sd-admin-usb Disks**
+    - On an Admin or Combined Workstation: |qubes_menu| **▸** |faves_menu| **▸ sd-admin-usb Disks**
     - On a Journalist Workstation: |qubes_menu| **▸** |blue_qube| **▸ sd-devices ▸ Disks**
 
 3. Connect the fresh USB flash drive and open the Qubes Devices Widget. Find your newly inserted USB flash drive under **USB Storage** at the bottom of the list (indicated by the word **new** in blue). Attach it to the **sd-admin-usb** or **sd-devices** depending on which type of Workstation you are using.
