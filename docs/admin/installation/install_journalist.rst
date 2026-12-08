@@ -32,7 +32,7 @@ Create LUKS-encrypted transfer drive
 1. Boot the Admin Workstation and log in to Qubes.
 2. Insert the USB flash drive into the Admin Workstation.
 3. Open the Disks utility in ``sd-admin-usb``: (|qubes_menu| **▸** |faves_menu| **▸ sd-admin-usb Disks** ).
-4. Open the Qubes Devices Widget and find your newly inserted USB flash drive under **USB Storage** at the bottom of the list (indicated by the word **new** in blue). Attach it to the **sd-admin-usb** qube:
+4. Open the Qubes Devices widget and find your newly inserted USB flash drive under **USB Storage** at the bottom of the list (indicated by the word **new** in blue). Attach it to the **sd-admin-usb** qube:
 
 .. TODO screenshot
 
@@ -52,7 +52,7 @@ Create LUKS-encrypted transfer drive
 Export from the Admin Workstation to encrypted USB drive
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-1. The transfer drive should still be attached to ``sd-admin-usb``. If not, use the Qubes Devices Widget to attach it. 
+1. The transfer drive should still be attached to ``sd-admin-usb``. If not, use the Qubes Devices widget to attach it. 
 
 .. TODO Screenshot
 
@@ -81,7 +81,7 @@ Import onto the new Journalist Workstation from encrypted USB transfer drive
 1. Switch to the Journalist Workstation, boot it, and log in to Qubes.
 2. Open the File Manager in ``vault``: (|qubes_menu| **▸ vault ▸ Thunar File Manager**)
 3. Insert the transfer drive into the Journalist Workstation.
-4. Open the Qubes Devices Widget and find your newly inserted transfer drive under **USB Storage** at the bottom of the list (indicated by the word **new** in blue). Attach it to the **vault** qube.
+4. Open the Qubes Devices widget and find your newly inserted transfer drive under **USB Storage** at the bottom of the list (indicated by the word **new** in blue). Attach it to the **vault** qube.
 5. In the ``vault`` File Manager, mount and unlock the drive using the password you set earlier:
 
 .. TODO screenshot

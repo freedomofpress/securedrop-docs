@@ -34,7 +34,7 @@ If the network manager shows that you are connected to the Internet, you can ver
 
 |screenshot_q_widget_sysnet_run_terminal|
 
-1. Click the Qubes Domains menu |blue_qube| in the in the system tray (top right area).
+1. Click the Qubes Domains widget |blue_qube| in the in the system tray (top right area).
 2. A list of running qubes should appear. Select ``sys-net`` from the list, and click **Run Terminal**.
 3. In the terminal window, type the command ``ping -c 5 google.com``.
 

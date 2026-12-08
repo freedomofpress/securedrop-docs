@@ -29,13 +29,13 @@ If you have opted to create distinct Admin and Journalist Workstations, then you
 Export Submission Public Key from a Journalist Workstation
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-1. Start the ``vault`` qube using the Qubes Domains menu |blue_qube|.
+1. Start the ``vault`` qube using the Qubes Domains widget |blue_qube|.
 
 .. TODO Screenshot, starting ``vault``
 
 2. Insert a USB flash drive into your Journalist Workstation. You may use an encrypted drive such as an :ref:`Export Device<glossary_export_device>`, but it is not necessary for transferring public keys.
 
-3. Open the Qubes Devices Widget and find your newly inserted USB flash drive under **USB Storage** at the bottom of the list (indicated by the word **new** in blue). Attach it to the **vault** qube.
+3. Open the Qubes Devices widget and find your newly inserted USB flash drive under **USB Storage** at the bottom of the list (indicated by the word **new** in blue). Attach it to the **vault** qube.
 
 .. TODO Screenshot
 
@@ -49,7 +49,7 @@ Export Submission Public Key from a Journalist Workstation
 
 .. TODO Screenshot
 
-6. Use the Qubes Devices menu to detach the USB flash drive. Then shut down the ``vault`` qube.
+6. Use the Qubes Devices widget to detach the USB flash drive. Then shut down the ``vault`` qube.
 
 .. TODO Screenshot
 
@@ -58,13 +58,13 @@ Export Submission Public Key from a Journalist Workstation
 Import Submission Public Key onto the Admin Workstation
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-1. Start the ``sd-admin-usb`` qube using the Qubes Domains menu |blue_qube|.
+1. Start the ``sd-admin-usb`` qube using the Qubes Domains widget |blue_qube|.
 
 .. TODO Screenshot
 
 2. Insert the USB flash drive containing the exported Submission Public Key into the Admin Workstation.
 
-3. Open the Qubes Devices menu and find your newly inserted USB flash drive under **USB Storage** at the bottom of the list (indicated by the word **new** in blue). Attach it to **sd-admin-usb**.
+3. Open the Qubes Devices widget and find your newly inserted USB flash drive under **USB Storage** at the bottom of the list (indicated by the word **new** in blue). Attach it to **sd-admin-usb**.
 
 .. TODO Screenshot qubes devices menu attaching to sd-admin-usb
 

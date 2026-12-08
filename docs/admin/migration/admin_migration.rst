@@ -27,7 +27,7 @@ These steps will import the all the configuration options, SSH keys, Onion servi
 
 1. Open the file manage in the ``vault`` qube (|qubes_menu| **▸ Apps ▸ vault ▸ Thunar File Manager**).
 
-2. Start the ``vault`` qube using the Qubes Domains menu |blue_qube|.
+2. Start the ``vault`` qube using the Qubes Domains widget |blue_qube|.
 
 3. Connect the USB flash drive to a USB port, then use the Devices Widget in the upper right panel to attach it to the ``vault`` qube. There will be 3 listings for the USB flash drive in the widget: one for the base drive, one for the Tails partition (labeled **Tails**), and a 3rd unlabeled listing (for the persistent volume). Choose the third listing.
 
