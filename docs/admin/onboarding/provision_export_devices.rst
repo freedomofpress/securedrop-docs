@@ -10,7 +10,7 @@ Creating a LUKS-encrypted drive
 
 .. note:: LUKS-encrypted drives can only be used with Linux-based systems such as Ubuntu or Tails. For compatibility with macOS and Windows systems, use VeraCrypt.
 
-In order to provision a LUKS-encrypted Export Device, you will need a fresh USB flash drive and either an Admin or Journalist Workstation.
+In order to provision a LUKS-encrypted Export Device, you will need a fresh USB flash drive and either an Admin, Journalist, or Combined Workstation.
 
 1. First, boot the Workstation and log in to Qubes. 
 2. Next, open the Disks utility in the respective qube:
