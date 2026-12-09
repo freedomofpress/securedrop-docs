@@ -57,7 +57,7 @@ You can reveal the passphrase by clicking the "eye" icon next to it in the login
 
 If you use the two-factor app on your phone for other websites and services, make sure that you have selected the correct user account. It should be labeled **SecureDrop**.
 
-If you have access to a Tails-based Journalist Workstation, verify whether you can access SecureDrop from Tails.
+If you have access to another Journalist Workstation verify whether you can log into SecureDrop Inbox. From an Admin or Combined Workstation, you can also try loading the Source Interface (|qubes_menu| **▸** |faves_menu| **▸ Source Interface**)
 
 If you are certain that your credentials are correct but you are unable to log in, proceed to the next step.
 
@@ -143,18 +143,18 @@ In addition, you may want to examine ``/var/log/syslog`` in ``sys-net`` and ``sy
 
 .. _troubleshooting_admin_connectivity:
 
-I can't SSH into my servers over Tor. What do I do?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Admin Workstation can't SSH into my servers over Tor
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-At any point after the successful installation of SecureDrop, if you cannot SSH into your servers, you should first perform the following troubleshooting steps:
+At any point after the successful installation of SecureDrop, if you cannot :doc:`SSH into your Servers</admin/reference/ssh_access>` from your Admin Workstation, you should first perform the following troubleshooting steps:
 
 #. **Ensure that you are connected to Tor.**
 
-#. **Ensure your servers are online.** Visit the Admin Interface to check your Application Server is online, and you can trigger a :ref:`test OSSEC alert <admin_interface_test_OSSEC_alert>` to verify your Monitor Server is online.
+#. **Ensure your servers are online.** Visit the Admin Interface (|qubes_menu| **▸** |faves_menu| **▸ Admin Interface**) to check your Application Server is online, and you can trigger a :ref:`test OSSEC alert <admin_interface_test_OSSEC_alert>` to verify your Monitor Server is online.
 
 #. **Ensure that SSH aliases and Onion Service authentication are configured:**
 
-   - First, ensure that the correct configuration files are present in ``~/.config/securedrop-admin``:
+   - First, ensure that the correct configuration files are present in the ``~/.config/securedrop-admin`` directory in ``sd-admin``:
 
      - ``app-ssh.auth_private``
      - ``mon-ssh.auth_private``
@@ -162,7 +162,7 @@ At any point after the successful installation of SecureDrop, if you cannot SSH 
      - ``app-sourcev3-ths``
      - ``tor_v3_keys.json``
 
-   - Then, run  ``securedrop-admin localconfig``. This will ensure your local Tails environment is configured properly.
+   - Then, run  ``securedrop-admin localconfig``. This will ensure your ``sdadmin`` environment is configured properly.
 
 #. **Confirm that your SSH key is available**: During the install, you configured SSH public key authentication using ``ssh-copy-id``. Ensure this key is available using ``ssh-add -L``. If you see the output "This agent has no identities." then you need to add the key via ``ssh-add`` prior to SSHing into the servers.
 
