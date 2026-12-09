@@ -8,9 +8,7 @@ The :ref:`Admin Interface<glossary_admin_interface>` allows you to manage users 
 Logging in
 ^^^^^^^^^^
 
-.. TODO update for Menu on Qubes
-
-To log in to the Admin Interface, start the :ref:`Admin Workstation<glossary_admin_workstation>`. Open the *SecureDrop Menu* and select the **Launch Journalist Interface** option. Tor Browser will start and load the login page for the Admin Interface. Use your username, passphrase, and two-factor authentication token to log in.
+To log in to the Admin Interface, start the :ref:`Admin Workstation<glossary_admin_workstation>`. Select **Admin Interface** from |qubes_menu| **▸** |faves_menu|.  Tor Browser in ``sd-admin`` will start and load the login page for the Admin Interface. Use your username, passphrase, and two-factor authentication token to log in.
 
 By default, you will be logged in to the Admin Interface's source list page.
 

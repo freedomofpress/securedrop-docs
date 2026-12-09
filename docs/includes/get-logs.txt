@@ -1,4 +1,4 @@
-.. note:: You can use the ``securedrop-admin`` tool to extract logs to send to Freedom of the Press Foundation for analysis. Run the following command:
+.. note:: You can use the ``securedrop-admin`` tool to extract logs to send to Freedom of the Press Foundation for analysis. Launch a terminal in ``sd-admin`` (|qubes_menu| **▸** |faves_menu| **▸ sd-admin Terminal**) and run the following command:
 
   .. code:: sh
 
