@@ -43,7 +43,7 @@ Export Submission Public Key from a Journalist Workstation
 
 .. code-block:: sh
 
-    securedrop-generate-submission-key export --target usb
+    securedrop-submission-key export --target usb
 
 5. You will be prompted to select a location to export the key in the ``vault`` qube. Select your USB drive on the left and choose the location on the drive to save the key.
 
