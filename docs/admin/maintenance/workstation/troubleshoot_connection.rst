@@ -143,7 +143,7 @@ In addition, you may want to examine ``/var/log/syslog`` in ``sys-net`` and ``sy
 
 .. _troubleshooting_admin_connectivity:
 
-Admin Workstation can't SSH into my servers over Tor
+Admin Workstation can't SSH into servers over Tor
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 At any point after the successful installation of SecureDrop, if you cannot :doc:`SSH into your Servers</admin/reference/ssh_access>` from your Admin Workstation, you should first perform the following troubleshooting steps:
