@@ -22,6 +22,12 @@ On the :ref:`Admin Workstation<glossary_admin_workstation>`, open an ``sd-admin`
 
 Compare the output of this command (which approximates the size of a backup archive) to the amount of free space in the ``sd-admin`` qube (run ``df -h``).
 
+To increase the amount of storage available to ``sd-admin``, run the following command from a dom0 terminal (|qubes_menu| **▸** |faves_menu| **▸ dom0 Terminal**):
+
+.. code:: sh
+
+   qvm-volume extend sd-admin:private 10G
+
 If you find you cannot perform a backup or restore due to this constraint, and have already deleted older data, :doc:`contact us for support </introduction/getting_support>`.
 
 .. note:: Messages and files are deleted asynchronously and one at a time, so if you delete a lot at once, it may take a while for all of the deletions to complete. SecureDrop uses ``shred`` to securely erase files, which takes significantly more time than normal file deletion. You can monitor the progress of queued deletion jobs by logging in to the Application Server over SSH and running
