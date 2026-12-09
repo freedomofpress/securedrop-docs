@@ -14,7 +14,7 @@ Encouraging Journalists to regularly delete older, unneeded conversations will s
 
 .. tip:: Although it varies, the average throughput of an Onion Service is about 3 Mbps, or roughly 90 minutes for 2GB. Plan your backup and restore accordingly.
 
-On the :ref:`Admin Workstation<glossary_admin_workstation>`, open a Terminal and run:
+On the :ref:`Admin Workstation<glossary_admin_workstation>`, open an ``sd-admin`` terminal (|qubes_menu| **▸** |faves_menu| **▸ sd-admin Terminal**) and run:
 
 .. code:: sh
 
@@ -38,7 +38,7 @@ Backing up
 Check connectivity
 ''''''''''''''''''
 
-Open a Terminal on your Admin Workstation and verify it is able to run Ansible and connect to the SecureDrop Servers.
+Open an ``sd-admin`` terminal (|qubes_menu| **▸** |faves_menu| **▸ sd-admin Terminal**) on your Admin Workstation and verify it is able to run Ansible and connect to the SecureDrop Servers.
 
 .. code:: sh
 
@@ -69,7 +69,7 @@ Restoring from a backup
 Prerequisites
 '''''''''''''
 
-To perform a restore, boot into the Admin Workstation and ensure that your ``.tar.gz`` backup archive has been copied to ``~/.config/securedrop-admin``. (If you are using the same Admin Workstation as you did when you took the backup, the archive will already be in place).
+To perform a restore, boot into the Admin Workstation and launch an ``sd-admin`` terminal (|qubes_menu| **▸** |faves_menu| **▸ sd-admin Terminal**). Ensure that your ``.tar.gz`` backup archive has been copied to ``~/.config/securedrop-admin``. (If you are using the same Admin Workstation as you did when you took the backup, the archive will already be in place).
 
 If you are restoring data onto an existing instance (for example, for data recovery purposes), see :ref:`Restoring a Backup on an Existing Instance <restore_data>`.
 
@@ -109,7 +109,7 @@ Moving a SecureDrop instance to new hardware involves:
 
 #. If you have not already done so, :ref:`back up the existing installation <backing_up>`. The instructions below assume that the backup has been created and renamed ``sd-backup-old.tar.gz``.
 
-#. Move the existing Admin Workstation SSH configuration out of the way via the Terminal via **Apps ▸ System Tools ▸ Console**, using the commands:
+#. Move the existing Admin Workstation SSH configuration out of the way. Open an ``sd-admin`` terminal (|qubes_menu| **▸** |faves_menu| **▸ sd-admin Terminal**) and run these commands:
 
    .. code:: sh
 
@@ -117,7 +117,7 @@ Moving a SecureDrop instance to new hardware involves:
       find ~/.ssh/ -type f -exec mv {} {}.bak \;
 
    .. note::
-      You will be generating fresh SSH credentials for the Servers, and any other Admin Workstation USB flash drives will have to be :ref:`provisioned with updated credentials <repair_admin_usbs>`.
+      You will be generating fresh SSH credentials for the Servers, and any other Admin Workstation USB flash drives will :ref:`have to be synchronized<multiple_admin_workstations>`.
 
 #. Ensure your Admin Workstation is connected to a LAN port on your network firewall, and :ref:`configure the Admin Workstation's IP address <assign_static_ip_to_workstation>`.
 
@@ -154,54 +154,6 @@ Moving a SecureDrop instance to new hardware involves:
 
 #. If you have migrated to new hardware, ensure your old Servers have been decommissioned and/or destroyed by following the relevant sections of :doc:`our decommissioning documentation </admin/maintenance/decommission>`.
 
-.. _repair_admin_usbs:
-
-Repair additional Admin Workstations
-''''''''''''''''''''''''''''''''''''''
-
-If you have additional Admin Workstation USB flash drives, they will no longer have valid SSH credentials and will need to be repaired. In these steps, the "primary Admin Workstation" is the one which you used to complete the above migration process.
-
-#. Prepare a fresh :doc:`LUKS-encrypted USB flash drive </admin/onboarding/provision_export_devices>`. You may record the passphrase in your primary Admin Workstation KeePassXC password manager.
-
-#. Copy the following files from your primary Admin Workstation onto the LUKS-encrypted USB flash drive:
-
-   - ``~/.config/securedrop-admin/tor_v3_keys.json``
-   - ``~/.config/securedrop-admin/mon-ssh.auth_private``
-   - ``~/.ssh/id_rsa.pub``
-   - ``~/.ssh/id_rsa`` |br| |br|
-
-   .. note::
-      Alternatively, if you wish to use different SSH credentials for each Admin Workstation, you may do so. In this case, copy only the first two files above to your additional Admin Workstations.
-
-      Generate per-machine SSH keys and use a clean LUKS-encrypted USB flash drive to transfer the public portions of those keys to your primary Admin Workstation, where you will then add them to the servers' ``authorized_keys`` files, as described :ref:`here <ssh_add_pubkey>`. You may also :doc:`contact Support</introduction/getting_support>` for assistance.
-
-#. Boot into each additional Admin Workstation. Set `an administration password`_ and unlock the persistent volume on the Tails welcome screen. Once logged in, attach the LUKS-encrypted USB flash drive and unlock it.
-
-#. Ensure that this Admin Workstation is using an up-to-date version of Tails and is running the latest SecureDrop application code, |version|.
-
-#. As you did with the primary Admin Workstation, archive the existing SSH configuration:
-
-   .. code:: sh
-
-       ssh-add -D
-       find ~/.ssh/ -type f -exec mv {} {}.bak \;
-
-#. From the LUKS-encrypted USB, copy ``~/.ssh/id_rsa`` and ``~/.ssh/id_rsa.pub`` to the ``~/.ssh/`` directory.
-
-#. From the LUKS-encrypted USB, copy ``tor_v3_keys.json`` and ``mon-ssh.auth_private`` to the ``~/.config/securedrop-admin`` directory.
-
-#. In the Terminal, type the following commands:
-
-   .. code:: sh
-
-      securedrop-admin localconfig
-
-#. Test connectivity to each Server by running ``ssh app uptime`` and ``ssh mon uptime``.
-
-#. Once all Admin Workstations have been updated, securely wipe the files on the LUKS-encrypted USB flash drive, by right-clicking them in the file manager and selecting **Wipe**. Then, reformat the device using the **Disks** utility.
-
-.. _an administration password: https://tails.net/doc/first_steps/welcome_screen/administration_password
-
 .. _additional_restore_info:
 
 Additional information
@@ -221,7 +173,3 @@ You may, however, restore data, such as submitted files, message history, and jo
    securedrop-admin restore --preserve-tor-config sd-backup-2020-07-22--01-06-25.tar.gz
 
 If you require any assistance with migration or data recovery, please :doc:`contact Support</introduction/getting_support>`.
-
-.. |br| raw:: html
-
-    <br>
