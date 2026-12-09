@@ -36,7 +36,7 @@ First, generate the new SSH keypair:
 
     ssh-keygen -t rsa -b 4096
 
-You'll be asked to "Enter file in which to save the key" Type **Enter** to use the default location.
+You'll be asked to **Enter file in which to save the key**. Hit :kbd:`Enter` to use the default location.
 
 Given that this key is stored on an Admin Workstation with full disk encryption, you do not need to add an additional passphrase to protect the key.
 
@@ -56,7 +56,7 @@ Verify that you are able to authenticate to both Servers by running the below co
     $ ssh <username>@<Monitor IP address> hostname
     mon
 
-If you have successfully connected to the Server via SSH, the terminal output will be name of the Server to which you have connected ('app' or 'mon') as shown above.
+If you have successfully connected to the Server via SSH, the terminal output will be name of the Server to which you have connected (``app`` or ``mon``) as shown above.
 
 .. _configure_securedrop_servers:
 
@@ -81,7 +81,7 @@ If configuring Daily Journalist Alert emails (this is optional and can be config
 -  the Journalist Alert Public Key fingerprint
 -  the email address that will receive the Daily Journalist Alerts
 
-:doc:`Earlier</admin/installation/transfer_public_keys>`, you transferred your Submission Public Key, as well as the public keys for OSSEC Alerts and Daily Journalist Alerts (if applicable). If you need to determine the fingerprints for these public keys, you can do so by running the following command in a terminal in ``sd-admin`` (|qubes_menu| **▸** ``sd-admin`` **▸ Xfce Terminal**):
+:doc:`Earlier</admin/installation/transfer_public_keys>`, you transferred your Submission Public Key, as well as the public keys for OSSEC Alerts and Daily Journalist Alerts (if applicable). If you need to determine the fingerprints for these public keys, you can do so by running the following command in a terminal in ``sd-admin`` (|qubes_menu| **▸** |faves_menu| **▸ sd-admin Terminal**):
 
 .. code-block:: sh
 
