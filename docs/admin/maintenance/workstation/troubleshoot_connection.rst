@@ -162,7 +162,7 @@ At any point after the successful installation of SecureDrop, if you cannot :doc
      - ``app-sourcev3-ths``
      - ``tor_v3_keys.json``
 
-   - Then, run  ``securedrop-admin localconfig``. This will ensure your ``sdadmin`` environment is configured properly.
+   - Then, run  ``securedrop-admin localconfig``. This will ensure your ``sd-admin`` environment is configured properly.
 
 #. **Confirm that your SSH key is available**: During the install, you configured SSH public key authentication using ``ssh-copy-id``. Ensure this key is available using ``ssh-add -L``. If you see the output "This agent has no identities." then you need to add the key via ``ssh-add`` prior to SSHing into the servers.
 
