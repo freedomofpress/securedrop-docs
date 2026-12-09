@@ -20,7 +20,7 @@ On the :ref:`Admin Workstation<glossary_admin_workstation>`, open an ``sd-admin`
 
        ssh app sudo du -sh /var/lib/securedrop/store
 
-Compare the output of this command (which approximates the size of a backup archive) to the amount of free space on your Tails persistent volume via Tails' **Disks** utility to ensure you have sufficient space to perform a backup.
+Compare the output of this command (which approximates the size of a backup archive) to the amount of free space in the ``sd-admin`` qube (run ``df -h``).
 
 If you find you cannot perform a backup or restore due to this constraint, and have already deleted older data, :doc:`contact us for support </introduction/getting_support>`.
 
