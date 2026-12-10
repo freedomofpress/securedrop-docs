@@ -20,18 +20,18 @@ For an installation of SecureDrop, you must acquire:
    * A single Qubes-compatible laptop for a :ref:`Combined Workstation<glossary_combined_workstation>`.
 * A dedicated network firewall with at least 4 NICs.
 * At least 3 ethernet cables.
-* At least 1 USB flash drive for OS installation media, and at least 1 more USB flash drive if needed as an Export Device.
-
+* At least 4 USB flash drives.
+   * USB flash drives are needed for many steps during the installation. You can get by with a single drive, but you will need to repeatedly reformat the drive at different steps.
+   * We recommend a minimum of 4 USB flash drives for an efficient installation.
+   * After installation, these drives can be repurposed as :ref:`Export Devices<glossary_export_device>`, used to :ref:`provision additional Workstations<provision_additional_workstations>`, or used to store backups. 
+   
 .. _Optional Hardware:
 
 Additionally, you may want to consider the following purchases:
 
-* a printer without wireless network support, to use in combination with the Journalist Workstation.
-* an external hard drive for server backups.
-* a USB flash drive to store backups of your laptops.
-* a USB flash drive with a physical write protection switch, or a USB write blocker, if you want to mitigate the risk of introducing malware from your network to your Journalist Workstation during repeated use of an Export Device.
-
-.. tip:: While a printer is not required, we highly recommend it. Printing documents is generally far safer than copying them in digital form. See our guide to working with documents for more information.
+* A printer without wireless network support, to use in combination with the Journalist Workstation.
+* Additional USB flash drives to use as Export Devices.
+* Additional USB flash drives or other external drives to store Server or Workstation backups.
 
 Advice for users on a tight budget
 ----------------------------------
@@ -99,22 +99,18 @@ Two-factor authentication is used when connecting to different parts of the Secu
 USB flash drives
 ^^^^^^^^^^^^^^^^
 
-Journalists need physical media (known as an Export Device) to export files or conversation transcripts to their everyday workstation.
+Journalists use an encrypted USB flash drive, (referred to as :ref:`Export Devices<glossary_export_device>`) to export files or conversation transcripts to their everyday computer. Please review our :doc:`setup guide </admin/onboarding/provision_export_devices>` for additional background on setting up Export Devices.
 
-Our recommendation is to use USB flash drives, in combination with volume-level encryption and careful data hygiene. We also urge the use of a secure printer or similar analog conversions to export documents from the Journalist Workstation, whenever possible.
+You may want to consider enforcing write protection on USB flash drives when attaching them to an everyday workstation that lacks the security protections of the Qubes OS. This can help prevent malware from spreading back to a Journalist Workstation.
 
-You may want to consider enforcing write protection on USB flash drives when only read access is needed. The two main options to achieve write protection of USB flash drives are:
+The two main options to achieve write protection of USB flash drives are:
 
 - drives with a built-in physical write protection switch
 - a separate USB write blocker device as used in forensic applications.
 
 :ref:`USB drives that we have tested with physical write protection can be found here.<hardware_recommendations_usb>`
 
-It is especially advisable to enable write protection before attaching an Export Device to an everyday workstation that lacks the security protections of the Qubes OS.
-
-Please review our :doc:`setup guide </admin/onboarding/provision_export_devices>` for additional background on setting up Export Devices.
-
-We also recommend buying an additional USB flash drive for making regular backups of your SecureDrop laptops.
+We also recommend buying an additional USB flash drives for storing Workstation and Server backups.
 
 One thing to consider is that you are going to have *a lot* of USB flash drives to keep track of, so you should consider how you will label or identify them and buy drives accordingly. Drives that are physically larger are often easier to label (e.g. with tape, printed sticker or a label from a labelmaker).
 
