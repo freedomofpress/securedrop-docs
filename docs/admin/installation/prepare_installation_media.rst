@@ -155,7 +155,7 @@ This guide assumes the use of a USB flash drive, although you may also use optic
 .. note:: For Qubes OS installation media, USB flash drive with a Type-A connector is recommended, as USB-C ports may be disabled on your computer when the BIOS settings are disabled later in the installation.
 
 
-The `Ubuntu documentation <https://ubuntu.com/desktop/docs/en/latest/how-to/create-a-bootable-usb-stick/>`__ presents general instructions for creating bootable installation media using a variety of methods on different operating systems. These same instructions can also be used to create a Qubes OS bootable:
+The `Ubuntu documentation <https://ubuntu.com/desktop/docs/en/latest/how-to/create-a-bootable-usb-stick/>`__ presents general instructions for creating bootable installation media using a variety of methods on different operating systems. These same instructions can also be used to create a bootable installation drive forQubes OS:
 
 - `On macOS, using balenaEtcher <https://ubuntu.com/desktop/docs/en/latest/how-to/create-a-bootable-usb-stick/#using-balenaetcher>`__
 - `On macOS, using the command line <https://ubuntu.com/desktop/docs/en/latest/how-to/create-a-bootable-usb-stick/#using-the-macos-command-line>`__
