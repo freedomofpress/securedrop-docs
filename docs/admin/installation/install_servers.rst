@@ -1,7 +1,7 @@
 Install SecureDrop on the Servers
 =================================
 
-Now that the Application and Monitor Servers are prepared, you are ready to install and configure the SecureDrop server on them. Like all future administrative tasks, this is performed from the ``sd-admin`` qube on the :ref:`Admin Workstation<glossary_admin_workstation>` you prepared earlier.
+Now that the Application and Monitor Servers are prepared, you are ready to install and configure the SecureDrop server on them. Like all future administrative tasks, this is performed from the ``sd-admin`` qube on either the :ref:`Admin Wokstation<glossary_admin_workstation>` (for a **two laptop** install) or :ref:`Combined Workstation<glossary_combined_workstation>` (for a **one laptop** install) you prepared earlier.
 
 .. _test_admin_connectivity:
 
@@ -28,11 +28,9 @@ Open a terminal in ``sd-admin`` (|qubes_menu| **▸** ``sd-admin`` **▸ Xfce Te
 Set up SSH keys
 ---------------
 
-Ubuntu's default SSH configuration authenticates users with their passphrases; however, public key authentication is more secure, and once it's set up it is also easier to use. In this section, you will create a new SSH key for authenticating to both Servers. Since the Admin Workstation was set up with `SSH Client Persistence`_, this key will be saved on the Admin Workstation and can be used in the future to authenticate to the Servers in order to perform administrative tasks.
+Ubuntu's default SSH configuration authenticates users with their passphrases; however, public key authentication is more secure, and once it's set up it is also easier to use. In this section, you will create a new SSH key for authenticating to both Servers from ``sd-admin`` on the Admin or Combined Workstation.
 
-.. _SSH Client Persistence: https://tails.net/doc/persistent_storage/configure/index.en.html#index11h2
-
-First, generate the new SSH keypair:
+Still using the ``sd-admin`` terminal, generate the new SSH keypair:
 
 .. code:: sh
 
@@ -83,7 +81,7 @@ If configuring Daily Journalist Alert emails (this is optional and can be config
 -  the Journalist Alert Public Key fingerprint
 -  the email address that will receive the Daily Journalist Alerts
 
-:doc:`Earlier</admin/installation/transfer_public_keys>`, you transferred your Submission Public Key, as well as the public keys for OSSEC Alerts and Daily Journalist Alerts (if applicable). If you need to determine the fingerprints for these public keys, you can do so by running the following command in a terminal in ``sd-admin`` (|qubes_menu| **▸** ``sd-admin`` **▸ Xfce Terminal**):
+:doc:`Earlier</admin/installation/transfer_public_keys>`, you transferred your Submission Public Key, as well as the public keys for OSSEC Alerts and Daily Journalist Alerts (if applicable). If you need to determine the fingerprints for these public keys, you can do so by running the following command in a terminal in ``sd-admin`` (|qubes_menu| **▸** |faves_menu| **▸ sd-admin Terminal**):
 
 .. code-block:: sh
 
@@ -105,7 +103,7 @@ During the installation you will be given the opportunity to choose from a list 
 Prepare SecureDrop Server configuration
 ---------------------------------------
 
-Open a terminal in ``sd-admin`` and run the following command, answering the prompts the the values that match your environment and SecureDrop installation: 
+From terminal in ``sd-admin`` and run the following command, answering the prompts the the values that match your environment and SecureDrop installation: 
 
 .. code-block:: sh
 

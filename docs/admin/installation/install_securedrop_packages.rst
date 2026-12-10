@@ -7,8 +7,8 @@ Next, you will install the SecureDrop packages necessary to configure the laptop
 
 .. _install_securedrop_package_one_laptop:
 
-Combined Workstation (one laptop install)
------------------------------------------
+Combined Workstation (**one laptop** install)
+---------------------------------------------
 
 Install SecureDrop Workstation package for Combined Workstation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -31,8 +31,8 @@ Install SecureDrop Workstation package for Combined Workstation
 
 .. _install_securedrop_package_two_laptop:
 
-Admin and Journalist Workstations (two laptop install)
--------------------------------------------------------
+Admin and Journalist Workstations (**two laptop** install)
+-----------------------------------------------------------
 
 If your installation target is two separate laptops, one to be an Admin Workstation and one to be a Journalist Workstation, perform the next steps on each respective laptop. 
 
