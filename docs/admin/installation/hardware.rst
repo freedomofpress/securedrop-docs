@@ -110,7 +110,7 @@ You may want to consider enforcing write protection on USB flash drives when onl
 
 :ref:`USB drives that we have tested with physical write protection can be found here.<hardware_recommendations_usb>`
 
-It is especially advisable to enable write protection before attaching an Export Device to an everyday workstation that lacks the security protections of the Tails operating system.
+It is especially advisable to enable write protection before attaching an Export Device to an everyday workstation that lacks the security protections of the Qubes OS.
 
 Please review our :doc:`setup guide </admin/onboarding/provision_export_devices>` for additional background on setting up Export Devices.
 

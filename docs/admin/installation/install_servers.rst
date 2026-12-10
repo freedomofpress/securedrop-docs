@@ -36,7 +36,7 @@ Still using the ``sd-admin`` terminal, generate the new SSH keypair:
 
     ssh-keygen -t rsa -b 4096
 
-You'll be asked to "Enter file in which to save the key" Type **Enter** to use the default location.
+You'll be asked to **Enter file in which to save the key**. Hit :kbd:`Enter` to use the default location.
 
 Given that this key is stored on an Admin Workstation with full disk encryption, you do not need to add an additional passphrase to protect the key.
 
@@ -56,7 +56,7 @@ Verify that you are able to authenticate to both Servers by running the below co
     $ ssh <username>@<Monitor IP address> hostname
     mon
 
-If you have successfully connected to the Server via SSH, the terminal output will be name of the Server to which you have connected ('app' or 'mon') as shown above.
+If you have successfully connected to the Server via SSH, the terminal output will be name of the Server to which you have connected (``app`` or ``mon``) as shown above.
 
 .. _configure_securedrop_servers:
 
@@ -121,7 +121,7 @@ You can retrieve the fingerprint of your SMTP relay by running the command below
     openssl s_client -connect smtp.gmail.com:587 -starttls smtp < /dev/null 2>/dev/null |
         openssl x509 -fingerprint -noout -in /dev/stdin | cut -d'=' -f2
 
-If you are using Tails, you will not be able to connect directly with ``openssl s_client`` due to the default firewall rules. To get around this, proxy the requests over Tor by adding ``torify`` at the beginning of the command. The output of the command above should look like the following: ::
+The output of the command above should look like the following: ::
 
     6D:87:EE:CB:D0:37:2F:88:B8:29:06:FB:35:F4:65:00:7F:FD:84:29
 

@@ -12,7 +12,7 @@ Generally, you should avoid directly SSHing into the servers in favor of using t
 
 By default, SSH access to SecureDrop servers is routed through the Tor network, allowing you to access the servers from anywhere in the world where you have a stable internet connection and are able to access the Tor network. You can opt to disable SSH access over Tor by :ref:`enabling it only over a local connection<ssh_over_local>` via your Network Firewall instead. 
 
-You can access your Application Server and Monitor Server via SSH from an Admin Workstation by using either the ``ssh app`` or ``ssh mon`` commands (respectively).
+You can access your Application Server and Monitor Server via SSH on an Admin Workstation from shortcuts in the |qubes_menu| **▸** |faves_menu| menu, or by running the ``ssh app`` or ``ssh mon`` commands from an ``sd-admin`` terminal.
 
 In this section we cover basic commands you may find useful when you SSH into the Application Server and Monitor Server.
 

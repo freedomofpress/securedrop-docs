@@ -14,7 +14,7 @@ The output of the command above should look like the following:
 
    6D:87:EE:CB:D0:37:2F:88:B8:29:06:FB:35:F4:65:00:7F:FD:84:29
 
-Finally, add a new variable to ``~/.config/securedrop-admin/site-specific`` as ``smtp_relay_fingerprint``, like so: ::
+Finally, add the fingerprint as the ``smtp_relay_fingerprint`` variable to ``~/.config/securedrop-admin/site-specific`` in ``sd-admin``, like so: ::
 
     smtp_relay_fingerprint: "6D:87:EE:CB:D0:37:2F:88:B8:29:06:FB:35:F4:65:00:7F:FD:84:29"
 
