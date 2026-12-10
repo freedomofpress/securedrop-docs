@@ -40,7 +40,7 @@ Perform the backup
 2. Create Qubes OS installation media
 ------------------------------------------------
 
-If you have a **Qubes 4.3** installation drive that you recently created and verified, such as during the initial installation of SecureDrop or to provision a Workstation, you can skip to :ref:`journalist_install_qubes_securedrop_packages`
+If you have a **Qubes 4.3.2** installation drive that you recently created and verified, such as during the initial installation of SecureDrop or to provision a Workstation, you can skip to :ref:`journalist_install_qubes_securedrop_packages`
 
 Preparing your everyday computer
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -49,15 +49,15 @@ Preparing your everyday computer
   :start-after: .. _prepare_everyday_computer:
   :end-before: .. _prepare_everyday_computer_end:
 
-Preparing the installation media
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. include:: /admin/installation/prepare_installation_media.rst
-  :start-after: .. _preparing_installation_media:
-  :end-before: .. _download_os_installers:
-
 .. include:: /admin/installation/prepare_installation_media.rst
   :start-after: .. _download_verify_qubes:
+  :end-before: .. _download_ubuntu:
+
+Create Qubes OS installation media
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. include:: /admin/installation/prepare_installation_media.rst
+  :start-after: .. _create_installation_media:
 
 .. _journalist_install_qubes_securedrop_packages:
 
