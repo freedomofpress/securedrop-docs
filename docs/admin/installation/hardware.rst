@@ -20,9 +20,9 @@ For an installation of SecureDrop, you must acquire:
    * A single Qubes-compatible laptop for a :ref:`Combined Workstation<glossary_combined_workstation>`.
 * A dedicated network firewall with at least 4 NICs.
 * At least 3 ethernet cables.
-* 4 USB flash drives.
+* At least 4 USB flash drives.
    * USB flash drives are needed for many steps during the installation. You can get by with a single drive, but you will need to repeatedly reformat the drive at different steps.
-   * We recommend 4 USB flash drives for an efficient installation.
+   * We recommend a minimum of 4 USB flash drives for an efficient installation.
    * After installation, these drives can be repurposed as :ref:`Export Devices<glossary_export_device>` or used to store backups. 
    
 .. _Optional Hardware:
