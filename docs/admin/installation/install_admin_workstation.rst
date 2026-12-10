@@ -3,7 +3,7 @@ Install Admin Workstation
 
 This step will install the Admin Workstation tools on a laptop with Qubes OS freshly installed. 
 
-- If you are following a **one laptop** installation,  You should perform this step on that same laptop to create a :ref:`Combined Workstation<glossary_combined_workstation>` that will be shared by Administrators and Journalists. 
+- If you are following a **one laptop** installation, you should perform this step on that same laptop to create a :ref:`Combined Workstation<glossary_combined_workstation>` that will be shared by Administrators and Journalists. 
 
 - Otherwise, if you are following a **two laptop** installation, in the previous step you :doc:`generated your Submission Key</admin/installation/generate_submission_key>` on a laptop that will become your first :ref:`Journalist Workstation<glossary_journalist_workstation>`. Perform the following step on the **other** laptop, that which will become your first :ref:`Admin Workstation <glossary_admin_workstation>`.
 
