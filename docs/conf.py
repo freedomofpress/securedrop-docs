@@ -149,7 +149,7 @@ html_theme_options = {
     "path_to_docs": "docs/",
     "use_fullscreen_button": False,
     "show_navbar_depth": 1,
-    "announcement":"This documentation is for latest version of SecureDrop. For help with older Tails-based versions, please consult the <a class='announcement' href='https://docs.securedrop.org/tails-legacy'>legacy documentation</a>."
+    "announcement":"This documentation is for latest version of SecureDrop. For help with older Tails-based versions, please consult the <a class='announcement' href='https://tails-legacy.securedrop.org'>legacy documentation</a>."
 }
 
 html_sidebars = {
