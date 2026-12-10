@@ -1,0 +1,26 @@
+.announcement-banner {
+    background-color: #2980b9;
+    color: #ffffff;
+    padding: 12px 20px;
+    margin: 0 -3.236em 24px -3.236em;
+    font-size: 16px;
+    text-align: center;
+    position: top: 0; z-index: 999;
+}
+
+@media screen and (max-width: 768px) {
+    .announcement-banner {
+        padding: 12px 1.618em;
+        margin: 0 -1.618em 20px -1.618em;
+    }
+}
+
+.announcement-banner a {
+    color: #ffffff;
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+.wy-nav-content {
+    padding-top: 0px !important;
+}
