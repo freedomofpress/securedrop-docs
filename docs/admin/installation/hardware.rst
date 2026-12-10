@@ -17,7 +17,7 @@ For an installation of SecureDrop, you must acquire:
 * 2 computers (with storage drives) to use as the SecureDrop Servers.
 * A mouse, keyboard, and monitor (along with any necessary dongles or adapters) for installing the Servers.
 * At least 2 Qubes-compatible laptops for dedicated :ref:`Journalist<glossary_journalist_workstation>` and :ref:`Admin Workstations<glossary_admin_workstation>` (recommended).
-   * A single Qubes-compatible laptop for :ref:`Combined Workstation<glossary_combined_workstation>`.
+   * A single Qubes-compatible laptop for a :ref:`Combined Workstation<glossary_combined_workstation>`.
 * A dedicated network firewall with at least 4 NICs.
 * At least 3 ethernet cables.
 * At least 1 USB flash drive for OS installation media, and at least 1 more USB flash drive if needed as an Export Device.

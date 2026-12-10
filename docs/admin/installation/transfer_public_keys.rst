@@ -10,8 +10,8 @@ Import Submission Public Key
 
 Earlier, you generated the Submission Key. The *public* half of this key needs to be imported to the correct location on the Admin Workstation.
 
-Moving the Submission Public Key to ``sd-admin`` for a Combined Workstation (one laptop install)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Moving the Submission Public Key to ``sd-admin`` for a Combined Workstation (**one laptop** install)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 If you have opted to create a Combined Workstation, then you should have generated the Submission Key on the same laptop. The Submission Public Key simply needs to be copied from ``dom0`` to the ``sd-admin`` qube.
 
@@ -21,8 +21,8 @@ In a ``dom0`` terminal (|qubes_menu| **▸** |faves_menu| **▸ dom0 Terminal**)
 
   securedrop-submission-key export --target admin
 
-Importing the Submission Public Key to ``sd-admin`` from separate Journalist Workstation (two laptop install)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Importing the Submission Public Key to ``sd-admin`` from separate Journalist Workstation (**two laptop** install)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 If you have opted to create distinct Admin and Journalist Workstations, then your Submission Key needs to be copied from the Journalist Workstation onto the Admin Workstation and placed in the ``sd-admin`` qube using a USB flash drive.
 

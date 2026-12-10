@@ -1,7 +1,7 @@
 Install SecureDrop on the Servers
 =================================
 
-Now that the Application and Monitor Servers are prepared, you are ready to install and configure the SecureDrop server on them. Like all future administrative tasks, this is performed from the ``sd-admin`` qube on the :ref:`Admin Workstation<glossary_admin_workstation>` you prepared earlier.
+Now that the Application and Monitor Servers are prepared, you are ready to install and configure the SecureDrop server on them. Like all future administrative tasks, this is performed from the ``sd-admin`` qube on either the :ref:`Admin Wokstation<glossary_admin_workstation>` (for a **two laptop** install) or :ref:`Combined Workstation<glossary_combined_workstation>` (for a **one laptop** install) you prepared earlier.
 
 .. _test_admin_connectivity:
 
@@ -28,9 +28,9 @@ Open a terminal in ``sd-admin`` (|qubes_menu| **▸** ``sd-admin`` **▸ Xfce Te
 Set up SSH keys
 ---------------
 
-Ubuntu's default SSH configuration authenticates users with their passphrases; however, public key authentication is more secure, and once it's set up it is also easier to use. In this section, you will create a new SSH key for authenticating to both Servers. 
+Ubuntu's default SSH configuration authenticates users with their passphrases; however, public key authentication is more secure, and once it's set up it is also easier to use. In this section, you will create a new SSH key for authenticating to both Servers from ``sd-admin`` on the Admin or Combined Workstation.
 
-First, generate the new SSH keypair:
+Still using the ``sd-admin`` terminal, generate the new SSH keypair:
 
 .. code:: sh
 
@@ -103,7 +103,7 @@ During the installation you will be given the opportunity to choose from a list 
 Prepare SecureDrop Server configuration
 ---------------------------------------
 
-Open a terminal in ``sd-admin`` and run the following command, answering the prompts the the values that match your environment and SecureDrop installation: 
+From terminal in ``sd-admin`` and run the following command, answering the prompts the the values that match your environment and SecureDrop installation: 
 
 .. code-block:: sh
 

@@ -43,7 +43,6 @@ All types of Workstations and the Application Server can be backed up and restor
 
 - :doc:`server/backup_servers`
 - :doc:`workstation/backup_workstations`
-- :doc:`rotate_submission_key`
 
 Alerts and logs
 ---------------
@@ -84,4 +83,3 @@ Special steps should be followed if your SecureDrop needs to be temporarily shut
    server/index
    workstation/index
    decommission
-   rotate_submission_key

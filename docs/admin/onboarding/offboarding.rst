@@ -11,7 +11,7 @@ Offboarding checklist
 
 - :doc:`Inform the SecureDrop Support </introduction/getting_support>` team that the user should be removed from any support Signal groups, and indicate if any new staff members should be added.
 - Delete the user's account on the Admin Interface.
-- Retrieve SecureDrop laptops, *Backup* drive(s), and any other SecureDrop hardware or materials.
+- Retrieve SecureDrop Workstations, Export Devices backup drive(s), and any other SecureDrop hardware or materials.
 - If the user receives email alerts (OSSEC alerts or Daily Journalist Alerts), either directly or as a member of an email alias, remove them from those alerts and :ref:`set up someone new <ossec_guide>` to receive those alerts.
 - (Circumstance-dependent) If you have specific concerns that the Submission Secret Key has been compromised, you should consider a full reinstall of SecureDrop. At minimum, you should :ref:`rotate the Submission Key <rotate_submission_key>`.
 
@@ -29,13 +29,13 @@ Rotate SSH keys on the SecureDrop servers
 
 If you are concerned that the user may have a copy of the SSH key, you should rotate the key in the following manner.
 
-#.  Create a new SSH keypair. From the ``sd-admin`` qube, run
+#.  Create a new SSH keypair. From a terminal in ``sd-admin`` (|qubes_menu| **▸** |faves_menu| **▸ sd-admin Terminal**), run
 
     .. code:: sh
 
       ssh-keygen -t rsa -b 4096
 
-    and make sure to change the key name. This is the only parameter you need to change. For example, instead of ``/home/amnesia/.ssh/id_rsa``, call the key ``/home/amnesia/.ssh/newkey``. You don't need a passphrase for the key.
+    and make sure to change the key name. This is the only parameter you need to change. For example, instead of ``/home/user/.ssh/id_rsa``, call the key ``/home/user/.ssh/newkey``. You don't need a passphrase for the key.
 
     .. _ssh_add_pubkey:
 
@@ -43,13 +43,13 @@ If you are concerned that the user may have a copy of the SSH key, you should ro
 
     .. code:: sh
 
-      scp -O /home/amnesia/.ssh/newkey.pub scp://app
+      scp -O /home/user/.ssh/newkey.pub scp://app
 
     and
 
     .. code:: sh
 
-      scp -O /home/amnesia/.ssh/newkey.pub scp://mon
+      scp -O /home/user/.ssh/newkey.pub scp://mon
 
 #.  Add this key to the list of authorized keys. SSH to the Application Server and append this new key to the list of authorized keys by using
 
@@ -68,7 +68,7 @@ If you are concerned that the user may have a copy of the SSH key, you should ro
 
     Then, rename your ``newkey`` and ``newkey.pub`` to ``id_rsa`` and ``id_rsa.pub``.
 
-#.  Test SSH connection. Test that you can still ssh into the Application and Monitor Servers (you can test with ``ssh app host`` and ``ssh mon host``).
+#.  Test SSH connection. Test that you can still ssh into the Application and Monitor Servers (you can test by running ``ssh app host`` and ``ssh mon host`` from the ``sd-admin`` terminal).
 
 #.  Restrict SSH access to the new key.
 
@@ -87,104 +87,17 @@ If you are concerned that the user may have a copy of the SSH key, you should ro
 Rotate the Submission Key
 ---------------------------
 
-.. TODO Update instructions for Qubes
+The same :ref:`Submission Secret Key <glossary_submission_key>` is present on every Journalist or Combined Workstation. It is stored in the ``sd-gpg`` qube and used by SecureDrop Inbox to decrypt incoming messages and files. We recommend rotating the Submission Key under the following circumstances:
 
-The Submission Secret Key is held on the airgapped Secure Viewing Station, and is not normally accessed by SecureDrop users anywhere but on the Secure Viewing Station. Therefore, we recommend rotating the Submission Key under the following circumstances:
+- If the user's departure was not amicable.
+- If the user is still holding on to any Journalist or Combined Workstation. 
+- If you have any other reason to believe the Submission Secret Key or an entire Journalist or Combined Workstation drive may have been copied or compromised.
 
-- If the user's departure was not amicable
-- If the user is still holding on to any Secure Viewing Station USB flash drive or backup
-- If you have any other reason to believe the Submission Secret Key or the entire Secure Viewing Station USB flash drive may have been copied or compromised.
+Rotating the Submission key is a complex process. If you need to rotate your Submission Key we recommend you :doc:`contact SecureDrop support</introduction/getting_support>`, but here are some broad points to consider:
 
-You should still keep the old key on the Secure Viewing Station, or else you will not be able to decrypt submissions that were sent to you while that key was in effect.
+- Generate a new Submission Key on a Journalist or Combined Workstation. 
+- The new Submission Secret Key needs to be added to the gpg keyring in ``sd-gpg`` on every Journalist and Combined Workstation. Use an LUKS-encryted USB drive (e.g. an :ref:`Export Device<glossary_export_device>`) to transfer the key between Workstations. 
+- Keep the old Submission Secret Key so that submissions sent encrypted to the old key can still be decrypted.
+- Use an Admin or Combined Workstation to install the new Submission Public Key on the Application Server. 
 
-**You will need:**
 
-- A LUKS-encrypted USB flash drive
-
-On the Secure Viewing Station
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. TODO remove this section, replace with instructions for key rotation on the SDW laptops
-
-#. From the Secure Viewing Station Apps Menu, choose **Accessories ▸ Kleopatra**, and select the Submission Key from the list of available keys.
-
-   |select securedrop key|
-
-#. From the details view that appears, click the **Add User ID** button.
-
-   |key details|
-
-#. Set the name field to "Old SecureDrop Submission Key - Retired ", and add the date of retirement. Click **OK** to add this information to the key.
-
-   |edit key name|
-
-   .. note:: This is a local-only change to stop you from mixing up the old and new keys
-
-#. Return to the Terminal, then run:
-
-   .. code:: sh
-
-      gpg --list-keys
-
-   In the output, locate the "Old SecureDrop Submission Key". It should
-   look similar to this:
-
-   .. code:: text
-      :class: no-copybutton
-
-      pub   rsa4096/0x1CB396626CA370AB 2022-08-16 [SC]
-            Key fingerprint = 6A7F 116B 3C22 4F36 7275 236A 1CB3 9662 6CA3 70AB
-      uid         [ultimate] Old SecureDrop Submission Key (Retired 2022-08-16)
-      uid         [ultimate] SecureDrop (SecureDrop Submission Key)
-      sub   rsa4096/0x228C92459E3D16DE 2022-08-16 [E]
-
-   Make note of the ID of the key, which is the portion of the key after the slash
-   in the first line. In this example, the key ID would be: ``0x1CB396626CA370AB``
-
-#. Generate a revocation certificate, by running the command below (replacing ``<KEY_ID>`` with the ID you noted in the step above):
-
-   .. code:: sh
-
-      gpg --output revoke.asc --gen-revoke <KEY_ID>
-
-   This will launch an interactive prompt, where you can supply the following
-   values:
-
-   .. code:: text
-      :class: no-copybutton
-
-      Create a revocation certificate for this key? (y/N) y
-      Please select the reason for the revocation:
-        0 = No reason specified
-        1 = Key has been compromised
-        2 = Key is superseded
-        3 = Key is no longer used
-        Q = Cancel
-      (Probably you want to select 1 here)
-      Your decision? 2
-      Enter an optional description; end it with an empty line:
-      > <Just Press Enter>
-      Reason for revocation: Key is superseded
-      (No description given)
-      Is this okay? (y/N) y
-      ASCII armored output forced.
-      Revocation certificate created.
-
-#. Import the revocation certificate:
-
-   .. code:: sh
-
-      gpg --import revoke.asc
-
-#. Return to Kleopatra, and make sure the key is now marked as **Revoked**.
-
-   |revoked|
-
-#. Now :doc:`follow the instructions </admin/maintenance/rotate_submission_key>` to create a new Submission Key. Copy the fingerprint and new Submission Public Key to the encrypted USB flash drive.
-
-.. |select securedrop key| image:: /images/offboard/key_list.png
-.. |key details| image:: /images/offboard/key_details.png
-.. |add email| image:: /images/offboard/add_email.png
-.. |edit key name| image:: /images/offboard/change_name.png
-.. |new list| image:: /images/offboard/new_list.png
-.. |revoked| image:: /images/offboard/revoked.png
