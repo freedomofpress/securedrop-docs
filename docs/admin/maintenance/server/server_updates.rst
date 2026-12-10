@@ -170,7 +170,7 @@ Report compatibility issues
 
 If you have encountered issues with a kernel update, it is important that you report them to us so that we may incorporate any necessary changes to our updated kernel, and so that we can work with you to switch back to the new kernel as soon as possible.
 
-To collect details about your servers via SSH by running the following commands in an ``sd-admin`` Terminal on an Admin Workstation:
+Collect details about your servers via SSH by running the following commands in an ``sd-admin`` Terminal on an Admin Workstation:
 
 .. code:: sh
 
