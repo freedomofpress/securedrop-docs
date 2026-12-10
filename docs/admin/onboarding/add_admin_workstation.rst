@@ -62,6 +62,7 @@ Create Qubes OS installation media
 
 .. include:: /admin/installation/prepare_installation_media.rst
   :start-after: .. _create_installation_media:
+  :end-before: .. _create_installation_media_two_laptop_note:
 
 .. _admin_install_qubes_securedrop_packages:
 
