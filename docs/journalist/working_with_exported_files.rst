@@ -16,7 +16,8 @@ SecureDrop does not scan for or remove malware in files you receive. There are i
 
    .. tip::
 
-      Converting files to simpler formats (e.g., PDF to PNG) can help reduce the risk of malware. Tails provides both graphical and command-line utilities that can be used for this purpose.
+      Converting files to simpler formats (e.g., PDF to PNG) can help reduce the risk of malware.
+      
 4. **Never scan QR codes embedded in documents using a network-connected device.**
 
    QR codes can contain malicious links that your device will automatically visit. This can alert third-parties to your actions, reveal the identities of your Sources, and breach the isolation benefits of using Qubes.

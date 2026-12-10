@@ -49,7 +49,7 @@ The instructions below assume the use of a Linux-based computer for the creation
 - Download the file called either **BIOS Update (Bootable CD)** or **BIOS Update (Utility & Bootable CD)**.
 
 .. note::
-  A Tails drive can be used for the verification and conversion process described below, but the Lenovo support site blocks requests over Tor, preventing the ISO download. To work around this, either:
+  A `Tails <https://tails.net>`__ drive can be used for the verification and conversion process described below, but the Lenovo support site blocks requests over Tor, preventing the ISO download. To work around this, either:
 
   - download the BIOS ISO on a different computer and transfer it to Tails using another USB flash drive, or
   - download the ISO in Tails using the Unsafe Browser as follows:

@@ -41,7 +41,7 @@ These steps will need to be applied to both the Application Server and the Monit
 
 As mentioned earlier, this is meant to be a temporary measure. Notably, running ``securedrop-admin install`` will overwrite these changes.
 
-1. From your Admin Workstation, SSH into the Application Server or Monitor Server using ``ssh app`` or ``ssh mon``.
+1. From your Admin Workstation, SSH into the Application Server or Monitor Server by running ``ssh app`` or ``ssh mon`` in an ``sd-admin`` terminal, or using the Qubes App Menu favorites (|qubes_menu| **▸** |faves_menu|).
 2. Run ``sudo nano /etc/tor/torrc`` to edit the Tor configuration. Replace the first line of ``SocksPort 0`` with ``SocksPort 127.0.0.1:9050`` and save the file.
 3. Run ``sudo systemctl reload tor@default`` for the new configuration to take effect.
 4. Run ``sudo apt-get install apt-transport-tor --yes``.
@@ -56,7 +56,7 @@ As mentioned earlier, this is meant to be a temporary measure. Notably, running 
 Disabling updates over Tor
 --------------------------
 
-From your Admin Workstation, run ``securedrop-admin install``. This will overwrite all the above changes.
+From the ``sd-admin`` terminal on an Admin Workstation, run ``securedrop-admin install``. This will overwrite all the above changes.
 
 Troubleshooting kernel updates
 ------------------------------
@@ -65,7 +65,7 @@ Kernel updates address known bugs and security vulnerabilities in the Linux kern
 
 First, you need to physically access each server. Power down the server (safely if possible), attach required peripherals (keyboard, monitor), and power the server back up.
 
-If you have access to the password for your admin user, you can use it to log into each server without the use of two-factor authentication, which was disabled for keyboard logins in SecureDrop 0.8.0. You may have saved the password in the KeePassXC database on your Admin Workstation. If you do not have the password, you can boot into single user mode instead.
+If you have access to the password for your admin user, you can use it to log into each server without the use of two-factor authentication, which was disabled for keyboard logins in SecureDrop 0.8.0. You may have saved the password in the KeePassXC database on your Admin Workstation (|qubes_menu| **▸** |faves_menu| **▸ sd-admin-vault KeePassXC**). If you do not have the password, you can boot into single user mode instead.
 
 Boot into single user mode
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -170,7 +170,7 @@ Report compatibility issues
 
 If you have encountered issues with a kernel update, it is important that you report them to us so that we may incorporate any necessary changes to our updated kernel, and so that we can work with you to switch back to the new kernel as soon as possible.
 
-Run the following commands via SSH from an ``sd-admin`` Terminal on an Admin Workstation to collect details about your servers:
+Collect details about your servers via SSH by running the following commands in an ``sd-admin`` Terminal on an Admin Workstation:
 
 .. code:: sh
 

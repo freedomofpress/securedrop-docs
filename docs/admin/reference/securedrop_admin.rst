@@ -8,7 +8,7 @@ The ``securedrop-admin`` Utility
 Using ``securedrop-admin``
 --------------------------
 
-The ``securedrop-admin`` command-line utility is used on an :ref:`Admin Workstation<glossary_admin_workstation>` to perform common server administration tasks, including:
+The ``securedrop-admin`` command-line utility is run in an ``sd-admin`` terminal on an :ref:`Admin Workstation<glossary_admin_workstation>` to perform common server administration tasks, including:
 
 * configuring and installing SecureDrop
 * backing up and restoring the Servers (see :doc:`/admin/maintenance/server/backup_servers`)
@@ -31,7 +31,7 @@ There are two primary reasons why you may want to update the system configuratio
 
 In both cases, follow these steps:
 
-#.  Determine the current version of ``securedrop-admin`` you have installed. On your Admin Workstation, run:
+#.  Determine the current version of ``securedrop-admin`` you have installed. In an ``sd-terminal`` on your Admin Workstation, run:
 
     .. code:: sh
 
@@ -88,22 +88,23 @@ When you reach the prompt starting with "Space separated list of additional loca
 
 You'll need to list all languages you now want to support, adding or removing languages as needed. Locale changes will be applied after the next reboot.
 
-.. _multiple_admins:
 
 Managing configuration updates with multiple Administrators
 -----------------------------------------------------------
 
-Organizations with multiple Administrators should set up a way to synchronize any changes one Administrator makes to the server configuration, as by default those changes are stored only on their individual Admin Workstation.
+.. _multiple_admin_workstations:
+
+Organizations with multiple Admin Workstations should set up a way to synchronize any changes one Administrator makes to the server configuration, as by default those changes are stored only on their individual Admin Workstation.
 
 Configuration changes will be flagged by OSSEC and will generate alerts, but if other Administrators don't regularly review OSSEC alerts they may miss important changes, such as an update to the Submission Public Key. If they subsequently run ``securedrop-admin install`` from their Admin Workstation, they will revert the server configuration to an older version.
 
 The simplest approach to keeping workstations in sync is to inform other Administrators of changes as you make them, for example via a secure Signal group chat. Any such communications should happen over a platform that provides E2EE, as you may need to share sensitive information.
 
-Configuration information is stored on the Admin Workstation under ``~/.config/securedrop-admin``:
+Configuration information is stored on the Admin Workstation in ``sd-admin`` under ``~/.config/securedrop-admin``:
 
-- ``~/.config/securedrop-admin/site-specific`` contains settings written by ``securedrop-admin sdconfig`` - if it is changed other Administrators should be notified.
+- ``~/.config/securedrop-admin/site-specific`` contains settings written by ``securedrop-admin localconfig`` - if it is changed other Administrators should be notified.
 - The Submission Public Key and OSSEC Alert Public Key should be present under ``~/.config/securedrop-admin``. If these keys are rotated, the public keys should be updated on other Admin Workstations.
-- Onion Service information is stored in several files: ::
+- Onion Service information is stored in several files in ``sd-app``: ::
 
     ~/.config/securedrop-admin/app-ssh.auth_private
     ~/.config/securedrop-admin/mon-ssh.auth_private
@@ -111,4 +112,4 @@ Configuration information is stored on the Admin Workstation under ``~/.config/s
     ~/.config/securedrop-admin/app-sourcev3-ths
     ~/.config/securedrop-admin/tor_v3_keys.json
 
-- If Onion Service addresses are changed, the files listed above should be shared securely with other Administrators - preferably in person using an encrypted USB flash drive, as they can be used to access the servers directly via SSH over Tor.
+- If Onion Service addresses are changed, the files listed above should be shared securely with other Administrators - preferably in person using an :doc:`encrypted USB flash drive</admin/onboarding/provision_export_devices>`, as they can be used to access the servers directly via SSH over Tor.

@@ -8,7 +8,6 @@ Workstation maintenance
    workstation_updates
    workstation_logs
    bios_workstation
-   rebuild_admin
    troubleshoot_connection
    troubleshoot_sd_manage
    troubleshoot_qubes_install

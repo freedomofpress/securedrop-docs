@@ -39,11 +39,10 @@ Refer to the respective sections :ref:`Keeping pfSense up to date` or :ref:`Keep
 Back up and restore
 -------------------
 
-All types of Workstations and the Application Server can be backed up and restored if necessary. It is also possible to rebuild the Admin Workstation from an existing Application Server and Journalist Workstation.
+All types of Workstations and the Application Server can be backed up and restored if necessary. 
 
 - :doc:`server/backup_servers`
 - :doc:`workstation/backup_workstations`
-- :doc:`workstation/rebuild_admin`
 
 Alerts and logs
 ---------------

@@ -1,8 +1,6 @@
 HTTPS on the Source Interface
 ===============================
 
-.. TODO update this page for Qubes
-
 The SecureDrop :ref:`Source Interface<glossary_source_interface>` is served as an :ref:`Onion Service<glossary_onion_service>` with an onion address ending in ".onion", requiring Tor Browser to access it. While Onion Services provide end-to-end encryption by default, as well as strong anonymity, there are several reasons why you might want to consider deploying an additional layer of encryption and authentication via HTTPS:
 
 * Extended Validation (EV) certificates, which are currently the only type of certificates that may be issued for onion addresses, are intended to attest to the identity of the organization running a service. This provides an additional measure of authenticity (in addition to the organization's Landing Page and the `SecureDrop Directory`_) to help assure Sources that they are communicating with the intended organization when they access a given Source Interface.
@@ -35,7 +33,7 @@ In order for you to demonstrate control over the onion address for your Source I
 6. Downloading the certificate from the DigiCert panel.
 7. Installing the cert on the SecureDrop :ref:`Application Server<glossary_application_server>`, via ``securedrop-admin``.
 
-For SecureDrop, you should perform these steps on the Admin Workstation. Below are detailed steps for use on an :ref:`Admin Workstation<glossary_admin_workstation>`:
+For SecureDrop, you should perform these steps on the Admin Workstation. Below are detailed steps for use in an ``sd-admin`` terminal on an :ref:`Admin Workstation<glossary_admin_workstation>`:
 
 .. code:: sh
 
@@ -44,11 +42,10 @@ For SecureDrop, you should perform these steps on the Admin Workstation. Below a
     cd ~/Persistent/sd-https-key-generation
     openssl req -new -newkey rsa:4096 -nodes -keyout sd.key -out sd.csr
 
-That command will generate two files: ``sd.key``, the private key that will be used by the SecureDrop Application Server; and ``sd.csr``, the certificate signing request (CSR), that will be sent to certificate authority in order to receive a certificate. Upload that CSR to the DigiCert website, to begin the request. After passing the EV organization verification, you'll receive an email with a nonce. Use that value to generate the second CSR:
+That command will generate two files: ``sd.key``, the private key that will be used by the SecureDrop Application Server; and ``sd.csr``, the certificate signing request (CSR), that will be sent to certificate authority in order to receive a certificate. Upload that CSR to the DigiCert website, to begin the request. After passing the EV organization verification, you'll receive an email with a nonce. Use that value to generate the second CSR in an ``sd-admin`` terminal:
 
 .. code:: sh
 
-    # On the Admin Workstation, generate the second CSR
     source /usr/share/securedrop-admin/venv/bin/activate
     torify pip install onionmaker
     # Copy the Onion Service key material to the Admin Workstation:
@@ -64,11 +61,10 @@ The CSR will be printed to stdout, starting with ``BEGIN CERTIFICATE REQUEST``. 
 Harica
 ~~~~~~
 
-The Greek CA `Harica`_ is now providing Domain Validation (DV) certificates for onion addresses. DV certificates are less useful for authentication purposes, but may still be used to provide another layer of encryption for Source traffic. The commands provide detail on how to obtain a DV certificate from Harica on the Admin Workstation:
+The Greek CA `Harica`_ is now providing Domain Validation (DV) certificates for onion addresses. DV certificates are less useful for authentication purposes, but may still be used to provide another layer of encryption for Source traffic. The commands provide detail on how to obtain a DV certificate from Harica in an ``sd-admin`` terminal on an Admin Workstation:
 
 .. code:: sh
 
-    # On the Admin Workstation
     cd ~/
     git clone --recurse-submodules https://github.com/HARICA-official/onion-csr.git
     cd onion-csr
@@ -98,7 +94,7 @@ Activating HTTPS in SecureDrop
 
 Make sure you have :doc:`installed SecureDrop already </admin/installation/index>`.
 
-Make note of the Source Interface onion address. Now from a Terminal on your Admin Workstation:
+Make note of the Source Interface onion address. Now from an ``sd-admin`` terminal on your Admin Workstation:
 
 .. code:: sh
 
