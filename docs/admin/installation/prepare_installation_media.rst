@@ -162,6 +162,8 @@ The `Ubuntu documentation <https://ubuntu.com/desktop/docs/en/latest/how-to/crea
 - `On Windows, using Rufus <https://ubuntu.com/desktop/docs/en/latest/how-to/create-a-bootable-usb-stick/#using-rufus>`__
 - `On Linux <https://ubuntu.com/desktop/docs/en/latest/how-to/create-a-bootable-usb-stick/#on-ubuntu-and-other-linux-distributions>`__
 
+.. _create_installation_media_two_laptop_note:
+
 If you are doing a **two laptop** installation, you may create two Qubes OS installation drives so that you can install Qubes on both the Admin and Journalist Workstations at the same time.
 
 
