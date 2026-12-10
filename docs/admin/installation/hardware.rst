@@ -23,16 +23,15 @@ For an installation of SecureDrop, you must acquire:
 * At least 4 USB flash drives.
    * USB flash drives are needed for many steps during the installation. You can get by with a single drive, but you will need to repeatedly reformat the drive at different steps.
    * We recommend a minimum of 4 USB flash drives for an efficient installation.
-   * After installation, these drives can be repurposed as :ref:`Export Devices<glossary_export_device>` or used to store backups. 
+   * After installation, these drives can be repurposed as :ref:`Export Devices<glossary_export_device>`, used to :ref:`provision additional Workstations<provision_additional_workstations>`, or used to store backups. 
    
 .. _Optional Hardware:
 
 Additionally, you may want to consider the following purchases:
 
 * A printer without wireless network support, to use in combination with the Journalist Workstation.
-* An external hard drive for server backups.
 * Additional USB flash drives to use as Export Devices.
-* Additional USB flash drives to store backups of your laptops.
+* Additional USB flash drives or other external drives to store Server or Workstation backups.
 
 Advice for users on a tight budget
 ----------------------------------
@@ -100,22 +99,18 @@ Two-factor authentication is used when connecting to different parts of the Secu
 USB flash drives
 ^^^^^^^^^^^^^^^^
 
-Journalists need physical media to export files or conversation transcripts to their everyday computer.
+Journalists use an encrypted USB flash drive, (referred to as :ref:`Export Devices<glossary_export_device>`) to export files or conversation transcripts to their everyday computer. Please review our :doc:`setup guide </admin/onboarding/provision_export_devices>` for additional background on setting up Export Devices.
 
-Our recommendation is to use USB flash drives, in combination with volume-level encryption (referred to as :ref:`Export Devices<glossary_export_device>`) and careful data hygiene. We also recommend the use of a secure :ref:`printer<print_requirements>` or to export documents from the Journalist Workstation, whenever possible.
+You may want to consider enforcing write protection on USB flash drives when attaching them to an everyday workstation that lacks the security protections of the Qubes OS. This can help prevent malware from spreading back to a Journalist Workstation.
 
-You may want to consider enforcing write protection on USB flash drives when only read access is needed. The two main options to achieve write protection of USB flash drives are:
+The two main options to achieve write protection of USB flash drives are:
 
 - drives with a built-in physical write protection switch
 - a separate USB write blocker device as used in forensic applications.
 
 :ref:`USB drives that we have tested with physical write protection can be found here.<hardware_recommendations_usb>`
 
-It is especially advisable to enable write protection before attaching an Export Device to an everyday workstation that lacks the security protections of the Qubes OS.
-
-Please review our :doc:`setup guide </admin/onboarding/provision_export_devices>` for additional background on setting up Export Devices.
-
-We also recommend buying an additional USB flash drive for making regular backups of your SecureDrop Workstations.
+We also recommend buying an additional USB flash drives for storing Workstation and Server backups.
 
 One thing to consider is that you are going to have *a lot* of USB flash drives to keep track of, so you should consider how you will label or identify them and buy drives accordingly. Drives that are physically larger are often easier to label (e.g. with tape, printed sticker or a label from a labelmaker).
 
