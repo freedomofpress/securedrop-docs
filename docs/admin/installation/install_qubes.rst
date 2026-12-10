@@ -127,7 +127,7 @@ Apply ``dom0`` updates (estimated wait time: 15-30 minutes)
 
 After logging in, use the network manager widget in the upper-right panel to configure your network connection.
 
-Open a ``dom0`` terminal from the Qubes Application menu (the |qubes_menu| icon in the upper left corner) by selecting |qubes_menu| **▸** |qubes_menu_gear| **(left-hand side) ▸ Other Tools ▸ Xfce Terminal**. Run the following command:
+Open a ``dom0`` terminal from the Qubes Application menu (the |qubes_menu| icon in the upper left corner) by selecting |qubes_menu| **▸** |qubes_menu_gear| **(left-hand side) ▸ Other ▸ Xfce Terminal**. Run the following command:
 
 .. code-block:: sh
 
