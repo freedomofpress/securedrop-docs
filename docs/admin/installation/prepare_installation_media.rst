@@ -148,7 +148,7 @@ Create the installation media
 
 .. _create_installation_media:
 
-From a downloaded and verified operating system installers ``.iso``, you can now create bootable installation media. 
+From a downloaded and verified operating system installer ``.iso``, you can create a bootable installation USB drive. 
 
 This guide assumes the use of a USB flash drive, although you may also use optical media via an external disc drive (which may make more sense depending on your `security concerns <https://www.qubes-os.org/doc/install-security/>`_).
 
