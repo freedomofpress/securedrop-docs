@@ -62,6 +62,8 @@ Once the file has been downloaded and decrypted, the filename and file size will
 
 |screenshot_file_download_successful|
 
+.. _view_in_disposable:
+
 Viewing submitted files on the SecureDrop Workstation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
