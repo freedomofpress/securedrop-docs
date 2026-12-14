@@ -76,7 +76,7 @@ SecureDrop is an open source project. You can support the work by `contributing 
    :hidden:
 
    introduction/what_makes_securedrop_unique
-   introduction/securedrop_workstation
+   introduction/securedrop_qubes
    introduction/getting_support
    introduction/history
 
