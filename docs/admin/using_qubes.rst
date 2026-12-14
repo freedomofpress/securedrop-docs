@@ -73,19 +73,14 @@ The goal of this restriction is to minimize the risk of accidental pastes of sen
 
 Administrators can configure additional exceptions to this policy; please see the section :doc:`Managing Clipboard Access </admin/onboarding/managing_clipboard>` of the admin guide for more information.
 
-Installing additional software
-------------------------------
-
-The installation of SecureDrop's Journalist or Admin Workstation on top of Qubes OS is carefully managed to provide many security mitigations. While we hope to add advanced tooling and processing options for submitted files on the Journalist Workstation in the future, at this time we request that you do not change the configuration of the workstation or install additional software on it. If you have specific needs that you would like to discuss with us, please :doc:`contact us </introduction/getting_support>`.
-
 Network architecture
 --------------------
 
 .. _Networking Architecture:
 
-One key security feature of Qubes OS is that it enables users to configure the appropriate level of network access for each qube. By design, the Qubes OS host domain, ``dom0``, does not have any network access. On fully provisioned SecureDrop Workstations, qubes where the KeePassXC password database is stored similarly does not have network access.
+One key security feature of Qubes OS is that it enables users to configure the appropriate level of network access for each qube. By design, the Qubes OS host domain, ``dom0``, does not have any network access. On fully provisioned SecureDrop Workstations, qubes where the KeePassXC password databases are stored similarly do not have network access.
 
-All network access in Qubes is managed by two qubes, ``sys-net`` and ``sys-firewall``. All qubes with network access first connect to ``sys-firewall`` which manages firewall rules applied to each qube. In turn, ``sys-firewall`` connect to ``sys-net`` which provides the actual connection to the Internet. 
+All network access in Qubes is managed by two qubes, ``sys-net`` and ``sys-firewall``. Qubes with network access first connect to ``sys-firewall`` which manages firewall rules applied to each qube. In turn, ``sys-firewall`` connects to ``sys-net`` which provides the actual connection to the network. 
 
 Journalist Workstation networking architecture
 ----------------------------------------------
@@ -109,3 +104,8 @@ Like all networked qubes, ``sd-proxy`` uses the ``sys-firewall`` service to conn
 .. important::
 
    The ``sd-proxy`` qube contains a sensitive authentication token required to access the SecureDrop API via Tor, and should not be attached to qubes that are unrelated to SecureDrop.
+
+Installing additional software
+------------------------------
+
+The installation of SecureDrop's Journalist or Admin Workstation on top of Qubes OS is carefully managed to provide many security mitigations. While we hope to add advanced tooling and processing options for submitted files on the Journalist Workstation in the future, at this time we request that you do not change the configuration of the workstation or install additional software on it. If you have specific needs that you would like to discuss with us, please :doc:`contact us </introduction/getting_support>`.
