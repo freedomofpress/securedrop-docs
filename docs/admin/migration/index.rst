@@ -16,6 +16,8 @@ Migration from Tails
 
 Tails-based components of SecureDrop are no longer needed, and the Tails version of SecureDrop will **no longer be supported** by the end of 2027. This guide will help you migrate your Tails-based Admin and Journalist Workstations to the new Qubes-based Workstations.
 
+If you were not previously using a Qubes-based SecureDrop Workstation and this is your first experience with Qubes, we recommend you consult :doc:`/admin/securedrop_for_admins`, :doc:`/admin/using_qubes` and the updated :doc:`/appendices/glossary` before beginning your migration.
+
 Background
 ----------
 
