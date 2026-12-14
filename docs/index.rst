@@ -112,6 +112,7 @@ SecureDrop is an open source project. You can support the work by `contributing 
    :hidden:
 
    admin/securedrop_for_admins
+   admin/using_qubes
    Installation <admin/installation/index>
    Migration <admin/migration/index>
    Onboading users <admin/onboarding/index>

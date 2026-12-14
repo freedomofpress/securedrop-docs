@@ -25,5 +25,7 @@ Isolation of USB devices
 
 By default, Qubes provides a dedicated qube for managing attached USB devices, such as flash drives and other peripherals. Users must explicitly give permission for such devices to access a specific qube only. SecureDrop builds on top of this feature to implement a special workflow for printing or exporting files and conversation transcripts directly from SecureDrop Inbox without exposing the full Workstation to these USB devices.
 
+----
 
+For more information on using Qubes in the context of SecureDrop, see :doc:`Using Qubes OS</admin/using_qubes>`.
 
