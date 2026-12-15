@@ -33,7 +33,7 @@ These steps will import the all the configuration options, SSH keys, Onion servi
 
 4. In the the ``vault`` file manager, select the persistent volume's listing in the lower left sidebar. It will be named ``N GB encrypted``, where N is the size of the persistent volume. Enter the persistent volume passphrase to unlock and mount it. When prompted, select the option to **Forget password immediately**.
 
-5. In a ``dom0`` terminal (|qubes_menu| **▸** |faves_menu| **▸ dom0 Terminal**), run the ``securedrop-manage`` command to import the Admin Workstation settings and credentials:
+4. In a ``dom0`` terminal (|qubes_menu| **▸** |faves_menu| **▸ dom0 Terminal**), run the ``securedrop-manage`` command to import the Admin Workstation settings and credentials:
 
 .. code-block:: sh 
 
