@@ -41,9 +41,9 @@ These steps will import the all the configuration options, SSH keys, Onion servi
   
 The command will print out the imported details to confirm before proceeding.
 
-6. In the ``vault`` file manager, right-click on the **TailsData** sidebar entry, then select **Unmount** and shut down the ``vault`` qube (using the Qube widget in the upper right panel). 
+5. In the ``vault`` file manager, right-click on the **TailsData** sidebar entry, then select **Unmount** and shut down the ``vault`` qube (using the Qube widget in the upper right panel). 
 
-7. In ``sd-admin`` open a terminal, to set up Tor access and SSH aliases for the SecureDrop servers:
+6. In an ``sd-admin`` terminal (|qubes_menu| **▸** |faves_menu| **▸ sd-admin Terminal**), run the following command to set up Tor access and SSH aliases for the SecureDrop servers:
 
 .. code-block:: sh 
 
