@@ -33,7 +33,7 @@ These steps will import the all the configuration options, SSH keys, Onion servi
 
 4. In the the ``vault`` file manager, select the persistent volume's listing in the lower left sidebar. It will be named ``N GB encrypted``, where N is the size of the persistent volume. Enter the persistent volume passphrase to unlock and mount it. When prompted, select the option to **Forget password immediately**.
 
-4. In a ``dom0`` terminal (|qubes_menu| **▸** |faves_menu| **▸ dom0 Terminal**), run the ``securedrop-manage`` command to import the Admin Workstation settings and credentials:
+5. In a ``dom0`` terminal (|qubes_menu| **▸** |faves_menu| **▸ dom0 Terminal**), run the ``securedrop-manage`` command to import the Admin Workstation settings and credentials:
 
 .. code-block:: sh 
 
@@ -41,7 +41,13 @@ These steps will import the all the configuration options, SSH keys, Onion servi
   
 The command will print out the imported details to confirm before proceeding.
 
-5. In the ``vault`` file manager, right-click on the **TailsData** sidebar entry, then select **Unmount** and shut down the ``vault`` qube (using the Qube widget in the upper right panel). 
+6. In the ``vault`` file manager, right-click on the **TailsData** sidebar entry, then select **Unmount** and shut down the ``vault`` qube (using the Qube widget in the upper right panel). 
+
+7. In ``sd-admin`` open a terminal, to set up Tor access and SSH aliases for the SecureDrop servers:
+
+.. code-block:: sh 
+
+  securedrop-admin qubesconfig
 
 
 Test new Admin Workstation
