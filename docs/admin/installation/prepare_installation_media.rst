@@ -152,7 +152,7 @@ From a downloaded and verified operating system installer ``.iso``, you can crea
 
 This guide assumes the use of a USB flash drive, although you may also use optical media via an external disc drive (which may make more sense depending on your `security concerns <https://www.qubes-os.org/doc/install-security/>`_).
 
-.. note:: For Qubes OS installation media, USB flash drive with a Type-A connector is recommended, as USB-C ports may be disabled on your computer when the BIOS settings are disabled later in the installation.
+.. note:: For Qubes OS installation media, USB flash drives with a Type-A connector are recommended, as USB-C ports may be disabled on your computer when the BIOS settings are disabled later in the installation.
 
 
 The `Ubuntu documentation <https://ubuntu.com/desktop/docs/en/latest/how-to/create-a-bootable-usb-stick/>`__ presents general instructions for creating bootable installation media using a variety of methods on different operating systems. These same instructions can also be used to create a bootable installation drive for Qubes OS:
