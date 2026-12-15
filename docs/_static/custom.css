@@ -11,6 +11,7 @@ dt {
 .bd-header-announcement{
     color: var(--pst-color-text-base);
     background-color: var(--pst-color-info-bg) !important;
+    text-wrap: balance;
 }
 
 a.announcement {
