@@ -31,7 +31,7 @@ Additionally, you may want to consider the following purchases:
 
 * A printer without wireless network support, to use in combination with the Journalist Workstation.
 * Additional USB flash drives to use as Export Devices.
-* Additional USB flash drives or other external drives to store Server or Workstation backups.
+* Additional USB flash drives or other external drives to store backups.
 
 Advice for users on a tight budget
 ----------------------------------
@@ -96,21 +96,23 @@ Two-factor authentication is used when connecting to different parts of the Secu
 
 .. include:: ../../includes/otp-app.txt
 
-USB flash drives
-^^^^^^^^^^^^^^^^
+USB flash drives and other storage media
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Journalists use an encrypted USB flash drive, (referred to as :ref:`Export Devices<glossary_export_device>`) to export files or conversation transcripts to their everyday computer. Please review our :doc:`setup guide </admin/onboarding/provision_export_devices>` for additional background on setting up Export Devices.
+Journalists use an encrypted USB flash drive, (referred to as an :ref:`Export Device<glossary_export_device>`) to export files or conversation transcripts to their everyday computer. Please review our :doc:`setup guide </admin/onboarding/provision_export_devices>` for additional background on setting up Export Devices.
 
-You may want to consider enforcing write protection on USB flash drives when attaching them to an everyday workstation that lacks the security protections of the Qubes OS. This can help prevent malware from spreading back to a Journalist Workstation.
+You may want to consider enforcing write protection on Export Devices when attaching them to an everyday workstation that lacks the security protections of the Qubes OS. This can help prevent malware from spreading back to a Journalist Workstation.
 
-The two main options to achieve write protection of USB flash drives are:
+The two main options to achieve write protection of Export Devices are:
 
-- drives with a built-in physical write protection switch
+- USB flash drives with a built-in physical write protection switch
 - a separate USB write blocker device as used in forensic applications.
 
 :ref:`USB drives that we have tested with physical write protection can be found here.<hardware_recommendations_usb>`
 
-We also recommend buying an additional USB flash drives for storing Workstation and Server backups.
+You will also need storage media to keep backups of your :doc:`Workstations</admin/maintenance/workstation/backup_workstations>` and :doc:`Application Server</admin/maintenance/server/backup_servers>`. You can store backups on USB flash drives, or external SSD/HDD devices. 
+
+.. warning:: Flash-based media such as USB flash drives or external SSD devices must be powered on periodically to maintain data integrity. If you opt to store backups on flash-based storage instead of an external hard drive, make sure it is powered on at least every 6 months. 
 
 One thing to consider is that you are going to have *a lot* of USB flash drives to keep track of, so you should consider how you will label or identify them and buy drives accordingly. Drives that are physically larger are often easier to label (e.g. with tape, printed sticker or a label from a labelmaker).
 
