@@ -10,7 +10,7 @@ Qubes OS is composed of multiple virtual machines (called "qubes") managed by th
 
 Each qube has its own filesystem, set of installed applications, and configuration. This has important consequences for system administration. Every qube has its own terminal and file manager. At different times during installation or maintenance of SecureDrop you may need to run terminal commands or manipulate files in a particular qube. It's always important to make sure you operating in the correct qube. 
 
-``dom0`` is the special primary qube which runs the desktop and environment and window manager. It has access to all other qubes, and a compromise of dom0 can be consider a compromise of the entire system. During :doc:`Installation</admin/installation/index>` and other administrative tasks, you will be obliged to run commands in a ``dom0`` terminal. At other times it is very important to avoid performing any tasks in ``dom0`` unintentionally.
+``dom0`` is the special primary qube which runs the desktop and environment and window manager. It has access to all other qubes, and a compromise of dom0 can be considered a compromise of the entire system. During :doc:`Installation</admin/installation/index>` and other administrative tasks, you will be obliged to run commands in a ``dom0`` terminal. At other times it is very important to avoid performing any tasks in ``dom0`` unintentionally.
 
 Window border colors
 ----------------------
@@ -28,11 +28,11 @@ For more about colored window borders on Qubes, see `the Qubes OS documentation 
 Qubes App menu |qubes_menu|
 ---------------------------
 
-The Qubes App menu is the built-in application launcher for opening applications in different qubes. It is opened by clicking the |qubes_menu| icon on the left side of the task bar at the top of the screen. On a fully provisioned Admin or Combined Workstation, most of the applications and shortcuts you'll need will be populated in the favourites submenu, accessed by selecting the |faves_menu| icon.
+The Qubes App menu is the built-in application launcher for opening applications in different qubes. It is opened by clicking the |qubes_menu| icon on the left side of the task bar at the top of the screen. On a fully provisioned Admin or Combined Workstation, most of the applications and shortcuts you'll need will be populated in the favorites submenu, accessed by selecting the |faves_menu| icon.
 
 |admin_faves_menu|
 
-To launch applications additional applications from any qube, you can select the |blue_qube| submenu and choose from the a list of qubes. For example, to launch a terminal in ``sd-log`` you would select |qubes_menu| **▸** |blue_qube| **▸ sd-log ▸ Terminal**.
+To launch additional applications from any qube, you can select the |blue_qube| submenu and choose from the a list of qubes. For example, to launch a terminal in ``sd-log`` you would select |qubes_menu| **▸** |blue_qube| **▸ sd-log ▸ Terminal**.
 
 Applications in ``dom0`` and system-level utilities are found in the |qubes_menu_gear| submenu. For example, to open a terminal in ``dom0`` you would select |qubes_menu| **▸** |qubes_menu_gear| **▸ Other ▸ xfce Terminal**.
 
