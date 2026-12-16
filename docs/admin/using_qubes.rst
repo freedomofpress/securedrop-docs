@@ -1,7 +1,7 @@
 Using Qubes OS
 ==============
 
-As a SecureDrop Administrator, you should acquire a certain familiarity with Qubes OS, to use the Admin Workstation, to :doc:`onboard additional users and provision their workstations</admin/onboarding/index>`, and to :doc:`troubleshoot issues Journalists may encounter</admin/maintenance/workstation/index>`. 
+This page provides an overview of some of the important Qubes-specific features and configurations that are relevant to installing, using, and maintaining SecureDrop Workstations. 
 
 Overview
 --------
