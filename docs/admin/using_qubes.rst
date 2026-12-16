@@ -42,17 +42,27 @@ Applications in ``dom0`` and system-level utilities are found in the |qubes_menu
 Qubes Devices widget
 --------------------
 
-The Qubes Devices widget lets you manage attached peripherals (such as USB flash drives or printers) and manually attach them to different qubes. Open the Qubes Devices widget by clicking the |qubes_devices| icon on the right side of the task bar at the top of the screen.
+The Qubes Devices widget lets you manage attached peripherals (such as USB flash drives or printers) and manually attach them to different qubes. Open the Qubes Devices widget by clicking the |qubes_devices_icon| icon on the right side of the task bar at the top of the screen.
 
-Devices currently plugged in to the Workstation are sorted by category (e.g. **Block Storage**, **Printer**), and newly attached devices will have the word **new** in blue next to them.
+Devices currently plugged in to the Workstation are sorted by category (e.g. **Block Storage**, **Printer**), and newly attached devices will have the word **NEW** in blue next to them.
+
+|qubes_devices|
 
 By selecting a device you can choose which qube to attach it to. 
+
+|qubes_devices_attach|
 
 On Journalist or Combined Workstations, USB flash drives and printers are usually auto-attached to the ``sd-devices`` qube to faciliate the :doc:`export/printing feature of SecureDrop Inbox</journalist/exporting_printing>`. If you need to attach a USB flash drive to a different qube, you can use the Qubes Devices widget to first detach the drive from ``sd-devices`` and then attach it to the desired qube.
 
 For more information on the Qubes Devices widget, see `the Qubes OS documentation <https://doc.qubes-os.org/en/latest/user/how-to-guides/how-to-use-devices.html#general-qubes-devices-widget-behavior-and-handling>`__.
 
-.. |qubes_devices| image:: /images/qubes_devices.png
+.. |qubes_devices| image:: /images/devices_widget.png
+  :alt: The Qubes Devices widget
+
+.. |qubes_devices_attach| image:: /images/devices_widget_attach.png
+  :alt: Using Qubes Devices widget to attach a USB device to sd-devices
+
+.. |qubes_devices_icon| image:: /images/qubes_devices.png
   :alt: Qubes Devices widget icon
 
 Qubes Domains widget
@@ -61,6 +71,11 @@ Qubes Domains widget
 The Qubes Domains widget is used to view and manage the system's currently running qubes. For each running qube it displays live memory and CPU usage and provides shortcuts to launch a terminal/file manager in the qube, open the qube's settings, or shutdown the qube. 
 
 To open the Qubes Domains widget, click the |blue_qube| icon on the right side of the task bar at the top of the screen.
+
+|qubes_domains|
+
+.. |qubes_domains| image:: /images/domains_widget.png
+  :alt: The Qubes Domains widget
 
 Using the clipboard
 --------------------
