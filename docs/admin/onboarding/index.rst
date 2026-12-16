@@ -11,6 +11,8 @@ Every new :ref:`Administrator<glossary_administrator>` or :ref:`Journalist<gloss
 
 :doc:`/admin/onboarding/add_user`
 
+.. _provision_additional_workstations:
+
 Provision additional Workstations
 ---------------------------------
 
