@@ -53,7 +53,7 @@ In addition to the hardware, you should make sure that you have the expertise ne
 
 The Journalists in your organization will need to be trained in the operation of SecureDrop, and you'll need to publish and promote your new SecureDrop instance afterwards using your existing websites, mailing lists, and social media.
 
-It is recommended that you have all of this planned out before you get started. If you need help, contact the `Freedom of the Press Foundation <https://securedrop.org/help>`__ who will be glad to help walk you through the process and make sure that you're ready to proceed.
+It is recommended that you account for hardware and staffing before you get started. If you need help, contact the `Freedom of the Press Foundation <https://securedrop.org/help>`__ who will be glad to help walk you through the process and make sure that you're ready to proceed. Once ready, :doc:`our Installation guide </admin/installation/index>` will help your organization set up a new SecureDrop.
 
 Privacy and security
 --------------------
