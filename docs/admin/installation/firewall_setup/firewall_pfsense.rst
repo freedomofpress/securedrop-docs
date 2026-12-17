@@ -53,41 +53,37 @@ We will use the pfSense WebGUI to do the initial configuration of the network fi
 Connect to the pfSense web GUI
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-#. If you have not already done so, boot the Admin Workstation.
+#. If you have not already done so, boot the Admin or Combined Workstation.
 
-#. Connect the Admin Workstation to the LAN[1] interface. You should see a popup notification in Tails that says "Connection Established". If you click on the network icon in the upper right of the Tails Desktop, you should see that the Wired Connection is active:
+#. Connect the Admin Workstation to the LAN[1] interface.
 
-   |Wired Connected|
+#. If you are using a USB-based ethernet adapter, use the Qubes devices menu to attach your adapter to the ``sys-net`` qube.
 
-   .. warning:: Make sure your *only* active connection is the one you just established with the network firewall. If you are connected to another network at the same time (e.g. a wireless network), you may encounter problems trying to connect the pfSense WebGUI.
+#. Right-click on the network icon and select **Edit Connections** ▸ **Ethernet** ▸ **Wired connection 1**, then configure a static IPv4 address by entering the IP address, subnet mask, and gateway.
 
-#. Launch the Unsafe Browser from the menu bar: **Apps ▸ Internet ▸ Unsafe Browser**.
+   |Edit connections|
+   
+   |Edit wired 1|
 
-   |Launching the Unsafe Browser|
+#. Once the connection is established, launch |qubes_menu| **▸** |faves_menu| **▸ sd-admin Browser for Firewall Config**
 
-   .. note:: The Unsafe Browser is, as the name suggests, **unsafe** (its traffic is not routed through Tor). However, it is the only option because Tails `intentionally disables LAN access`_ in the **Tor Browser**.
+   |Launching Firefox|
 
-#. You will see a pop-up notification that says "Starting the Unsafe Browser..."
+#. After a few seconds, a modified version of Mozilla Firefox will launch. You can only use this browser for configuring your firewall, and you should close it as soon as you are finished.
 
-   |Pop-up notification|
+   |Firefox|
 
-#. After a few seconds, the Unsafe Browser should launch. The window has a bright red border to remind you to be careful when using it. You should close it once you're done configuring the firewall and use Tor Browser for any other web browsing you might do on the Admin Workstation.
+#. Navigate to the pfSense WebGUI by entering your firewall's default IP address: ``https://192.168.1.1``
 
-   |Unsafe Browser Homepage|
+   .. note:: If you have trouble connecting, go to your network settings and make sure that you have an IPv4 address in the ``192.168.1.1/24`` range. You may need to turn on DHCP, else you can manually configure a static IPv4 address of ``192.168.1.x`` with a subnet mask of ``255.255.255.0``. However, make sure not to configure your Admin Workstation to have the same IP as the firewall (``192.168.1.1``).
 
-#. Navigate to the pfSense WebGUI in the Unsafe Browser: ``https://192.168.1.1``
-
-   .. note:: If you have trouble connecting, go to your network settings and make sure that you have an IPv4 address in the ``192.168.1.1/24`` range. You may need to turn on DHCP, else you can manually configure a static IPv4 address of ``192.168.1.x`` with a subnet mask of ``255.255.255.0``. However, make sure not to configure your Tails device to have the same IP as the firewall (``192.168.1.1``).
-
-#. The firewall uses a self-signed certificate, so you will see a "Potential Security Risk Ahead" warning when you connect. This is expected. You can safely continue by clicking **Advanced**, then **Accept the Risk and Continue**.
+#. The firewall uses a self-signed certificate, so you will see a "Be Careful. Something doesn't look right." warning when you connect. This is expected. You can safely continue by clicking **Advanced**, then **Proceed to 192.168.1.1 (Risky)**.
 
    |Your Connection is Insecure|
 
 #. You should see the login page for the pfSense GUI. Log in with the default username and passphrase (``admin`` / ``pfsense``).
 
    |Default pfSense|
-
-.. _intentionally disables LAN access: https://gitlab.tails.boum.org/tails/tails/-/issues/7976
 
 Alternate hostnames
 ~~~~~~~~~~~~~~~~~~~
@@ -103,34 +99,34 @@ Setup Wizard
 
 #. If you're setting up a brand new (or recently factory reset) router, logging in to the pfSense WebGUI will automatically start the Setup Wizard. Click **Next**, then **Next** again. Don't sign up for a pfSense Gold subscription (unless you want to).
 
-#. On the "General Information" page, we recommend leaving your hostname as the default (pfSense). There is no relevant domain for SecureDrop, so we recommend setting this to ``securedrop.local`` or something similar. Use your preferred DNS servers. If you don't know what DNS servers to use, we recommend using Google's DNS servers: ``8.8.8.8`` and ``8.8.4.4``. Click Next.
+#. On the **General Information** page, we recommend leaving your hostname as the default (pfSense). There is no relevant domain for SecureDrop, so we recommend setting this to ``securedrop.local`` or something similar. Use your preferred DNS servers. If you don't know what DNS servers to use, we recommend using Google's DNS servers: ``8.8.8.8`` and ``8.8.4.4``. Click Next.
 
    |pfSense General Info|
 
 #. Leave the defaults for "Time Server Information". Click **Next**.
 
-#. On "Configure WAN Interface", enter the appropriate configuration for your network. Consult your local sysadmin if you are unsure what to enter here. For many environments, the default of DHCP will work and the rest of the fields can be left blank. Click **Next**.
+#. On **Configure WAN Interface**, enter the appropriate configuration for your network. Consult your local sysadmin if you are unsure what to enter here. For many environments, the default of DHCP will work and the rest of the fields can be left blank. Click **Next**.
 
    * If your firewall is behind another firewall or NAT device, you will need to deselect the **Block private networks from entering via WAN** option to allow traffic to and from your upstream network.
 
-#. For "Configure LAN Interface", use the IP address of the *Admin Gateway* (``10.20.1.1``) and the subnet mask (``/24``) of the *Admin Subnet*. Click **Next**.
+#. For **Configure LAN Interface**, use the IP address of the *Admin Gateway* (``10.20.1.1``) and the subnet mask (``/24``) of the *Admin Subnet*. Click **Next**.
 
    |Configure LAN Interface|
 
-#. Set a strong admin passphrase. We recommend generating a strong passphrase with KeePassXC, and saving it in the Tails Persistent folder using the provided KeePassXC database template. Click **Next**.
+#. Set a strong admin passphrase. We recommend generating a strong passphrase with KeePassXC, and saving it in the KeePassXC database template within the `sd-admin-vault` qube. Click **Next**.
 
-#. Click Reload. Once the reload completes and the web page refreshes, click the corresponding "here" link to "continue on to the pfSense webConfigurator".
+#. Click **Reload**. Once the reload completes and the web page refreshes, click the corresponding **here** link to **continue on to the pfSense webConfigurator**.
 
 At this point, since you (probably) changed the LAN[1] subnet settings from their defaults, you will no longer be able to connect after reloading the firewall and the next request will probably time out. This is not an error - the firewall has reloaded and is working correctly. To connect to the new LAN[1] interface, unplug and reconnect your network cable to get a new network address assigned via DHCP. Note that if you used a subnet with fewer addresses than ``/24``, the default DHCP configuration in pfSense may not work. In this case, you should assign the Admin Workstation a static IP address that is known to be in the subnet to continue.
 
-Now the WebGUI will be available on the Admin Gateway address. Navigate to ``https://<Admin Gateway IP>`` in the Unsafe Browser, and login as before except with the new passphrase you just set for the pfSense WebGUI. Once you've logged in to the WebGUI, you are ready to continue configuring the firewall.
+Now the WebGUI will be available on the Admin Gateway address. Navigate to ``https://<Admin Gateway IP>``, and login as before except with the new passphrase you just set for the pfSense WebGUI. Once you've logged in to the WebGUI, you are ready to continue configuring the firewall.
 
 Connect interfaces and test
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Now that the initial configuration is completed, you can connect the WAN port without potentially conflicting with the default LAN[1] settings (as explained earlier). Connect the WAN port to the external network. You can watch the WAN entry in the Interfaces table on the pfSense WebGUI homepage to see as it changes from down (red arrow pointing down) to up (green arrow pointing up). This usually takes several seconds. The WAN's IP address will be shown once it comes up.
 
-Finally, test connectivity to make sure you are able to connect to the Internet through the WAN. The easiest way to do this is to use ping (**Diagnostics** → **Ping** in the WebGUI). Enter an external hostname or IP that you expect to be up (e.g. ``google.com``) and click "Ping".
+Finally, test connectivity to make sure you are able to connect to the Internet through the WAN. The easiest way to do this is to use ping (**Diagnostics** ▸ **Ping** in the WebGUI). Enter an external hostname or IP that you expect to be up (e.g. ``google.com``) and click "Ping".
 
 |Ping|
 
@@ -155,17 +151,7 @@ Assign a static IP address to the Admin Workstation
 
 Now you will need to assign a static IP to the Admin Workstation.
 
-You can easily check your current IP address by *clicking* the top right of the menu bar, clicking on the **Wired Connection** and then clicking **Wired Settings**.
-
-|Wired Settings|
-
-From here you can click on the cog beside the wired network connection:
-
-This will take you to the network settings. Change to the **IPv4** tab. Ensure that **IPv4 Method** is set to **Manual**, and that the **Automatic** switch for **DNS** is in the "off" position, as highlighted in the screenshot below:
-
-.. note:: The Unsafe Browser will not launch when using a manual network configuration if it does not have DNS servers configured. This is technically unnecessary for our use case because we are only using it to access IP addresses on the LAN, and do not need to resolve anything with DNS. Nonetheless, you should configure some DNS servers here so you can continue to use the Unsafe Browser to access the WebGUI in future sessions.
-
-	  We recommend keeping it simple and using the same DNS servers that you used for the network firewall in the setup wizard.
+.. note:: We recommend keeping it simple and using the same DNS servers that you used for the network firewall in the setup wizard.
 
 Fill in the static networking information for the Admin Workstation:
 
@@ -176,15 +162,6 @@ Fill in the static networking information for the Admin Workstation:
 |4 NIC Admin Workstation Static IP Configuration|
 
 Click **Apply**. If the network does not come up within 15 seconds or so, try disconnecting and reconnecting your network cable to trigger the change. You will need you have succeeded in connecting with your new static IP when you are able to connect using the Tor Connection assistant, and you see the message "Connected to Tor successfully".
-
-Troubleshooting: DNS servers and the Unsafe Browser
-'''''''''''''''''''''''''''''''''''''''''''''''''''
-
-After saving the new network configuration, you may still encounter the "No DNS servers configured" error when trying to launch the Unsafe Browser. If you encounter this issue, you can resolve it by disconnecting from the network and then reconnecting, which causes the network configuration to be reloaded.
-
-To do this, click the network icon in the system toolbar, and click **Disconnect** under the name of the currently active network connection, which is displayed in bold. After it disconnects, click the network icon again and click the name of the connection to reconnect. You should see a popup notification that says "Connection Established", and the Tor Connection assistant should show the message "Connected to Tor successfully".
-
-For the next step, SecureDrop Configuration, you will manually configure the firewall for SecureDrop, using screenshots as a reference.
 
 SecureDrop configuration
 ------------------------
@@ -283,7 +260,7 @@ Add or remove rules until they match the following screenshots by clicking **Add
 
 |Firewall LAN3 Rules|
 
-Finally, click **Apply Changes**. This will save your changes. You should see a message "The changes have been applied successfully". Once you've set up the firewall, exit the Unsafe Browser, and continue with the "Keeping pfSense up to date" section below.
+Finally, click **Apply Changes**. This will save your changes. You should see a message "The changes have been applied successfully". Once you've set up the firewall, exit Firefox, and continue with the "Keeping pfSense up to date" section below.
 
 Tips for setting up pfSense firewall rules
 ------------------------------------------
@@ -329,11 +306,11 @@ The *Network Firewall* configuration is now complete, allowing you to move to th
 
 .. _`pfSense Upgrade Docs`: https://docs.netgate.com/pfsense/en/latest/install/upgrade-guide.html
 
-.. |Wired Connected| image:: /images/firewall/wired_connected.png
+.. |Edit connections| image:: /images/firewall/edit_connections.png
+.. |Edit wired 1| image:: /images/firewall/edit_sysnet_wired_1.png
 .. |Your Connection is Insecure| image:: /images/firewall/your_connection_is_insecure.png
-.. |Launching the Unsafe Browser| image:: /images/firewall/launching_unsafe_browser.png
-.. |Pop-up notification| image:: /images/firewall/starting_the_unsafe_browser.png
-.. |Unsafe Browser Homepage| image:: /images/firewall/unsafe_browser.png
+.. |Launching Firefox| image:: /images/admin_faves_menu.png
+.. |Firefox| image:: /images/firewall/firefox.png
 .. |Default pfSense| image:: /images/firewall/default_pfsense.png
 .. |Alternate Hostnames| image:: /images/firewall/alternate_hostnames.png
 .. |Configure LAN Interface| image:: /images/firewall/configure_lan_interface.png
@@ -347,7 +324,6 @@ The *Network Firewall* configuration is now complete, allowing you to move to th
 .. |Firewall LAN3 Rules| image:: /images/firewall/lan3_firewall_rules.png
 .. |Disable Anti-Lockout Rule| image:: /images/firewall/disable_anti_lockout.png
 .. |Update available| image:: /images/firewall/pfsense_update_available.png
-.. |Wired Settings| image:: /images/firewall/wired_settings.png
 .. |Disable DHCP| image:: /images/firewall/disable_DHCP.png
 .. |LAN2| image:: /images/firewall/lan2.png
 .. |LAN3| image:: /images/firewall/lan3.png
