@@ -16,18 +16,24 @@ Migration from Tails
 
 Tails-based components of SecureDrop are no longer needed, and the Tails version of SecureDrop will **no longer be supported** by the end of 2027. This guide will help you migrate your Tails-based Admin and Journalist Workstations to the new Qubes-based Workstations.
 
+If you were not previously using a Qubes-based SecureDrop Workstation and this is your first experience with Qubes, we recommend you consult :doc:`/admin/securedrop_for_admins`, :doc:`/admin/using_qubes` and the updated :doc:`/appendices/glossary` before beginning your migration.
+
 Background
 ----------
 
-Previous versions of SecureDrop were based on three "workstations": 
+The Tails-based version of SecureDrop was based on three "workstations": 
 
 - The Journalist Workstation, where Journalists downloaded new submissions or replied to Sources.
 - The Secure Viewing Station (or SVS), where journalists decrypted and viewed submissions.
 - The Admin Workstation, used by Administrators to administer the SecureDrop servers. 
 
-Each of these workstations was actually an individual USB flash drive with the `Tails <https://tails.net>`__ operating system installed, used to boot a laptop for each role (in the case of the SVS, this was always a physically air-gapped laptop).
+Each of these workstations was actually an individual USB flash drive with the `Tails <https://tails.net>`__ operating system installed, used to boot a laptop for each role. In the case of the SVS, this was always a physically air-gapped laptop.
 
-Development on the successor to this Tails-based version of SecureDrop, dubbed *SecureDrop Workstation*, began in 2017. This new version of SecureDrop replaces the system of Tails USB drives and air-gapped laptops with a single Workstation based on `Qubes OS <https://qubes-os.org>`__. In the `pilot <https://securedrop.org/news/piloting-securedrop-workstation-qubes-os/>`__ and `open beta <https://securedrop.org/news/securedrop-workstation-1_0_0-released/>`__, a Tails-based Admin Workstation was still needed for administration tasks. 
+A key feature of SecureDrop is that Journalists can receive messages and files from unknown Sources without risking the security of their own machines and networks. This was accomplished by keeping the SVS physically air-gapped; to view any submission, Journalists would have to download them using a Tails Journalist Workstation, transfer them to an encrypted USB flash drive, and physically take that drive to the separate Secure Viewing Station for decryption and viewing.
+
+Development on the successor to this Tails-based version of SecureDrop, initially called *SecureDrop Workstation*, began in 2017. This new version of SecureDrop replaces the system of Tails USB drives and air-gapped laptops with a single Workstation based on `Qubes OS <https://qubes-os.org>`__. The security-focused features of Qubes OS were leveraged to reproduce the security of an air gap but on a single laptop thanks to :doc:`isolated virtual machines</introduction/securedrop_qubes>`. For a deeper comparison between the Tails- and Qubes-based SecureDrop versions, see the :ref:`FAQ<faq_sdw_vs_tails>`.
+
+In the `pilot <https://securedrop.org/news/piloting-securedrop-workstation-qubes-os/>`__ and `open beta <https://securedrop.org/news/securedrop-workstation-1_0_0-released/>`__, a Tails-based Admin Workstation was still needed for administration tasks. 
 
 .. TODO link to SDW 2.0.0 blogpost
 

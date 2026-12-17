@@ -62,6 +62,8 @@ Once the file has been downloaded and decrypted, the filename and file size will
 
 |screenshot_file_download_successful|
 
+.. _view_in_disposable:
+
 Viewing submitted files on the SecureDrop Workstation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -69,7 +71,9 @@ To view a downloaded file, click its filename. This will open the file in a temp
 
 |screenshot_dispvm|
 
-This disposable qube is a special isolated environment; it does not have internet access, and isolates the files that you are viewing from other sensitive files and applications on the SecureDrop Workstation.
+This disposable qube is a special isolated environment; it does not have internet access, and isolates the files that you are viewing from other sensitive files and applications on the SecureDrop Workstation. You can technically save files from a viewer application, but the disposable and all its data, including any changes you've made to the viewed file, will be destroyed the moment you close the viewer application.
+
+You can't print directly from a disposable when viewing a file. To print submitted files, or to export them to a USB flash drive to work with on another computer, see :doc:`/journalist/exporting_printing`.
 
 Supported filetypes
 ^^^^^^^^^^^^^^^^^^^

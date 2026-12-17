@@ -35,7 +35,7 @@ As a SecureDrop Administrator, it is your responsibility to:
 * :ref:`Ensure that Servers, firewall and Workstations are kept up-to-date <manage_updates>`.
 * :doc:`Monitor OSSEC alerts </admin/maintenance/server/ossec_alerts>`.
 * :ref:`Monitor the SecureDrop team's release and security-related communications <monitoring_comms>`.
-* :ref:`Spply available firmware updates to all SecureDrop hardware<bios_updates>`.
+* :ref:`Apply available firmware updates to all SecureDrop hardware<bios_updates>`.
 * Ensure that the :ref:`SecureDrop environment is physically secure and monitored<security_requirements>`.
 * Investigate and respond to security incidents.
 * Ensure that Journalists adhere to the :doc:`documented processes</journalist/journalist>` for checking SecureDrop, communicating with Sources, and reviewing submitted files.
