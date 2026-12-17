@@ -54,7 +54,7 @@ These steps will guide you through the automated process to import all these fil
 .. note::
   If there are multiple keys present on the device, ``securedrop-manage import --from=tails --target journalist`` will print the fingerprints of those keys for you to select which to use as the Submission Secret Key. You can open ``<source interface address>.onion/metadata`` in Tor Browser on another network-connected computer to check the correct key fingerprint used by your SecureDrop instance.
 
-7. Once the submission key import is complete, in the ``vault`` file manager, right-click on the **TailsData** sidebar entry, then select **Unmount** and disconnect the SVS USB drive.
+7. Once the Submission Secret Key import is complete, in the ``vault`` file manager, right-click on the **TailsData** sidebar entry, then select **Unmount** and disconnect the SVS USB drive.
 
 8. Next you will attach a Tails Journalist or Admin Workstation USB drive from which to import the Onion Service details; if you also want to copy a Journalist KeePassXC database, use the Tails Journalist Workstation USB drive.
 
