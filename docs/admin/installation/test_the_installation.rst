@@ -47,7 +47,7 @@ From an SSH session on each Server:
 
 On the Application Server:
 
-#. Check the AppArmor status with ``sudo aa-status``. On a production instance all profiles should be in ``enforce`` mode.
+#. Check the AppArmor status with ``sudo aa-status``. Most importantly check that ``/usr/sbin/apache2`` is listed under ``enforce`` mode.
 
 .. _sanity_check_server_installation_end:
 
