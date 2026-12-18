@@ -65,14 +65,14 @@ After Tor Browser updates and opens, you should see bookmarks in the bookmark ba
    - Open the Source Interface in Tor Browser by clicking on its desktop shortcut. Proceed through the codename generation (copy this down somewhere) and submit a test message or file.
    - Usage of the Source Interface is covered by our :doc:`Source User Manual <../../source/source>`.
 
-#. Test that you can access the Admin Interface, and that you can log in as the admin.
+#. Test that you can access the Admin Interface, and that you can log in.
 
    - Open the Admin Interface in Tor Browser by clicking on its desktop shortcut.  Enter your passphrase and two-factor code to log in.
    - If you have problems logging in to the Admin Interface, SSH to the Application Server and restart the time synchronization daemon to synchronize the time: ``sudo systemctl restart systemd-timesyncd``. Also check that your smartphone's time is accurate and set to network time in its device settings.
 
 #. Test replying to the test submission.
 
-   - While logged in as an administrator, you can send a reply to the test source submission you made earlier directly in the Admin Interface.
+   - While logged in (even as an admin user), you can send a reply to the test source submission you made earlier directly in the Admin Interface.
    - Usage of the Admin Interface is covered by our :doc:`Admin Interface</admin/reference/admin_interface>` page.
 
 #. Verify that the test source account received the reply.
