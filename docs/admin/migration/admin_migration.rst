@@ -65,7 +65,7 @@ If you imported a KeePassXC database from a Tails Journalist Workstation in the 
 
 1. Open KeePassXC in ``sd-admin-vault`` (|qubes_menu| **▸** |faves_menu| **▸ sd-admin-vault KeePassXC**).
 2. Once KeePassXC has opened, select **Database ▸ Open database**, and navigate to the location of ``~/Persistent/Passwords.kdbx``, select it, and click **Open**.
-3. Enter the password for the database, if you set one. Otherwise, leave the password blank and click **OK**. If you receive an “Unlock failed” prompt, click **Retry with empty password**.
+3. Enter the password for the database, if you set one. Otherwise, leave the password blank and click **Unlock**. If you receive an “Unlock failed” prompt, click **Retry with empty password**.
 
 Confirm that the expected credentials are present and correct.
 
