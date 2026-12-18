@@ -120,8 +120,20 @@ Add the needed credentials for the user of this new Workstation to the KeePassXC
 6. Test new Journalist Workstation
 ----------------------------------
 
-.. TODO, this should borrow from test instructions elsewhere. 
+Confirm user can unlock the Workstation
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+.. include:: /admin/installation/test_the_installation.rst
+  :start-after: .. _test_user_unlock:
+  :end-before: .. _test_user_unlock_end:
+
+Test SecureDrop Inbox
+~~~~~~~~~~~~~~~~~~~~~~
+
+.. include:: /admin/installation/test_the_installation.rst
+  :start-after: .. _test_journalist_workstation:
+  :end-before: .. _test_journalist_workstation_end:
+  
 .. _journalist_provision_destroy_backup_medium:
 
 7. Destory backup medium

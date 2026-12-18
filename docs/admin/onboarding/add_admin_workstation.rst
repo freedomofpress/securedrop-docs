@@ -162,7 +162,20 @@ Open a terminal in ``sd-admin`` (|qubes_menu| **▸** ``sd-admin`` **▸ Xfce Te
 6. Test new Admin Workstation
 ----------------------------------
 
-.. TODO, this should borrow from test instructions elsewhere. 
+Confirm user can unlock the Workstation
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. include:: /admin/installation/test_the_installation.rst
+  :start-after: .. _test_user_unlock:
+  :end-before: .. _test_user_unlock_end:
+
+.. include:: /admin/installation/test_the_installation.rst
+  :start-after: .. _test_connectivity_to_servers:
+  :end-before: .. _test_connectivity_to_servers_end:
+
+.. include:: /admin/installation/test_the_installation.rst
+  :start-after: .. _test_web_interfaces:
+  :end-before: .. _test_web_interfaces_end:
 
 .. _admin_provision_destroy_backup_medium:
 
