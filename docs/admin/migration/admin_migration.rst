@@ -51,11 +51,37 @@ The command will print out the imported details to confirm before proceeding.
 Test new Admin Workstation
 --------------------------
 
-.. TODO
+Confirm user can unlock the Workstation
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. include:: /admin/installation/test_the_installation.rst
+  :start-after: .. _test_user_unlock:
+  :end-before: .. _test_user_unlock_end:
+
+Confirm KeePassXC database import
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+If you imported a KeePassXC database from a Tails Journalist Workstation in the previous steps, confirm it was correctly imported and you can access it.
+
+1. Open KeePassXC in ``sd-admin-vault`` (|qubes_menu| **▸** |faves_menu| **▸ sd-admin-vault KeePassXC**).
+2. Once KeePassXC has opened, select **Database ▸ Open database**, and navigate to the location of ``~/Persistent/Passwords.kdbx``, select it, and click **Open**.
+3. Enter the password for the database, if you set one. Otherwise, leave the password blank and click **Unlock**. If you receive an “Unlock failed” prompt, click **Retry with empty password**.
+
+Confirm that the expected credentials are present and correct.
+
+.. include:: /admin/installation/test_the_installation.rst
+  :start-after: .. _test_connectivity_to_servers:
+  :end-before: .. _test_connectivity_to_servers_end:
+
+.. include:: /admin/installation/test_the_installation.rst
+  :start-after: .. _test_web_interfaces:
+  :end-before: .. _test_web_interfaces_end:
+
 
 Decommission Tails Admin Workstation
 ------------------------------------
 
+Once your migration is complete and you have verified it was successful, you should securely erase all Tails Admin Workstation USB flash drives.
+
 .. include:: /includes/destroy_usb.txt
 
-.. TODO
