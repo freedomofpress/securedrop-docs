@@ -21,7 +21,7 @@ To support these use cases, Qubes OS allows you to grant granular access to the 
 Configuring clipboard access to ``sd-app``
 ------------------------------------------
 
-The process for permitting the one-directional copying of passwords from a password manager in ``vault`` to SecureDrop Inbox is :ref:`outlined in the installation docs <Password Management Section>`. In general, clipboard access to qubes is governed by *tags* that can be applied in ``dom0`` to selected qubes:
+In general, clipboard access to qubes is governed by *tags* that can be applied in ``dom0`` to selected qubes:
 
 - the tag ``sd-send-app-clipboard`` can be used to tag a qube that should be able to send its clipboard contents *to* ``sd-app`` via the inter-qube clipboard;
 - the tag ``sd-receive-app-clipboard`` can be used to tag a qube that should be able to receive its clipboard contents *from* ``sd-app`` via the inter-qube clipboard.
