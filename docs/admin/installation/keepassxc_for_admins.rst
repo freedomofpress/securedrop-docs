@@ -14,7 +14,7 @@ To facilitate using KeePassXC to organize all the credentials needed for using a
 
 -  Open the KeePassXC program in the ``sd-admin-vault`` qube (|qubes_menu| **▸** |faves_menu| **▸ sd-admin-vault KeePassXC**)
 -  Select **Database ▸ Open database**, and navigate to the location of **~/Persistent/admin.kdbx**, select it, and click **Open**
--  Leave the password blank and click **OK**. If you receive an "Unlock failed" prompt, click **Retry with empty password**.
+-  Leave the password blank and click **Unlock**. If you receive an "Unlock failed" prompt, click **Retry with empty password**.
 -  Edit entries as required.
 -  Select **Database ▸ Save Database** to save your changes.
 
