@@ -77,7 +77,7 @@ After Tor Browser updates and opens, you should see bookmarks in the bookmark ba
 
 #. Verify that the test source account received the reply.
 
-   - From the Source Interface and use your previous test source codename to log in (or reload the page if it's still open) and check that the reply you just made is present.
+   - From the Source Interface use your previous test source codename to log in (or reload the page if it's still open) and check that the reply you just made is present.
 
 .. _test_web_interfaces_end:
 
