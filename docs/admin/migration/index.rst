@@ -105,6 +105,6 @@ Migration scenarios
 Decommissioning Tails Workstations
 ----------------------------------
 
-After completing your migration and testing your new Qubes-based Admin and/or Journalist Workstations, securely decommission your Tails USB Workstations.
+After completing your migration and testing your new Qubes-based Admin and/or Journalist Workstations, securely decommission all your Tails USB Workstations.
 
 .. include:: /includes/destroy_usb.txt

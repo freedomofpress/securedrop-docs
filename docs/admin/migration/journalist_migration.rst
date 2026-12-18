@@ -115,10 +115,10 @@ Test SecureDrop Inbox
   :end-before: .. _test_journalist_workstation_end:
 
 
-Decommission Tails Journalist Workstation
------------------------------------------
+Decommission Tails Journalist Workstation and SVS
+-------------------------------------------------
 
-.. TODO
+Once your migration is complete and you have verified it was successful, you should securely erase all Tails Journalist Workstation and SVS USB flash drives.
 
 .. include:: /includes/destroy_usb.txt
 

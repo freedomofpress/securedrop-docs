@@ -81,6 +81,7 @@ Confirm that the expected credentials are present and correct.
 Decommission Tails Admin Workstation
 ------------------------------------
 
+Once your migration is complete and you have verified it was successful, you should securely erase all Tails Admin Workstation USB flash drives.
+
 .. include:: /includes/destroy_usb.txt
 
-.. TODO
