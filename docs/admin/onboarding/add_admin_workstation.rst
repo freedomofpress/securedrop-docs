@@ -113,7 +113,7 @@ Install SecureDrop Workstation packages for Journalist Workstation
 Add new Admin credentials in KeePassXC database
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Open the KeePassXC vault in ``sd-admin-vault`` on the new Workstation and delete entries that won't be used by the user of this Workstation.
+Open the KeePassXC vault in ``sd-admin-vault`` (|qubes_menu| **▸** |faves_menu| **▸ sd-admin-vault KeePassXC**) on the new Workstation and delete entries that won't be used by the user of this Workstation.
 
 1. Select each entry and hit the :kbd:`delete` key.
 2. After you have deleted all the entires, right-click the **Recycle Bin** item under **Root** in the KeePassXC sidebar, and select **Empty**.
@@ -123,7 +123,7 @@ Add to the KeePassXC vault the needed credentials for the user of this new Works
 Create new SSH key
 ~~~~~~~~~~~~~~~~~~
 
-Open a terminal in ``sd-admin`` (|qubes_menu| **▸** ``sd-admin`` **▸ Xfce Terminal**) to fun the following commands:
+Open a terminal in ``sd-admin`` (|qubes_menu| **▸** |faves_menu| **▸ sd-admin Terminal**) to run the following commands:
 
 1. Rename the existing SSH keys:
 
@@ -179,7 +179,7 @@ Confirm user can unlock the Workstation
 
 .. _admin_provision_destroy_backup_medium:
 
-7. Destory backup medium
+7. Destroy backup medium
 ------------------------
 
 Wipe (reformat) the LUKS-encrypted storage device that you used to store the SecureDrop configuration material.

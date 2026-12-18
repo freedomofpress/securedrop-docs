@@ -226,7 +226,7 @@ Test SecureDrop Inbox
 
 .. _combined_provision_destroy_backup_medium:
 
-7. Destory backup medium
+7. Destroy backup medium
 ------------------------
 
 Wipe (reformat) the LUKS-encrypted storage device that you used to store the SecureDrop configuration material.
