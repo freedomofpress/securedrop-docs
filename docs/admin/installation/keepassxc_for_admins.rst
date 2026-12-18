@@ -12,11 +12,11 @@ To facilitate using KeePassXC to organize all the credentials needed for using a
 
 .. _keepasscx_template_database:
 
--  Open the KeePassXC program in the ``sd-admin-vault`` qube (|qubes_menu| **▸** |faves_menu| **▸ sd-admin-vault KeePassXC**)
--  Select **Database ▸ Open database**, and navigate to the location of **~/Persistent/admin.kdbx**, select it, and click **Open**
--  Leave the password blank and click **OK**. If you receive an "Unlock failed" prompt, click **Retry with empty password**.
--  Edit entries as required.
--  Select **Database ▸ Save Database** to save your changes.
+1.  Open the KeePassXC program in the ``sd-admin-vault`` qube (|qubes_menu| **▸** |faves_menu| **▸ sd-admin-vault KeePassXC**)
+2.  Select **Database ▸ Open database**, and navigate to the location of **~/Persistent/admin.kdbx**, select it, and click **Open**
+3.  Leave the password blank and click **Unlock**. If you receive an "Unlock failed" prompt, click **Retry with empty password**.
+4.  Edit entries as required.
+5.  Select **Database ▸ Save Database** to save your changes.
 
 The next time you use KeepassXC, the database at ``~/Persistent/admin.kdbx`` will be selected by default.
 
