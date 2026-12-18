@@ -56,7 +56,9 @@ On the Application Server:
 Test the web interfaces
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-The Source and Admin Interface can both be connected to using Tor Browser in ``sd-admin`` from shortcuts in the Qubes App Menu: |qubes_menu| **▸** |faves_menu| **▸ sd-admin Source Interface** or **sd-admin Admin Interface**.
+The Source and Admin Interface can both be connected to using Tor Browser in ``sd-admin``, launched from a shortcut in the Qubes App Menu: |qubes_menu| **▸** |faves_menu| **▸ sd-admin Tor Browser**.
+
+After Tor Browser updates and opens, you should see bookmarks in the bookmark bar for your Source and Admin Interfaces, as well this documentation.
 
 #. Make sure the Source Interface is available, and that you can make a submission.
 
