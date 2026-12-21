@@ -34,7 +34,7 @@ Import Submission Secret Key from SVS
 
 2. Open the file manager in the ``vault`` qube (|qubes_menu| **▸ Apps ▸ vault ▸ Thunar File Manager**).
 
-3. Connect the SVS USB to a USB port, then use the Devices Widget in the upper right panel to attach it to the ``vault`` qube. There will be three entries for the USB in the section titled **Data (Block) Devices**. Choose the *unlabeled* entry (*not* the one labeled "TAILS") annotated with a ``sys-usb`` text that ends with a number, like ``sys-usb:sdb2``. That is the persistent volume.
+3. Connect the SVS USB to a USB port, then use the Devices Widget in the upper right panel to attach it to the ``vault`` qube. Under the **USB Storage** category at the bottom, there should be an entry marked **NEW** representing the USB drive you just plugged in. 
 
 |Attach TailsData|
 
@@ -66,7 +66,7 @@ Import Onion Service details from Tails Journalist or Admin Workstation
 
 1. Attach a Tails Journalist or Admin Workstation USB drive from which to import the Onion Service details.
 
-2. Connect the Workstation USB to a USB port, then use the Devices Widget in the upper right panel to attach it to the ``vault`` qube. There will be three entries for the USB in the section titled **Data (Block) Devices**. Choose the *unlabeled* entry (*not* the one labeled "TAILS") annotated with a ``sys-usb`` text that ends with a number, like ``sys-usb:sdb2``. That is the persistent volume.
+2. Connect the Workstation USB to a USB port, then use the Devices Widget in the upper right panel to attach it to the ``vault`` qube. Under the **USB Storage** category at the bottom, there should be an entry marked **NEW** representing the USB drive you just plugged in. 
 
 3. In the the ``vault`` file manager, select the persistent volume's listing in the lower left sidebar. It will be named ``N GB encrypted``, where N is the size of the persistent volume. Enter the SVS persistent volume passphrase to unlock and mount it. When asked if you would like to forget the password immediately or remember it until you logout, choose the option to **Forget password immediately**.
 
@@ -107,7 +107,7 @@ If the KeePassXC database on the Tails Journalist Workstation was being used to 
 
 1. Open the file manager in the ``vault`` qube (|qubes_menu| **▸ Apps ▸ vault ▸ Thunar File Manager**).
 
-2. Connect the Journalist Workstation USB to a USB port, then use the Devices Widget in the upper right panel to attach it to the ``vault`` qube. There will be three entries for the USB in the section titled **Data (Block) Devices**. Choose the *unlabeled* entry (*not* the one labeled "TAILS") annotated with a ``sys-usb`` text that ends with a number, like ``sys-usb:sdb2``. That is the persistent volume.
+2. Connect the Journalist Workstation USB to a USB port, then use the Devices Widget in the upper right panel to attach it to the ``vault`` qube. Under the **USB Storage** category at the bottom, there should be an entry marked **NEW** representing the USB drive you just plugged in. 
 
 3. In the the ``vault`` file manager, select the persistent volume's listing in the lower left sidebar. It will be named ``N GB encrypted``, where N is the size of the persistent volume. Enter the SVS persistent volume passphrase to unlock and mount it. When asked if you would like to forget the password immediately or remember it until you logout, choose the option to **Forget password immediately**.
 
