@@ -23,7 +23,7 @@ Install Admin Workstation
 Import from Tails Admin Workstation
 -----------------------------------
 
-These steps will import the all the configuration options, SSH keys, Onion service details, and public keys for your SecureDrop from a Tails Admin Workstation USB flash drive to the ``~/.config/securedrop-admin`` direction on the ``sd-admin`` qube. In addition, the previous KeePassXC vault will be imported to the ``sd-admin-vault`` qube. 
+These steps will import the all the configuration options, SSH keys, Onion service details, and public keys for your SecureDrop from a Tails Admin Workstation USB flash drive to the ``~/.config/securedrop-admin`` direction on the ``sd-admin`` qube.
 
 1. Open the file manager in the ``vault`` qube (|qubes_menu| **▸ Apps ▸ vault ▸ Thunar File Manager**).
 
@@ -39,14 +39,22 @@ These steps will import the all the configuration options, SSH keys, Onion servi
   
 The command will print out the imported details to confirm before proceeding.
 
-5. In the ``vault`` file manager, right-click on the **TailsData** sidebar entry, then select **Unmount** and shut down the ``vault`` qube (using the Qube widget in the upper right panel). 
+5. To optionally import a KeePassXC database to the ``sd-admin-vault`` qube, run the following command:
 
-6. In an ``sd-admin`` terminal (|qubes_menu| **▸** |faves_menu| **▸ sd-admin Terminal**), run the following command to set up Tor access and SSH aliases for the SecureDrop servers:
+.. code-block:: sh
+
+  securedrop-manage import --from=tails --target journalist
+
+6. After importing is successful, in the ``vault`` file manager, right-click on the **TailsData** sidebar entry, then select **Unmount** and disconnect the Admin Workstation USB drive. Shutdown the ``vault`` qube using the |blue_qube| Qubes Domains widget in the upper right panel. 
+
+7. In an ``sd-admin`` terminal (|qubes_menu| **▸** |faves_menu| **▸ sd-admin Terminal**), run the following command to set up Tor access and SSH aliases for the SecureDrop servers:
 
 .. code-block:: sh 
 
   securedrop-admin qubesconfig
 
+
+.. note:: If the KeePassXC database imported from a Tails Admin Workstation USB to ``sd-admin-vault`` in these steps contains credentials you wish to use to log into SecureDrop Inbox, you will need to enable copy-paste from ``sd-admin-vault`` to ``sd-app``. See :doc:`/admin/onboarding/managing_clipboard`.
 
 Test new Admin Workstation
 --------------------------
