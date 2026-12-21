@@ -111,12 +111,12 @@ The encrypted USB flash drive you used to transfer between the SecureDrop and Ad
 
 .. include:: /includes/destroy_usb.txt
 
-.. _install_securedrop_workstation:
-
 Install Journalist Workstation
 ------------------------------
 
 Now that you have imported the Onion Service files, you are ready to install and configure SecureDrop Inbox. Perform this step on either the new Journalist Workstation (two laptops install) or the Combined Workstation (one laptop install).
+
+.. _install_securedrop_workstation:
 
 These steps should be performed from a ``dom0`` terminal (|qubes_menu| **▸** |qubes_menu_gear| **▸ Other ▸ Xfce Terminal**). 
  
@@ -131,7 +131,11 @@ When ready run the following command in the ``dom0`` terminal:
 
 .. TODO update command for Journalist Workstation
 
-This command will take approximately 30-60 minutes and 4GB of bandwidth, as it sets up multiple qubes and installs supporting packages. When the command finishes, reboot the machine to complete the installation of SecureDrop Inbox and it's associated qubes and configuration.
+This command will take approximately 30-60 minutes and 4GB of bandwidth, as it sets up multiple qubes and installs supporting packages. 
 
 .. _end_install_securedrop_workstation:
+
+When the command finishes, reboot the machine to complete the installation of SecureDrop Inbox and it's associated qubes and configuration.
+
+
 
