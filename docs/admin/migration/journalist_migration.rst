@@ -36,8 +36,6 @@ Import Submission Secret Key from SVS
 
 3. Connect the SVS USB to a USB port, then use the Devices Widget in the upper right panel to attach it to the ``vault`` qube. Under the **USB Storage** category at the bottom, there should be an entry marked **NEW** representing the USB drive you just plugged in. 
 
-|Attach TailsData|
-
 4. In the the ``vault`` file manager, select the persistent volume's listing in the lower left sidebar. It will be named ``N GB encrypted``, where N is the size of the persistent volume. Enter the SVS persistent volume passphrase to unlock and mount it. When asked if you would like to forget the password immediately or remember it until you logout, choose the option to **Forget password immediately**.
 
 .. note::
@@ -163,7 +161,5 @@ Once your migration is complete and you have verified it was successful, you sho
 
 .. include:: /includes/destroy_usb.txt
 
-.. |Attach TailsData| image:: images/attach_usb.png
-  :width: 100%
 .. |Unlock Tailsdata| image:: images/unlock_tails_usb.png
   :width: 100%
