@@ -102,7 +102,7 @@ Confirm KeePassXC database import
 If you imported a KeePassXC database from a Tails Journalist Workstation in the previous steps, confirm it was correctly imported and you can access it.
 
 1. Open KeePassXC in ``sd-journalist-vault`` (|qubes_menu| **▸** |blue_qube| **▸ sd-journalist-vault ▸ KeePassXC**).
-2. Once KeePassXC has opened, select **Database ▸ Open database**, and navigate to the location of ``~/Persistent/Passwords.kdbx``, select it, and click **Open**.
+2. Once KeePassXC has opened, select **Database ▸ Open database**, navigate to ``~/Persistent/``, select ``Passwords.kdbx``, and click **Open**.
 3. Enter the password for the database, if you set one. Otherwise, leave the password blank and click **Unlock**. If you receive an “Unlock failed” prompt, click **Retry with empty password**.
 
 Confirm that the expected credentials are present and correct.
