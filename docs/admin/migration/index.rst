@@ -96,7 +96,7 @@ Migration scenarios
 
 
 - If you already have a Qubes Journalist Workstation (previously called a "SecureDrop Workstation") and simply want to install the administrative tools on it, turning it into a Combined Workstation:
-    #. Perform the :doc:`Journalist migration</admin/migration/journalist_migration>` steps on the Qubes current Journalist Workstation .
+    #. Perform the :doc:`Journalist migration</admin/migration/journalist_migration>` steps on your existing Qubes Journalist Workstation.
 
 - If you already have a Qubes-based Journalist Workstation and want to migrate your Tails Admin Workstation to a separate Qubes-based Admin Workstation laptop:
     #. :doc:`Install Qubes OS and SecureDrop packages</admin/migration/migrate_install_qubes>` on the new laptop.
