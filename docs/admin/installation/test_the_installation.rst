@@ -98,6 +98,6 @@ Test the Journalist Workstation
 
 After the preflight updater check is done, :ref:`SecureDrop Inbox<glossary_securedrop_inbox>` will launch. 
 
-The Journalist who will be using the Workstation should log in using their SecureDrop username and password with their 2FA device. Verify that Sources are listed and messages and files can be downloaded, decrypted, and viewed. If necessary access the Source Interface of your SecureDrop to send a test message to confirm it is received and decrypted by SecureDrop Inbox.
+The Journalist who will be using the Workstation should log in using their SecureDrop username and password with their 2FA code. Verify that Sources are listed and messages and files can be downloaded, decrypted, and viewed. If necessary access the Source Interface of your SecureDrop to send a test message to confirm it is received and decrypted by SecureDrop Inbox.
 
 .. _test_journalist_workstation_end:
