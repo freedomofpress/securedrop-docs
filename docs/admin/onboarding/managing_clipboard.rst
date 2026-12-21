@@ -54,12 +54,12 @@ The syntax for revoking a tag is as follows:
 
 As before, confirm the operation via the ``ls`` subcommand.
 
-As an example, if you had a custom qube called ``work-signal`` that runs the Signal messenger, and you wanted to copy and paste messages from SecureDrop Inbox *into* Signal (and potentially other applications in that qube) but not *out* of Signal into SecureDrop Inbox, you would issue the following commands:
+As an example, if you wanted to be able to copy SecureDrop login credentials from a KeePassXC database in ``securedrop-admin-vault`` to ``sd-app`` to facilitate logging into SecureDrop Inbox or unlocking Export Devices you would run the following command:
 
 .. code-block:: sh
 
-   qvm-tags work-signal add sd-receive-app-clipboard
-   qvm-tags work-signal ls
+   qvm-tags sd-admin-vault add sd-send-app-clipboard
+   qvm-tags sd-admin-vault ls
 
 To review current clipboard permissions, you can use ``qvm-ls`` to print out a list of qubes that can receive or send clipboard contents:
 
