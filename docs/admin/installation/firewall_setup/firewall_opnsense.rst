@@ -8,19 +8,24 @@ Before you begin
 
 First, consider how the firewall will be connected to the Internet. You will need to provision several unique subnets, which should not conflict with the network configuration on the WAN interface. If you are unsure, consult your local system administrator.
 
-Many firewalls, including the recommended OPNSense device, automatically set up the LAN interface on ``192.168.1.1/24``. This particular private network is also a very common choice for home and office routers. If you are connecting the firewall to a router with the same subnet (common in a small office, home, or testing environment), you will probably be unable to connect to the network at first. However, you will be able to connect from the LAN to the firewall's Web GUI, and from there you will be able to configure the network so it is working correctly.
+Many firewalls, including the recommended OPNSense-based devices, automatically set up the LAN interface on ``192.168.1.1/24``. This particular private network is also a very common choice for home and office routers. If you are connecting the firewall to a router with the same subnet (common in a small office, home, or testing environment), you will probably be unable to connect to the network at first. However, you will be able to connect from the LAN to the OPNSense WebGUI configuration wizard, and from there you will be able to configure the network so it is working correctly.
 
-The recommended TekLager APU4D4 has 4 NICs: WAN, LAN, OPT1, and OPT2. This allows for a dedicated port on the network firewall for each component of SecureDrop (Application Server, Monitor Server, and Admin Workstation).
+Configuring your firewall
+~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Depending on your network configuration, you should define the following values before continuing.
+Since our recommended firewalls have at least 4 NICs, we will refer to the relevant ports as WAN[1], LAN[1], LAN2, and LAN3.  (Bracketed numbers may be present on the physical ports' labels but not in the OPNSense UI.) In this case, we can now use a dedicated port on the network firewall for each component of SecureDrop (Application Server, Monitor Server, and Admin Workstation).
 
+Depending on your network configuration, you should define the IP and subnet values your instance will use before continuing. We recommend the default values below:
+
+IP and subnet definitions: 
+'''''''''''''''''''''''''' 
 .. raw:: html
 
    <!-- -->
 
 -  Admin Subnet: ``10.20.1.0/24``
 -  Admin Gateway: ``10.20.1.1``
--  Admin Workstation: ``10.20.1.2``
+-  Admin Workstation (LAN[1]): ``10.20.1.2``
 
 .. raw:: html
 
@@ -28,7 +33,7 @@ Depending on your network configuration, you should define the following values 
 
 -  Application Subnet: ``10.20.2.0/24``
 -  Application Gateway: ``10.20.2.1``
--  Application Server (OPT1): ``10.20.2.2``
+-  Application Server (LAN2): ``10.20.2.2``
 
 .. raw:: html
 
@@ -36,47 +41,45 @@ Depending on your network configuration, you should define the following values 
 
 -  Monitor Subnet: ``10.20.3.0/24``
 -  Monitor Gateway: ``10.20.3.1``
--  Monitor Server (OPT2) : ``10.20.3.2``
+-  Monitor Server (LAN3) : ``10.20.3.2``
 
 Initial configuration
 ---------------------
 
 Unpack the firewall, connect the power, and power on the device.
 
-We will use the OPNSense Web GUI to do the initial configuration of the network firewall.
+We will use the OPNSense WebGUI to do the initial configuration of the network firewall.
 
 Connect to the OPNSense web GUI
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-#. If you have not already done so, boot the Admin Workstation.
+#. If you have not already done so, boot the Admin or Combined Workstation.
 
-#. Connect the Admin Workstation to the LAN interface. You should see a popup notification in Tails that says "Connection Established". If you click on the network icon in the upper right of the Tails Desktop, you should see that the "Wired Connection" is active:
+#. Connect the Admin Workstation to the LAN[1] interface.
 
-   |Wired Connected|
+#. If you are using a USB-based ethernet adapter, use the Qubes devices menu to attach your adapter to the ``sys-net`` qube.
 
-   .. warning:: Make sure your *only* active connection is the one you just established with the network firewall. If you are connected to another network at the same time (e.g. a wireless network), you may encounter problems trying to connect the firewall's Web GUI.
+#. Right-click on the network icon and select **Edit Connections** ▸ **Ethernet** ▸ **Wired connection 1**, then configure a static IPv4 address by entering the IP address, subnet mask, and gateway.
 
-#. Launch the Unsafe Browser from the menu bar: **Apps ▸ Internet ▸ Unsafe Browser**.
+   |Edit connections|
+   
+   |Edit wired 1|
 
-   |Launching the Unsafe Browser|
+#. Once the connection is established, launch |qubes_menu| **▸** |faves_menu| **▸ sd-admin Browser for Firewall Config**
 
-   .. note:: The Unsafe Browser is, as the name suggests, **unsafe** (its traffic is not routed through Tor). However, it is the only option because Tails intentionally disables LAN access in the **Tor Browser**.
+   |Launching Firefox|
 
-#. You will see a pop-up notification that says "Starting the Unsafe Browser..."
+#. After a few seconds, a modified version of Mozilla Firefox will launch. You can only use this browser for configuring your firewall, and you should close it as soon as you are finished.
 
-   |Pop-up notification|
+   |Firefox|
 
-#. After a few seconds, the Unsafe Browser should launch. The window has a bright red border to remind you to be careful when using it. You should close it once you're done configuring the firewall and use Tor Browser for any other web browsing you might do on the Admin Workstation.
+#. Navigate to the OPNSense WebGUI by entering your firewall's default IP address: ``https://192.168.1.1``
 
-   |Unsafe Browser Homepage|
+   .. note:: If you have trouble connecting, go to your network settings and make sure that you have an IPv4 address in the ``192.168.1.1/24`` range. You may need to turn on DHCP, else you can manually configure a static IPv4 address of ``192.168.1.x`` with a subnet mask of ``255.255.255.0``. However, make sure not to configure your Admin Workstation to have the same IP as the firewall (``192.168.1.1``).
 
-#. Navigate to the OPNSense Web GUI in the Unsafe Browser: ``https://192.168.1.1``
+#. The firewall uses a self-signed certificate, so you will see a "Be Careful. Something doesn't look right." warning when you connect. This is expected. You can safely continue by clicking **Advanced**, then **Proceed to 192.168.1.1 (Risky)**.
 
-   .. note:: If you have trouble connecting, go to your network settings and make sure that you have an IPv4 address in the ``192.168.1.1/24`` range. You may need to turn on DHCP, else you can manually configure a static IPv4 address of ``192.168.1.x`` with a subnet mask of ``255.255.255.0``. However, make sure not to configure your Tails device to have the same IP as the firewall (``192.168.1.1``).
-
-#. The firewall uses a self-signed certificate, so you will see a "This Connection Is Untrusted" warning when you connect. This is expected. You can safely continue by clicking **Advanced** and **Accept the Risk and Continue**.
-
-   |OPNSense - Your Connection is Insecure|
+   |Your Connection is Insecure|
 
 #. You should see the login page for the OPNSense GUI. Log in with the default username and passphrase (``root`` / ``opnsense``).
 
@@ -131,7 +134,7 @@ At this point, since the LAN subnet settings were changed from their defaults, y
 
 To connect to the new LAN interface, unplug and reconnect your network cable to get a new network address assigned via DHCP. Note that if you used a subnet with fewer addresses than ``/24``, the default DHCP configuration in OPNSense may not work. In this case, you should assign the Admin Workstation a static IP address that is known to be in the subnet to continue.
 
-The Web GUI will now be available on the *Admin Gateway* IP address. Navigate to ``https://<Admin Gateway IP>`` in the Unsafe Browser and log in to the ``root`` account using an OTP token and the passphrase you just set.
+The Web GUI will now be available on the *Admin Gateway* IP address. Navigate to ``https://<Admin Gateway IP>`` and log in to the ``root`` account using an OTP token and the passphrase you just set.
 
 Once you've logged in to the Web GUI, you are ready to continue configuring the firewall.
 
@@ -140,7 +143,7 @@ Connect interfaces and test
 
 Now that the initial configuration is completed, you can connect the WAN port without potentially conflicting with the default LAN settings (as explained earlier). Connect the WAN port to the external network. You can watch the WAN entry in the Interfaces table on the OPNSense Dashboard homepage to see as it changes from down (red arrow pointing down) to up (green arrow pointing up). This usually takes several seconds. The WAN's IP address will be shown once it comes up.
 
-Finally, test connectivity to make sure you are able to connect to the Internet through the WAN. The easiest way to do this is to open another tab in the Unsafe Browser and visit a host that you expect to be up (e.g. ``google.com``).
+Finally, test connectivity to make sure you are able to connect to the Internet through the WAN.
 
 Update OPNSense to the latest version
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -208,17 +211,7 @@ Assign a static IP address to the Admin Workstation
 
 Now you will need to assign a static IP to the Admin Workstation.
 
-You can easily check your current IP address by *clicking* the top right of the menu bar, clicking on the **Wired Connection** and then clicking **Wired Settings**.
-
-|Wired Settings|
-
-From here you can click on the cog beside the wired network connection:
-
-This will take you to the network settings. Change to the **IPv4** tab. Ensure that **IPv4 Method** is set to **Manual**, and that the **Automatic** switch for **DNS** is in the "off" position, as highlighted in the screenshot below:
-
-.. note:: The Unsafe Browser will not launch when using a manual network configuration if it does not have DNS servers configured. This is technically unnecessary for our use case because we are only using it to access IP addresses on the LAN, and do not need to resolve anything with DNS. Nonetheless, you should configure some DNS servers here so you can continue to use the Unsafe Browser to access the WebGUI in future sessions.
-
-	  We recommend keeping it simple and using the same DNS servers that you used for the network firewall in the setup wizard.
+.. note:: We recommend keeping it simple and using the same DNS servers that you used for the network firewall in the setup wizard.
 
 Fill in the static networking information for the Admin Workstation:
 
@@ -229,15 +222,6 @@ Fill in the static networking information for the Admin Workstation:
 |4 NIC Admin Workstation Static IP Configuration|
 
 Click **Apply**. If the network does not come up within 15 seconds or so, try disconnecting and reconnecting your network cable to trigger the change. You will need you have succeeded in connecting with your new static IP when you are able to connect using the Tor Connection assistant, and you see the message "Connected to Tor successfully".
-
-Troubleshooting: DNS servers and the Unsafe Browser
-'''''''''''''''''''''''''''''''''''''''''''''''''''
-
-After saving the new network configuration, you may still encounter the "No DNS servers configured" error when trying to launch the Unsafe Browser. If you encounter this issue, you can resolve it by disconnecting from the network and then reconnecting, which causes the network configuration to be reloaded.
-
-To do this, click the network icon in the system toolbar, and click **Disconnect** under the name of the currently active network connection, which is displayed in bold. After it disconnects, click the network icon again and click the name of the connection to reconnect. You should see a popup notification that says "Connection Established", and the Tor Connection assistant should show the message "Connected to Tor successfully".
-
-For the next step, SecureDrop Configuration, you will manually configure the firewall for SecureDrop, using screenshots as a reference.
 
 SecureDrop configuration
 ------------------------
@@ -571,8 +555,12 @@ Periodically, the OPNSense project maintainers release an update to the OPNSense
 
 If you see that an update is available, we recommend installing it. Most of these updates are for minor bugfixes, but occasionally they can contain important security fixes. You should keep apprised of updates yourself by checking the `OPNSense Blog <https://opnsense.org/blog/>`__ or subscribing to the `OPNSense Blog RSS feed <https://opnsense.org/blog/rss>`__. You can also consult the `official OPNsense update docs <https://docs.opnsense.org/manual/updates.html>`__
 
-.. |Wired Connected| image:: /images/firewall/wired_connected.png
-.. |OPNSense - Your Connection is Insecure| image:: /images/opnsense/opnsense-insecure.png
+.. |Edit connections| image:: /images/firewall/edit_connections.png
+.. |Edit wired 1| image:: /images/firewall/edit_sysnet_wired_1.png
+.. |Your Connection is Insecure| image:: /images/firewall/your_connection_is_insecure.png
+.. |Launching Firefox| image:: /images/admin_faves_menu.png
+.. |Firefox| image:: /images/firewall/firefox.png
+.. |4 NIC Admin Workstation Static IP Configuration| image:: /images/firewall/four_nic_admin_workstation_static_ip_configuration.png
 .. |OPNSENSE - Default Login| image:: /images/opnsense/opnsense-login.png
 .. |OPNSense - auth server| image:: /images/opnsense/opnsense-authservers.png
 .. |OPNSense - otpcheck| image:: /images/opnsense/opnsense-otpcheck.png
@@ -591,8 +579,3 @@ If you see that an update is available, we recommend installing it. Most of thes
 .. |OPNSense - Disable Antilockout| image:: /images/opnsense/opnsense-antilockout.png
 .. |OPNSense Firewall OPT1 Rules| image:: /images/opnsense/opnsense-firewall-opt1.png
 .. |OPNSense Firewall OPT2 Rules| image:: /images/opnsense/opnsense-firewall-opt2.png
-.. |Launching the Unsafe Browser| image:: /images/firewall/launching_unsafe_browser.png
-.. |Pop-up notification| image:: /images/firewall/starting_the_unsafe_browser.png
-.. |Unsafe Browser Homepage| image:: /images/firewall/unsafe_browser.png
-.. |Wired Settings| image:: /images/firewall/wired_settings.png
-.. |4 NIC Admin Workstation Static IP Configuration| image:: /images/firewall/four_nic_admin_workstation_static_ip_configuration.png
