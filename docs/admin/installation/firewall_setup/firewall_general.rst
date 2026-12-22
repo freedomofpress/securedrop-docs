@@ -1,9 +1,9 @@
 General firewall configuration
 ==============================
 
-If you are using a firewall based on an pfSense or OPNSense, you should still set it up use the same overall configuration and ruleset as defined for the supported models.
-
 The Application and Monitor Servers should be set up on separate subnets configured on separate physical NICs, with the Admin Workstation also on a separate subnet if possible. Including the WAN connection, a minimum of 4 NICs must be available.
+
+.. note:: If you are using a firewall based on pfSense or OPNSense, you should use the configuration and ruleset as defined for the supported models.
 
 The abstract ruleset required by SecureDrop can be described as follows:
 
