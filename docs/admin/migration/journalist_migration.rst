@@ -54,7 +54,7 @@ These steps will guide you through the automated process to import all these fil
 .. note::
   If there are multiple keys present on the device, ``securedrop-manage import --from=tails --target journalist`` will print the fingerprints of those keys for you to select which to use as the Submission Secret Key. You can open ``<source interface address>.onion/metadata`` in Tor Browser on another network-connected computer to check the correct key fingerprint used by your SecureDrop instance.
 
-7. Once the submission key import is complete, in the ``vault`` file manager, right-click on the **TailsData** sidebar entry, then select **Unmount** and disconnect the SVS USB drive.
+7. Once the Submission Secret Key import is complete, in the ``vault`` file manager, right-click on the **TailsData** sidebar entry, then select **Unmount** and disconnect the SVS USB drive.
 
 8. Next you will attach a Tails Journalist or Admin Workstation USB drive from which to import the Onion Service details; if you also want to copy a Journalist KeePassXC database, use the Tails Journalist Workstation USB drive.
 
@@ -89,12 +89,36 @@ These steps will guide you through the automated process to import all these fil
 Test new Journalist Workstation
 --------------------------------
 
-.. TODO
+Confirm user can unlock the Workstation
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Decommission Tails Journalist Workstation
------------------------------------------
+.. include:: /admin/installation/test_the_installation.rst
+  :start-after: .. _test_user_unlock:
+  :end-before: .. _test_user_unlock_end:
 
-.. TODO
+Confirm KeePassXC database import
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+If you imported a KeePassXC database from a Tails Journalist Workstation in the previous steps, confirm it was correctly imported and you can access it.
+
+1. Open KeePassXC in ``sd-journalist-vault`` (|qubes_menu| **▸** |blue_qube| **▸ sd-journalist-vault ▸ KeePassXC**).
+2. Once KeePassXC has opened, select **Database ▸ Open database**, navigate to ``~/Persistent/``, select ``Passwords.kdbx``, and click **Open**.
+3. Enter the password for the database, if you set one. Otherwise, leave the password blank and click **Unlock**. If you receive an “Unlock failed” prompt, click **Retry with empty password**.
+
+Confirm that the expected credentials are present and correct.
+
+Test SecureDrop Inbox
+~~~~~~~~~~~~~~~~~~~~~~
+
+.. include:: /admin/installation/test_the_installation.rst
+  :start-after: .. _test_journalist_workstation:
+  :end-before: .. _test_journalist_workstation_end:
+
+
+Decommission Tails Journalist Workstation and SVS
+-------------------------------------------------
+
+Once your migration is complete and you have verified it was successful, you should securely erase all Tails Journalist Workstation and SVS USB flash drives.
 
 .. include:: /includes/destroy_usb.txt
 

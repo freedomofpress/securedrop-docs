@@ -1,11 +1,9 @@
-.. SecureDrop documentation master file, created by sphinx-quickstart on Tue Oct 13 12:08:52 2015. You can adapt this file completely to your liking, but it should at least contain the root `toctree` directive.
-
 Welcome to SecureDrop's documentation!
 ======================================
 
 SecureDrop is an open-source whistleblower submission system that media organizations can use to securely communicate with and accept files from anonymous sources. It is a free and open source source project of the `Freedom of the Press Foundation (FPF) <https://freedom.press/>`_, a US-based nonprofit organization.
 
-SecureDrop connects journalists and their sources directly, in a way that substantially limits recorded metadata. Without third party intermediaries, SecureDrop helps protect potential sources, and puts news organizations in a strong position to challenge legal orders for data.
+SecureDrop connects Journalists and their Sources directly, in a way that substantially limits recorded metadata. Without third party intermediaries, SecureDrop helps protect potential Sources, and puts news organizations in a strong position to challenge legal orders for data.
 
 .. note:: This documentation is also available as a Tor Onion Service at http://dftlffjdogaragaxkc6jqxpo77s7rrngimyoq7uuq3clowhmttblcoyd.onion/en/stable/.
 
@@ -14,13 +12,13 @@ How it works
 
 .. figure:: /diagrams/securedrop_overview_highlevel.png
 
-*Sources* and *Journalists* connect to SecureDrop using the Tor network. The SecureDrop software runs on-premises on dedicated infrastructure (two physical servers and a firewall).
+Sources and Journalists connect to SecureDrop using the Tor network. The SecureDrop software runs on-premises on dedicated infrastructure (two physical servers and a firewall).
 
 The following steps describe how tips are submitted, received and reviewed using SecureDrop:
 
-1. A *Source* sends a message or uploads a file to the news organization using `Tor Browser <https://www.torproject.org/>`__.
+1. A Source sends a message or uploads a file to the news organization using `Tor Browser <https://www.torproject.org/>`__.
 
-2. A *Journalist* connects to SecureDrop using their *SecureDrop Workstation*, which provides separate isolated environments to view messages and download files before processing (e.g., to remove metadata or potential malware), printing, or exporting to a dedicated device.
+2. A Journalist connects to SecureDrop using their Journalist Workstation, which provides separate isolated environments to view messages and download files before processing (e.g., to remove metadata or potential malware), printing, or exporting to a dedicated device.
 
 .. seealso:: Check out :doc:`What makes SecureDrop Unique </introduction/what_makes_securedrop_unique>` to read more about SecureDrop's approach to keeping *Sources* safe.
 
@@ -33,29 +31,29 @@ There are three main user roles that interact with a SecureDrop instance:
    Submit files and messages using Tor Browser (or Tails) to access the *Source Interface*. Files and messages are encrypted on the *Application Server* as they are uploaded.
 
 :doc:`Journalists </journalist/journalist>`
-   Use a *SecureDrop Workstation* to connect to SecureDrop and communicate with sources. Journalists download encrypted files and process them in an air-gapped environment.
+   Use a Journalist Workstation to connect to SecureDrop and communicate with sources. Journalists download encrypted files and process them in an air-gapped environment.
 
 :doc:`Admins </admin/securedrop_for_admins>`
-   Manage the *Application* and *Monitor Servers* over authenticated onion services.
+   Manage the Application and Monitor Servers over authenticated onion services.
 
 .. note:: The :doc:`Glossary </appendices/glossary>` provides more-precise definitions of terms and concepts particular to SecureDrop. SecureDrop is designed against a comprehensive :doc:`/appendices/threat_model/threat_model`, and has a specific notion of the :doc:`roles </appendices/glossary>` that are involved in its operation.
 
 Infrastructure overview
 -----------------------
 
-SecureDrop runs on two dedicated servers: the *Application Server* that hosts the *Source* and *Journalist Interfaces*, and the *Monitor Server* that runs an intrusion detection service and sends email alerts.
+SecureDrop runs on two dedicated servers: the Application Server that hosts the Source Interface, and the Monitor Server that runs an intrusion detection service and sends email alerts.
 
 The servers operate on a segmented network connected directly to a dedicated hardware firewall.
 
-A specially configured laptop, called a *SecureDrop Workstation*, is used by journalists to communicate with sources and safely handle submitted files. The same laptop, or one similarly configured, is also used by administrators to perform server maintenance.
+A specially configured laptop, called a Journalist Workstation, is used by journalists to communicate with sources and safely handle submitted files. The same laptop, or one similarly configured, is also used by Administrators to perform server maintenance.
 
 SecureDrop is free to install, but requires hardware costing roughly $2,200–$2,400. See the :doc:`hardware guide </admin/installation/hardware>` for supported and recommended equipment.
 
 In addition to the hardware, you should make sure that you have the expertise necessary to operate and maintain SecureDrop. You'll need a systems administrator or IT professional familiar with using a command-line interface within Linux.
 
-The journalists in your organization will need to be trained in the operation of SecureDrop, and you'll need to publish and promote your new SecureDrop instance afterwards using your existing websites, mailing lists, and social media.
+The Journalists in your organization will need to be trained in the operation of SecureDrop, and you'll need to publish and promote your new SecureDrop instance afterwards using your existing websites, mailing lists, and social media.
 
-It is recommended that you have all of this planned out before you get started. If you need help, contact the `Freedom of the Press Foundation <https://securedrop.org/help>`__ who will be glad to help walk you through the process and make sure that you're ready to proceed.
+It is recommended that you account for hardware and staffing before you get started. If you need help, contact the `Freedom of the Press Foundation <https://securedrop.org/help>`__ who will be glad to help walk you through the process and make sure that you're ready to proceed. Once ready, :doc:`our Installation guide </admin/installation/index>` will help your organization set up a new SecureDrop.
 
 Privacy and security
 --------------------
@@ -78,7 +76,7 @@ SecureDrop is an open source project. You can support the work by `contributing 
    :hidden:
 
    introduction/what_makes_securedrop_unique
-   introduction/securedrop_workstation
+   introduction/securedrop_qubes
    introduction/getting_support
    introduction/history
 
@@ -114,6 +112,7 @@ SecureDrop is an open source project. You can support the work by `contributing 
    :hidden:
 
    admin/securedrop_for_admins
+   admin/using_qubes
    Installation <admin/installation/index>
    Migration <admin/migration/index>
    Onboading users <admin/onboarding/index>

@@ -105,7 +105,7 @@ Perform the backup
 2. Create Qubes OS installation media
 ------------------------------------------------
 
-If you have a **Qubes 4.3** installation drive that you recently created and verified, such as during the initial installation of SecureDrop or to provision a Workstation, you can skip to :ref:`combined_install_qubes_securedrop_packages`
+If you have a **Qubes 4.3.2** installation drive that you recently created and verified, such as during the initial installation of SecureDrop or to provision a Workstation, you can skip to :ref:`combined_install_qubes_securedrop_packages`
 
 Preparing your everyday computer
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -114,15 +114,16 @@ Preparing your everyday computer
   :start-after: .. _prepare_everyday_computer:
   :end-before: .. _prepare_everyday_computer_end:
 
-Preparing the installation media
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. include:: /admin/installation/prepare_installation_media.rst
-  :start-after: .. _preparing_installation_media:
-  :end-before: .. _download_os_installers:
-
 .. include:: /admin/installation/prepare_installation_media.rst
   :start-after: .. _download_verify_qubes:
+  :end-before: .. _download_ubuntu:
+
+Create Qubes OS installation media
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. include:: /admin/installation/prepare_installation_media.rst
+  :start-after: .. _create_installation_media:
+  :end-before: .. _create_installation_media_two_laptop_note:
 
 .. _combined_install_qubes_securedrop_packages:
 
@@ -194,8 +195,6 @@ Repeat these steps to restore qubes from discrete Admin and Journalist Workstati
     :start-after: .. _new_admin_update_credentials:
     :end-before: .. _test_new_admin_workstation:
 
-
-
 .. include:: /admin/onboarding/add_journalist_workstation.rst
     :start-after: .. _new_journalist_update_credentials:
     :end-before: .. _test_new_journalist_workstation:
@@ -203,11 +202,31 @@ Repeat these steps to restore qubes from discrete Admin and Journalist Workstati
 6. Test new Combined Workstation
 ----------------------------------
 
-.. TODO, this should borrow from test instructions elsewhere. 
+Confirm user can unlock the Workstation
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. include:: /admin/installation/test_the_installation.rst
+  :start-after: .. _test_user_unlock:
+  :end-before: .. _test_user_unlock_end:
+
+.. include:: /admin/installation/test_the_installation.rst
+  :start-after: .. _test_connectivity_to_servers:
+  :end-before: .. _test_connectivity_to_servers_end:
+
+.. include:: /admin/installation/test_the_installation.rst
+  :start-after: .. _test_web_interfaces:
+  :end-before: .. _test_web_interfaces_end:
+
+Test SecureDrop Inbox
+~~~~~~~~~~~~~~~~~~~~~~
+
+.. include:: /admin/installation/test_the_installation.rst
+  :start-after: .. _test_journalist_workstation:
+  :end-before: .. _test_journalist_workstation_end:
 
 .. _combined_provision_destroy_backup_medium:
 
-7. Destory backup medium
+7. Destroy backup medium
 ------------------------
 
 Wipe (reformat) the LUKS-encrypted storage device that you used to store the SecureDrop configuration material.

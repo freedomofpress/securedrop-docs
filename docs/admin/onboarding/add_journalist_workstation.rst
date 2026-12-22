@@ -40,7 +40,7 @@ Perform the backup
 2. Create Qubes OS installation media
 ------------------------------------------------
 
-If you have a **Qubes 4.3** installation drive that you recently created and verified, such as during the initial installation of SecureDrop or to provision a Workstation, you can skip to :ref:`journalist_install_qubes_securedrop_packages`
+If you have a **Qubes 4.3.2** installation drive that you recently created and verified, such as during the initial installation of SecureDrop or to provision a Workstation, you can skip to :ref:`journalist_install_qubes_securedrop_packages`
 
 Preparing your everyday computer
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -49,15 +49,16 @@ Preparing your everyday computer
   :start-after: .. _prepare_everyday_computer:
   :end-before: .. _prepare_everyday_computer_end:
 
-Preparing the installation media
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. include:: /admin/installation/prepare_installation_media.rst
-  :start-after: .. _preparing_installation_media:
-  :end-before: .. _download_os_installers:
-
 .. include:: /admin/installation/prepare_installation_media.rst
   :start-after: .. _download_verify_qubes:
+  :end-before: .. _download_ubuntu:
+
+Create Qubes OS installation media
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. include:: /admin/installation/prepare_installation_media.rst
+  :start-after: .. _create_installation_media:
+  :end-before: .. _create_installation_media_two_laptop_note:
 
 .. _journalist_install_qubes_securedrop_packages:
 
@@ -107,7 +108,7 @@ Install SecureDrop Workstation packages for Journalist Workstation
 Add new Journalist credentials in KeePassXC database
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Open the KeePassXC vault in ``sd-journalist-vault`` on the new Workstation and delete entries that won't be used by the user of this Workstation.
+Open the KeePassXC vault in ``sd-journalist-vault`` (|qubes_menu| **▸** |blue_qube| **▸ sd-journalist-vault ▸ KeePassXC**) on the new Workstation and delete entries that won't be used by the user of this Workstation.
 
 1. Select each entry and hit the :kbd:`delete` key.
 2. After you have deleted all the entires, right-click the **Recycle Bin** item under **Root** in the KeePassXC sidebar, and select **Empty**.
@@ -119,11 +120,23 @@ Add the needed credentials for the user of this new Workstation to the KeePassXC
 6. Test new Journalist Workstation
 ----------------------------------
 
-.. TODO, this should borrow from test instructions elsewhere. 
+Confirm user can unlock the Workstation
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+.. include:: /admin/installation/test_the_installation.rst
+  :start-after: .. _test_user_unlock:
+  :end-before: .. _test_user_unlock_end:
+
+Test SecureDrop Inbox
+~~~~~~~~~~~~~~~~~~~~~~
+
+.. include:: /admin/installation/test_the_installation.rst
+  :start-after: .. _test_journalist_workstation:
+  :end-before: .. _test_journalist_workstation_end:
+  
 .. _journalist_provision_destroy_backup_medium:
 
-7. Destory backup medium
+7. Destroy backup medium
 ------------------------
 
 Wipe (reformat) the LUKS-encrypted storage device that you used to store the SecureDrop configuration material.

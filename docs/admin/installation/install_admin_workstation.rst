@@ -21,10 +21,11 @@ When ready run the following command in the ``dom0`` terminal:
   securedrop-manage apply --target admin
 
 
-This command will take approximately 30-60 minutes and 4GB of bandwidth, as it sets up multiple qubes and installs supporting packages. When the command finishes, reboot the machine to complete the installation and set up. 
+This command will take approximately 30-60 minutes and 4GB of bandwidth, as it sets up multiple qubes and installs supporting packages. When the command finishes, reboot the machine. After logging in to Qubes, run the preflight updater and wait for it to finish.
 
 Qubes App Menu Favorites
-^^^^^^^^^^^^^^^^^^^^^^^^
+~~~~~~~~~~~~~~~~~~~~~~~~
+
 Now that your Admin Workstation has been configured, the Qubes Application menu has been populated with shortcuts to many of the administrative tools you will need later in the installation process (and during ongoing maintenance of your SecureDrop). 
 
 |admin_faves_menu|

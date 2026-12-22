@@ -30,7 +30,7 @@ Encrypted and air-gapped
 
 Communications through SecureDrop are both encrypted in transit, so messages and files cannot be easily intercepted and read while they are traversing the Internet and are also encrypted on the server so if any attacker manages to break into the server, they would not be able to view past communications.
 
-In addition, the decryption key for SecureDrop submissions sits in an isolated virtual machine inside a hardened operating system (:doc:`Qubes OS</introduction/securedrop_workstation>`). Submitted files are opened in a disposable, isolated, non-networked environment.
+In addition, the decryption key for SecureDrop submissions sits in an isolated virtual machine inside a hardened operating system (:doc:`Qubes OS</introduction/securedrop_qubes>`). Submitted files are opened in a disposable, isolated, non-networked environment.
 
 Protects against hackers
 ------------------------
