@@ -24,7 +24,7 @@ In contrast, Qubes virtualization occurs at a lower level, under the `Xen hyperv
 
 In addition, these virtual machines can be used to quarantine specific functions of your computer. For example, network access is provided via two or more qubes, and you can control which applications or files have access to a networked environment by connecting to or disconnecting from these qubes.
 
-Finally, Qubes is designed to make it more difficult for malware to remain on your machine. Each qube has read-only access to the root filesystem that provides its operating system, meaning that if a qube is infected with malware, it will be more difficult for that malware to persist across a reboot of that qube.
+Finally, Qubes is designed to make it more difficult for malware to remain on your machine. A special kind of virtual machine called "disposable qube" (where SecureDrop Inbox documents are opened) get destroyed after use. This means that if such a qube is infected with malware, its only way to persist is to break the strong security bariers of the hypervisor.
 
 .. _faq_sdw_vs_tails:
 
